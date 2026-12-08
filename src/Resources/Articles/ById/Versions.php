@@ -44,7 +44,7 @@ final class Versions extends \ElifeSDK\Client
     public function get(int $id): \ElifeSDK\Responses\Articles\ById\Versions\Get
     {
         /** @var \ElifeSDK\Responses\Articles\ById\Versions\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id]);
         return $result;
     }
 
@@ -106,7 +106,7 @@ final class Versions extends \ElifeSDK\Client
     public function getByVersion(\ElifeSDK\PathParams\Articles\ById\Versions\ByVersion $identifier): \ElifeSDK\Responses\Articles\ById\Versions\ByVersion\Get\ArticlePoaResponse|\ElifeSDK\Responses\Articles\ById\Versions\ByVersion\Get\ArticleVorResponse
     {
         /** @var \ElifeSDK\Responses\Articles\ById\Versions\ByVersion\Get\ArticlePoaResponse|\ElifeSDK\Responses\Articles\ById\Versions\ByVersion\Get\ArticleVorResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_VERSION), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_VERSION), path: $identifier);
         return $result;
     }
 }

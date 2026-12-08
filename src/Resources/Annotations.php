@@ -32,10 +32,13 @@ final class Annotations extends \ElifeSDK\Client
     /**
      * Get a list of annotations, sorted by date.
      */
-    public function get(\ElifeSDK\GetParams\Annotations $params): \ElifeSDK\Responses\Annotations\Get
+    public function get(?\ElifeSDK\Params\Query\Annotations\Get $query = null): \ElifeSDK\Responses\Annotations\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \ElifeSDK\Responses\Annotations\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

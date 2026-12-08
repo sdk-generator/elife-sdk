@@ -10,8 +10,8 @@ final class ById extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a metric for a piece of content
      */
-    public static function getByMetric(\ElifeSDK\PathParams\Metrics\ByType\ById\ByMetric $identifier, ?\ElifeSDK\GetParams\Metrics\ByType\ById\ByMetric $params = null): \ElifeSDK\Responses\Metrics\ByType\ById\ByMetric\Get
+    public static function getByMetric(\ElifeSDK\PathParams\Metrics\ByType\ById\ByMetric $identifier, ?\ElifeSDK\Params\Query\Metrics\ByType\ById\ByMetric\Get $query = null): \ElifeSDK\Responses\Metrics\ByType\ById\ByMetric\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Metrics\ByType\ById::class)->getByMetric($identifier, $params);
+        return self::client()->resource(\ElifeSDK\Resources\Metrics\ByType\ById::class)->getByMetric($identifier, $query);
     }
 }

@@ -7,92 +7,52 @@ namespace ElifeSDK\DTOs\Video;
 final class CaptionDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\MathML::class, \ElifeSDK\DTOs\Paragraph::class, \ElifeSDK\DTOs\DTO9Variant3DTO::class];
-    protected const array BRANCH_SCHEMAS = [
+    protected const array SELECTOR = [
         [
-            'kind' => 'reference',
-            'ref' => 'MathML',
-        ],
-        [
-            'kind' => 'reference',
-            'ref' => 'Paragraph',
-        ],
-        [
-            'kind' => 'object',
-            'properties' => [
-                'id' => [
-                    'kind' => 'reference',
-                    'ref' => 'HTMLID',
-                ],
-                'tables' => [
-                    'kind' => 'array',
-                    'items' => [
-                        'kind' => 'string',
-                        'rules' => [
-                            'pattern' => '^<table>[\\s\\S]+</table>$',
-                        ],
-                    ],
-                ],
-                'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'table',
-                    ],
-                ],
-            ],
-            'additional' => false,
-        ],
-    ];
-    protected const array SCHEMA_DEFINITIONS = [
-        'HTMLID' => [
-            'kind' => 'string',
-            'rules' => [
-                'pattern' => '^[^\\s]+$',
-            ],
-        ],
-        'MathML' => [
-            'kind' => 'object',
-            'properties' => [
-                'id' => [
-                    'kind' => 'reference',
-                    'ref' => 'HTMLID',
-                ],
-                'label' => [
-                    'kind' => 'string',
-                ],
-                'mathml' => [
-                    'kind' => 'string',
-                    'rules' => [
-                        'pattern' => '^<math>[\\s\\S]+</math>$',
-                    ],
-                ],
-                'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'mathml',
-                    ],
-                ],
+            'json' => [
+                'object',
             ],
             'required' => [
                 'mathml',
                 'type',
             ],
-        ],
-        'Paragraph' => [
-            'kind' => 'object',
-            'properties' => [
-                'text' => [
-                    'kind' => 'string',
-                ],
+            'enum' => [
                 'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'paragraph',
-                    ],
+                    'mathml',
                 ],
+            ],
+        ],
+        [
+            'json' => [
+                'object',
             ],
             'required' => [
                 'text',
                 'type',
+            ],
+            'enum' => [
+                'type' => [
+                    'paragraph',
+                ],
+            ],
+        ],
+        [
+            'json' => [
+                'object',
+            ],
+            'enum' => [
+                'type' => [
+                    'table',
+                ],
+            ],
+        ],
+    ];
+    protected const array MAP = [
+        'object' => [
+            'type' => [
+                'mathml' => 'ElifeSDK\\DTOs\\MathML',
+                'paragraph' => 'ElifeSDK\\DTOs\\Paragraph',
+                'table' => 'ElifeSDK\\DTOs\\DTO9Variant3DTO',
             ],
         ],
     ];

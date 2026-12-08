@@ -10,8 +10,8 @@ final class ByType extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of recommendations.
      */
-    public static function getById(\ElifeSDK\PathParams\Recommendations\ByType\ById $identifier, ?\ElifeSDK\GetParams\Recommendations\ByType\ById $params = null): \ElifeSDK\Responses\Recommendations\ByType\ById\Get
+    public static function getById(\ElifeSDK\PathParams\Recommendations\ByType\ById $identifier, ?\ElifeSDK\Params\Query\Recommendations\ByType\ById\Get $query = null): \ElifeSDK\Responses\Recommendations\ByType\ById\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Recommendations\ByType::class)->getById($identifier, $params);
+        return self::client()->resource(\ElifeSDK\Resources\Recommendations\ByType::class)->getById($identifier, $query);
     }
 }

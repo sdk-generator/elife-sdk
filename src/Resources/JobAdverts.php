@@ -32,10 +32,10 @@ final class JobAdverts extends \ElifeSDK\Client
     /**
      * Get a list of job adverts, sorted by publication date.
      */
-    public function get(?\ElifeSDK\GetParams\JobAdverts $params = null): \ElifeSDK\Responses\JobAdverts\Get
+    public function get(?\ElifeSDK\Params\Query\JobAdverts\Get $query = null): \ElifeSDK\Responses\JobAdverts\Get
     {
         /** @var \ElifeSDK\Responses\JobAdverts\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class JobAdverts extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\JobAdverts\ById\Get\JobAdvertsByIdResponse
     {
         /** @var \ElifeSDK\Responses\JobAdverts\ById\Get\JobAdvertsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

@@ -10,9 +10,9 @@ final class Collections extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of collections, sorted by date.
      */
-    public static function get(?\ElifeSDK\GetParams\Collections $params = null): \ElifeSDK\Responses\Collections\Get
+    public static function get(?\ElifeSDK\Params\Query\Collections\Get $query = null): \ElifeSDK\Responses\Collections\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Collections::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Collections::class)->get($query);
     }
 
     /** GET /collections/{id} [operationId: get.collections.by.id] */

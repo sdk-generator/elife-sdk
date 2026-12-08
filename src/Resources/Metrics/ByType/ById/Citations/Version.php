@@ -34,7 +34,7 @@ final class Version extends \ElifeSDK\Client
     public function getByVersion(\ElifeSDK\PathParams\Metrics\ByType\ById\Citations\Version\ByVersion $identifier): \ElifeSDK\Collections\Metrics\ByType\ById\Citations\Version\ByVersion\Get\VersionByVersionCollection
     {
         /** @var \ElifeSDK\Collections\Metrics\ByType\ById\Citations\Version\ByVersion\Get\VersionByVersionCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_VERSION), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_VERSION), path: $identifier);
         return $result;
     }
 }

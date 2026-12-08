@@ -10,9 +10,9 @@ final class Digests extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of digests, sorted by start date.
      */
-    public static function get(?\ElifeSDK\GetParams\Digests $params = null): \ElifeSDK\Responses\Digests\Get
+    public static function get(?\ElifeSDK\Params\Query\Digests\Get $query = null): \ElifeSDK\Responses\Digests\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Digests::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Digests::class)->get($query);
     }
 
     /** GET /digests/{id} [operationId: get.digests.by.id] */
@@ -28,8 +28,8 @@ final class Digests extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Upsert a digest.
      */
-    public static function putById(string $id, \ElifeSDK\Requests\Put\Digests\By\IdBodyRequest $payload): void
+    public static function putById(string $id, \ElifeSDK\Requests\Put\Digests\By\IdBodyRequest $body): void
     {
-        self::client()->resource(\ElifeSDK\Resources\Digests::class)->putById($id, $payload);
+        self::client()->resource(\ElifeSDK\Resources\Digests::class)->putById($id, $body);
     }
 }

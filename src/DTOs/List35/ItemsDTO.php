@@ -7,25 +7,16 @@ namespace ElifeSDK\DTOs\List35;
 final class ItemsDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = ['string', 'array'];
-    protected const array BRANCH_SCHEMAS = [
+    protected const array SELECTOR = [
         [
-            'kind' => 'string',
+            'json' => [
+                'string',
+            ],
         ],
         [
-            'kind' => 'array',
-            'rules' => [
-                'schema' => [
-                    'type' => 'array',
-                    'items' => true,
-                ],
-            ],
-            'items' => [
-                'kind' => 'mixed',
-                'rules' => [
-                    'schema' => true,
-                ],
+            'json' => [
+                'array',
             ],
         ],
     ];
-    protected const array SCHEMA_DEFINITIONS = [];
 }

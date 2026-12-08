@@ -27,19 +27,15 @@ final class PromotionalCollections extends \ElifeSDK\Client
         ],
         'responseType' => '\\ElifeSDK\\Responses\\PromotionalCollections\\Get',
         'responseMediaType' => 'application/vnd.elife.promotional-collection-list+json;version=1',
-        'querySerialization' => [
-            'containing[]' => 'multi',
-            'subject[]' => 'multi',
-        ],
     ];
 
     /**
      * Get a list of promotional collections, sorted by date.
      */
-    public function get(?\ElifeSDK\GetParams\PromotionalCollections $params = null): \ElifeSDK\Responses\PromotionalCollections\Get
+    public function get(?\ElifeSDK\Params\Query\PromotionalCollections\Get $query = null): \ElifeSDK\Responses\PromotionalCollections\Get
     {
         /** @var \ElifeSDK\Responses\PromotionalCollections\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -78,7 +74,7 @@ final class PromotionalCollections extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\PromotionalCollections\ById\Get\PromotionalCollectionsByIdResponse
     {
         /** @var \ElifeSDK\Responses\PromotionalCollections\ById\Get\PromotionalCollectionsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

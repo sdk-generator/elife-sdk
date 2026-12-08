@@ -32,10 +32,10 @@ final class Profiles extends \ElifeSDK\Client
     /**
      * Get a list of profiles, sorted by surname then given name.
      */
-    public function get(?\ElifeSDK\GetParams\Profiles $params = null): \ElifeSDK\Responses\Profiles\Get
+    public function get(?\ElifeSDK\Params\Query\Profiles\Get $query = null): \ElifeSDK\Responses\Profiles\Get
     {
         /** @var \ElifeSDK\Responses\Profiles\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class Profiles extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\Profiles\ById\Get\ProfilesByIdResponse
     {
         /** @var \ElifeSDK\Responses\Profiles\ById\Get\ProfilesByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

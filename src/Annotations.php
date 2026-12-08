@@ -10,8 +10,8 @@ final class Annotations extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of annotations, sorted by date.
      */
-    public static function get(\ElifeSDK\GetParams\Annotations $params): \ElifeSDK\Responses\Annotations\Get
+    public static function get(?\ElifeSDK\Params\Query\Annotations\Get $query = null): \ElifeSDK\Responses\Annotations\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Annotations::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Annotations::class)->get($query);
     }
 }

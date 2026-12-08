@@ -10,9 +10,9 @@ final class Interviews extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of interviews, sorted by publication date.
      */
-    public static function get(?\ElifeSDK\GetParams\Interviews $params = null): \ElifeSDK\Responses\Interviews\Get
+    public static function get(?\ElifeSDK\Params\Query\Interviews\Get $query = null): \ElifeSDK\Responses\Interviews\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Interviews::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Interviews::class)->get($query);
     }
 
     /** GET /interviews/{id} [operationId: get.interviews.by.id] */

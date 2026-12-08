@@ -37,13 +37,12 @@ composer require sdk-generator/elife-sdk
 use ElifeSDK\Articles;
 use ElifeSDK\Configuration;
 use ElifeSDK\ELifeSciencesAPISDK;
-use ElifeSDK\GetParams\Subjects as SubjectsParams;
+use ElifeSDK\Params\Query\Subjects\Get as SubjectsParams;
 use ElifeSDK\Subjects;
 
 ELifeSciencesAPISDK::configure(new Configuration());
 
-$params = new SubjectsParams();
-$params->perPage = 5;
+$params = new SubjectsParams(perPage: 5);
 $subjects = Subjects::get($params);
 echo $subjects->total, " subjects\n";
 foreach ($subjects->items as $subject) {
@@ -96,7 +95,7 @@ try {
 - The API is open; eLife asks heavy users to be considerate. Cache what you can.
 - Article content (abstracts, bodies) is a typed tree of blocks (paragraphs, sections, figures, tables...): each block is its own model.
 - Answers are versioned media types: the SDK reads the newest version of each, as a client that names none receives it.
-- Version `0.1.0` is a first release: the API of the SDK follows the source description, and a regenerated one can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 
 ## Documentation
 

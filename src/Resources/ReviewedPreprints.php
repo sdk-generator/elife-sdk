@@ -32,10 +32,10 @@ final class ReviewedPreprints extends \ElifeSDK\Client
     /**
      * Get a list of Reviewed preprints, sorted by date.
      */
-    public function get(?\ElifeSDK\GetParams\ReviewedPreprints $params = null): \ElifeSDK\Responses\ReviewedPreprints\Get
+    public function get(?\ElifeSDK\Params\Query\ReviewedPreprints\Get $query = null): \ElifeSDK\Responses\ReviewedPreprints\Get
     {
         /** @var \ElifeSDK\Responses\ReviewedPreprints\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class ReviewedPreprints extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\ReviewedPreprints\ById\Get\ReviewedPreprintsByIdResponse
     {
         /** @var \ElifeSDK\Responses\ReviewedPreprints\ById\Get\ReviewedPreprintsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

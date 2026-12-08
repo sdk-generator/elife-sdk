@@ -10,9 +10,9 @@ final class LabsPosts extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of labs posts, sorted by publication date.
      */
-    public static function get(?\ElifeSDK\GetParams\LabsPosts $params = null): \ElifeSDK\Responses\LabsPosts\Get
+    public static function get(?\ElifeSDK\Params\Query\LabsPosts\Get $query = null): \ElifeSDK\Responses\LabsPosts\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\LabsPosts::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\LabsPosts::class)->get($query);
     }
 
     /** GET /labs-posts/{id} [operationId: get.labs-posts.by.id] */

@@ -10,9 +10,9 @@ final class Articles extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of articles, sorted by date.
      */
-    public static function get(?\ElifeSDK\GetParams\Articles $params = null): \ElifeSDK\Responses\Articles\Get
+    public static function get(?\ElifeSDK\Params\Query\Articles\Get $query = null): \ElifeSDK\Responses\Articles\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Articles::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Articles::class)->get($query);
     }
 
     /** GET /articles/{id} [operationId: get.articles.by.id] */

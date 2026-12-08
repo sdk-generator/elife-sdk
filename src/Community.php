@@ -10,8 +10,8 @@ final class Community extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of community-relevant content, sorted by date.
      */
-    public static function get(?\ElifeSDK\GetParams\Community $params = null): \ElifeSDK\Responses\Community\Get
+    public static function get(?\ElifeSDK\Params\Query\Community\Get $query = null): \ElifeSDK\Responses\Community\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Community::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Community::class)->get($query);
     }
 }

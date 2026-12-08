@@ -27,18 +27,15 @@ final class PressPackages extends \ElifeSDK\Client
         ],
         'responseType' => '\\ElifeSDK\\Responses\\PressPackages\\Get',
         'responseMediaType' => 'application/vnd.elife.press-package-list+json;version=1',
-        'querySerialization' => [
-            'subject[]' => 'multi',
-        ],
     ];
 
     /**
      * Get a list of press packages, sorted by publication date.
      */
-    public function get(?\ElifeSDK\GetParams\PressPackages $params = null): \ElifeSDK\Responses\PressPackages\Get
+    public function get(?\ElifeSDK\Params\Query\PressPackages\Get $query = null): \ElifeSDK\Responses\PressPackages\Get
     {
         /** @var \ElifeSDK\Responses\PressPackages\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -77,7 +74,7 @@ final class PressPackages extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\PressPackages\ById\Get\PressPackagesByIdResponse
     {
         /** @var \ElifeSDK\Responses\PressPackages\ById\Get\PressPackagesByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

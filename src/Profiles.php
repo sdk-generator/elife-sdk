@@ -10,9 +10,9 @@ final class Profiles extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of profiles, sorted by surname then given name.
      */
-    public static function get(?\ElifeSDK\GetParams\Profiles $params = null): \ElifeSDK\Responses\Profiles\Get
+    public static function get(?\ElifeSDK\Params\Query\Profiles\Get $query = null): \ElifeSDK\Responses\Profiles\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Profiles::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Profiles::class)->get($query);
     }
 
     /** GET /profiles/{id} [operationId: get.profiles.by.id] */

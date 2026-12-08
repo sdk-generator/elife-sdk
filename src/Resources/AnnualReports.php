@@ -32,10 +32,10 @@ final class AnnualReports extends \ElifeSDK\Client
     /**
      * Get a list of annual reports, sorted by year.
      */
-    public function get(?\ElifeSDK\GetParams\AnnualReports $params = null): \ElifeSDK\Responses\AnnualReports\Get
+    public function get(?\ElifeSDK\Params\Query\AnnualReports\Get $query = null): \ElifeSDK\Responses\AnnualReports\Get
     {
         /** @var \ElifeSDK\Responses\AnnualReports\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -79,7 +79,7 @@ final class AnnualReports extends \ElifeSDK\Client
     public function getByYear(int $year): \ElifeSDK\Responses\AnnualReports\ByYear\Get
     {
         /** @var \ElifeSDK\Responses\AnnualReports\ByYear\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_YEAR), path: ['year' => $year]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_YEAR), path: ['year' => $year]);
         return $result;
     }
 }

@@ -27,19 +27,15 @@ final class People extends \ElifeSDK\Client
         ],
         'responseType' => '\\ElifeSDK\\Responses\\People\\Get',
         'responseMediaType' => 'application/vnd.elife.person-list+json;version=1',
-        'querySerialization' => [
-            'subject[]' => 'multi',
-            'type[]' => 'multi',
-        ],
     ];
 
     /**
      * Get a list of people, sorted by surname then given name.
      */
-    public function get(?\ElifeSDK\GetParams\People $params = null): \ElifeSDK\Responses\People\Get
+    public function get(?\ElifeSDK\Params\Query\People\Get $query = null): \ElifeSDK\Responses\People\Get
     {
         /** @var \ElifeSDK\Responses\People\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -78,7 +74,7 @@ final class People extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\People\ById\Get\PeopleByIdResponse
     {
         /** @var \ElifeSDK\Responses\People\ById\Get\PeopleByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }
