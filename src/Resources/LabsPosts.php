@@ -32,10 +32,10 @@ final class LabsPosts extends \ElifeSDK\Client
     /**
      * Get a list of labs posts, sorted by publication date.
      */
-    public function get(?\ElifeSDK\GetParams\LabsPosts $params = null): \ElifeSDK\Responses\LabsPosts\Get
+    public function get(?\ElifeSDK\Params\Query\LabsPosts\Get $query = null): \ElifeSDK\Responses\LabsPosts\Get
     {
         /** @var \ElifeSDK\Responses\LabsPosts\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class LabsPosts extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\LabsPosts\ById\Get\LabsPostsByIdResponse
     {
         /** @var \ElifeSDK\Responses\LabsPosts\ById\Get\LabsPostsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

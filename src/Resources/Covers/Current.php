@@ -25,7 +25,7 @@ final class Current extends \ElifeSDK\Client
     public function get(): \ElifeSDK\Responses\Covers\Current\Get
     {
         /** @var \ElifeSDK\Responses\Covers\Current\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

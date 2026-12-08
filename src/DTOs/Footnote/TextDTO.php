@@ -7,67 +7,41 @@ namespace ElifeSDK\DTOs\Footnote;
 final class TextDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Paragraph::class, \ElifeSDK\DTOs\MathML::class];
-    protected const array BRANCH_SCHEMAS = [
+    protected const array SELECTOR = [
         [
-            'kind' => 'reference',
-            'ref' => 'Paragraph',
-        ],
-        [
-            'kind' => 'reference',
-            'ref' => 'MathML',
-        ],
-    ];
-    protected const array SCHEMA_DEFINITIONS = [
-        'HTMLID' => [
-            'kind' => 'string',
-            'rules' => [
-                'pattern' => '^[^\\s]+$',
+            'json' => [
+                'object',
+            ],
+            'required' => [
+                'text',
+                'type',
+            ],
+            'enum' => [
+                'type' => [
+                    'paragraph',
+                ],
             ],
         ],
-        'MathML' => [
-            'kind' => 'object',
-            'properties' => [
-                'id' => [
-                    'kind' => 'reference',
-                    'ref' => 'HTMLID',
-                ],
-                'label' => [
-                    'kind' => 'string',
-                ],
-                'mathml' => [
-                    'kind' => 'string',
-                    'rules' => [
-                        'pattern' => '^<math>[\\s\\S]+</math>$',
-                    ],
-                ],
-                'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'mathml',
-                    ],
-                ],
+        [
+            'json' => [
+                'object',
             ],
             'required' => [
                 'mathml',
                 'type',
             ],
-        ],
-        'Paragraph' => [
-            'kind' => 'object',
-            'properties' => [
-                'text' => [
-                    'kind' => 'string',
-                ],
+            'enum' => [
                 'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'paragraph',
-                    ],
+                    'mathml',
                 ],
             ],
-            'required' => [
-                'text',
-                'type',
+        ],
+    ];
+    protected const array MAP = [
+        'object' => [
+            'type' => [
+                'paragraph' => 'ElifeSDK\\DTOs\\Paragraph',
+                'mathml' => 'ElifeSDK\\DTOs\\MathML',
             ],
         ],
     ];

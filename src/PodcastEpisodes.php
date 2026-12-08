@@ -10,9 +10,9 @@ final class PodcastEpisodes extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of episodes, sorted by number.
      */
-    public static function get(?\ElifeSDK\GetParams\PodcastEpisodes $params = null): \ElifeSDK\Responses\PodcastEpisodes\Get
+    public static function get(?\ElifeSDK\Params\Query\PodcastEpisodes\Get $query = null): \ElifeSDK\Responses\PodcastEpisodes\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\PodcastEpisodes::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\PodcastEpisodes::class)->get($query);
     }
 
     /** GET /podcast-episodes/{number} [operationId: get.podcast-episodes.by.number] */

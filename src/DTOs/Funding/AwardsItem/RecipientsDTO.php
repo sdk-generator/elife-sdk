@@ -7,87 +7,41 @@ namespace ElifeSDK\DTOs\Funding\AwardsItem;
 final class RecipientsDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\RecipientsDTOVariant1DTO::class, \ElifeSDK\DTOs\RecipientsDTOVariant2DTO::class];
-    protected const array BRANCH_SCHEMAS = [
+    protected const array SELECTOR = [
         [
-            'kind' => 'allOf',
-            'branches' => [
-                [
-                    'kind' => 'object',
-                    'properties' => [
-                        'type' => [
-                            'kind' => 'string',
-                            'enum' => [
-                                'person',
-                            ],
-                        ],
-                    ],
-                    'required' => [
-                        'type',
-                    ],
-                ],
-                [
-                    'kind' => 'reference',
-                    'ref' => 'Person',
-                ],
-            ],
-        ],
-        [
-            'kind' => 'object',
-            'properties' => [
-                'name' => [
-                    'kind' => 'string',
-                    'rules' => [
-                        'minLength' => 1,
-                    ],
-                ],
-                'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'group',
-                    ],
-                ],
+            'json' => [
+                'object',
             ],
             'required' => [
                 'name',
                 'type',
             ],
-        ],
-    ];
-    protected const array SCHEMA_DEFINITIONS = [
-        'Name' => [
-            'kind' => 'object',
-            'properties' => [
-                'index' => [
-                    'kind' => 'mixed',
-                ],
-                'preferred' => [
-                    'kind' => 'string',
-                    'rules' => [
-                        'minLength' => 1,
-                    ],
+            'enum' => [
+                'type' => [
+                    'person',
                 ],
             ],
-            'required' => [
-                'index',
-                'preferred',
-            ],
         ],
-        'Person' => [
-            'kind' => 'object',
-            'properties' => [
-                'name' => [
-                    'kind' => 'reference',
-                    'ref' => 'Name',
-                ],
-                'orcid' => [
-                    'kind' => 'string',
-                    'rules' => [
-                        'pattern' => '^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$',
-                    ],
-                ],
+        [
+            'json' => [
+                'object',
             ],
             'required' => [
                 'name',
+                'type',
+            ],
+            'enum' => [
+                'type' => [
+                    'group',
+                ],
+            ],
+        ],
+    ];
+    protected const array MAP = [
+        'object' => [
+            'type' => [
+                'person' => 'ElifeSDK\\DTOs\\RecipientsDTOVariant1DTO',
+                'group' => 'ElifeSDK\\DTOs\\RecipientsDTOVariant2DTO',
             ],
         ],
     ];

@@ -10,9 +10,9 @@ final class People extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of people, sorted by surname then given name.
      */
-    public static function get(?\ElifeSDK\GetParams\People $params = null): \ElifeSDK\Responses\People\Get
+    public static function get(?\ElifeSDK\Params\Query\People\Get $query = null): \ElifeSDK\Responses\People\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\People::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\People::class)->get($query);
     }
 
     /** GET /people/{id} [operationId: get.people.by.id] */

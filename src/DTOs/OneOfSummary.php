@@ -7,90 +7,51 @@ namespace ElifeSDK\DTOs;
 final class OneOfSummary extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Paragraph::class, \ElifeSDK\DTOs\List35::class];
-    protected const array BRANCH_SCHEMAS = [
+    protected const array SELECTOR = [
         [
-            'kind' => 'reference',
-            'ref' => 'Paragraph',
-        ],
-        [
-            'kind' => 'reference',
-            'ref' => 'List35',
-        ],
-    ];
-    protected const array SCHEMA_DEFINITIONS = [
-        'List35' => [
-            'kind' => 'object',
-            'properties' => [
-                'items' => [
-                    'kind' => 'array',
-                    'rules' => [
-                        'minItems' => 1,
-                    ],
-                    'items' => [
-                        'kind' => 'oneOf',
-                        'branches' => [
-                            [
-                                'kind' => 'string',
-                            ],
-                            [
-                                'kind' => 'array',
-                                'rules' => [
-                                    'schema' => [
-                                        'type' => 'array',
-                                        'items' => true,
-                                    ],
-                                ],
-                                'items' => [
-                                    'kind' => 'mixed',
-                                    'rules' => [
-                                        'schema' => true,
-                                    ],
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-                'prefix' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'alpha-lower',
-                        'alpha-upper',
-                        'bullet',
-                        'none',
-                        'number',
-                        'roman-lower',
-                        'roman-upper',
-                    ],
-                ],
+            'json' => [
+                'object',
+            ],
+            'required' => [
+                'text',
+                'type',
+            ],
+            'enum' => [
                 'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'list',
-                    ],
+                    'paragraph',
                 ],
+            ],
+        ],
+        [
+            'json' => [
+                'object',
             ],
             'required' => [
                 'items',
                 'prefix',
                 'type',
             ],
-        ],
-        'Paragraph' => [
-            'kind' => 'object',
-            'properties' => [
-                'text' => [
-                    'kind' => 'string',
+            'enum' => [
+                'prefix' => [
+                    'alpha-lower',
+                    'alpha-upper',
+                    'bullet',
+                    'none',
+                    'number',
+                    'roman-lower',
+                    'roman-upper',
                 ],
                 'type' => [
-                    'kind' => 'string',
-                    'enum' => [
-                        'paragraph',
-                    ],
+                    'list',
                 ],
             ],
-            'required' => [
-                'text',
-                'type',
+        ],
+    ];
+    protected const array MAP = [
+        'object' => [
+            'type' => [
+                'paragraph' => 'ElifeSDK\\DTOs\\Paragraph',
+                'list' => 'ElifeSDK\\DTOs\\List35',
             ],
         ],
     ];

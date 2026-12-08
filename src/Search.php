@@ -10,8 +10,8 @@ final class Search extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Search.
      */
-    public static function get(\ElifeSDK\GetParams\Search $params): \ElifeSDK\Responses\Search\Get
+    public static function get(?\ElifeSDK\Params\Query\Search\Get $query = null): \ElifeSDK\Responses\Search\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Search::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Search::class)->get($query);
     }
 }

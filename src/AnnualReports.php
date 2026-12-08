@@ -10,9 +10,9 @@ final class AnnualReports extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of annual reports, sorted by year.
      */
-    public static function get(?\ElifeSDK\GetParams\AnnualReports $params = null): \ElifeSDK\Responses\AnnualReports\Get
+    public static function get(?\ElifeSDK\Params\Query\AnnualReports\Get $query = null): \ElifeSDK\Responses\AnnualReports\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\AnnualReports::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\AnnualReports::class)->get($query);
     }
 
     /** GET /annual-reports/{year} [operationId: get.annual-reports.by.year] */

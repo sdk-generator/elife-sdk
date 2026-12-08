@@ -25,7 +25,7 @@ final class Current extends \ElifeSDK\Client
     public function get(string $list_): \ElifeSDK\Responses\Highlights\ByListResource\Current\Get
     {
         /** @var \ElifeSDK\Responses\Highlights\ByListResource\Current\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['list' => $list_]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['list' => $list_]);
         return $result;
     }
 }

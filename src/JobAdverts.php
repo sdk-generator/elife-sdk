@@ -10,9 +10,9 @@ final class JobAdverts extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of job adverts, sorted by publication date.
      */
-    public static function get(?\ElifeSDK\GetParams\JobAdverts $params = null): \ElifeSDK\Responses\JobAdverts\Get
+    public static function get(?\ElifeSDK\Params\Query\JobAdverts\Get $query = null): \ElifeSDK\Responses\JobAdverts\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\JobAdverts::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\JobAdverts::class)->get($query);
     }
 
     /** GET /job-adverts/{id} [operationId: get.job-adverts.by.id] */

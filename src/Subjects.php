@@ -10,9 +10,9 @@ final class Subjects extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of subjects, sorted by name.
      */
-    public static function get(?\ElifeSDK\GetParams\Subjects $params = null): \ElifeSDK\Responses\Subjects\Get
+    public static function get(?\ElifeSDK\Params\Query\Subjects\Get $query = null): \ElifeSDK\Responses\Subjects\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Subjects::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Subjects::class)->get($query);
     }
 
     /** GET /subjects/{id} [operationId: get.subjects.by.id] */

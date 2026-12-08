@@ -10,9 +10,9 @@ final class ReviewedPreprints extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of Reviewed preprints, sorted by date.
      */
-    public static function get(?\ElifeSDK\GetParams\ReviewedPreprints $params = null): \ElifeSDK\Responses\ReviewedPreprints\Get
+    public static function get(?\ElifeSDK\Params\Query\ReviewedPreprints\Get $query = null): \ElifeSDK\Responses\ReviewedPreprints\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\ReviewedPreprints::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\ReviewedPreprints::class)->get($query);
     }
 
     /** GET /reviewed-preprints/{id} [operationId: get.reviewed-preprints.by.id] */

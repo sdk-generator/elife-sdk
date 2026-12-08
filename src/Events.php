@@ -10,9 +10,9 @@ final class Events extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of events, sorted by start date.
      */
-    public static function get(?\ElifeSDK\GetParams\Events $params = null): \ElifeSDK\Responses\Events\Get
+    public static function get(?\ElifeSDK\Params\Query\Events\Get $query = null): \ElifeSDK\Responses\Events\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Events::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Events::class)->get($query);
     }
 
     /** GET /events/{id} [operationId: get.events.by.id] */

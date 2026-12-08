@@ -32,10 +32,10 @@ final class Articles extends \ElifeSDK\Client
     /**
      * Get a list of articles, sorted by date.
      */
-    public function get(?\ElifeSDK\GetParams\Articles $params = null): \ElifeSDK\Responses\Articles\Get
+    public function get(?\ElifeSDK\Params\Query\Articles\Get $query = null): \ElifeSDK\Responses\Articles\Get
     {
         /** @var \ElifeSDK\Responses\Articles\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -92,7 +92,7 @@ final class Articles extends \ElifeSDK\Client
     public function getById(int $id): \ElifeSDK\Responses\Articles\ById\Get\ArticlePoaResponse|\ElifeSDK\Responses\Articles\ById\Get\ArticleVorResponse
     {
         /** @var \ElifeSDK\Responses\Articles\ById\Get\ArticlePoaResponse|\ElifeSDK\Responses\Articles\ById\Get\ArticleVorResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

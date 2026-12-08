@@ -32,10 +32,10 @@ final class Covers extends \ElifeSDK\Client
     /**
      * Get a list of covers.
      */
-    public function get(?\ElifeSDK\GetParams\Covers $params = null): \ElifeSDK\Responses\Covers\Get
+    public function get(?\ElifeSDK\Params\Query\Covers\Get $query = null): \ElifeSDK\Responses\Covers\Get
     {
         /** @var \ElifeSDK\Responses\Covers\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

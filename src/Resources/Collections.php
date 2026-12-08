@@ -27,19 +27,15 @@ final class Collections extends \ElifeSDK\Client
         ],
         'responseType' => '\\ElifeSDK\\Responses\\Collections\\Get',
         'responseMediaType' => 'application/vnd.elife.collection-list+json;version=1',
-        'querySerialization' => [
-            'containing[]' => 'multi',
-            'subject[]' => 'multi',
-        ],
     ];
 
     /**
      * Get a list of collections, sorted by date.
      */
-    public function get(?\ElifeSDK\GetParams\Collections $params = null): \ElifeSDK\Responses\Collections\Get
+    public function get(?\ElifeSDK\Params\Query\Collections\Get $query = null): \ElifeSDK\Responses\Collections\Get
     {
         /** @var \ElifeSDK\Responses\Collections\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -78,7 +74,7 @@ final class Collections extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\Collections\ById\Get\CollectionsByIdResponse
     {
         /** @var \ElifeSDK\Responses\Collections\ById\Get\CollectionsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

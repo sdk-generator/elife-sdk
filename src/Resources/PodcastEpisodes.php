@@ -27,18 +27,15 @@ final class PodcastEpisodes extends \ElifeSDK\Client
         ],
         'responseType' => '\\ElifeSDK\\Responses\\PodcastEpisodes\\Get',
         'responseMediaType' => 'application/vnd.elife.podcast-episode-list+json;version=1',
-        'querySerialization' => [
-            'containing[]' => 'multi',
-        ],
     ];
 
     /**
      * Get a list of episodes, sorted by number.
      */
-    public function get(?\ElifeSDK\GetParams\PodcastEpisodes $params = null): \ElifeSDK\Responses\PodcastEpisodes\Get
+    public function get(?\ElifeSDK\Params\Query\PodcastEpisodes\Get $query = null): \ElifeSDK\Responses\PodcastEpisodes\Get
     {
         /** @var \ElifeSDK\Responses\PodcastEpisodes\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -82,7 +79,7 @@ final class PodcastEpisodes extends \ElifeSDK\Client
     public function getByNumber(int $number): \ElifeSDK\Responses\PodcastEpisodes\ByNumber\Get\PodcastEpisodesByNumberResponse
     {
         /** @var \ElifeSDK\Responses\PodcastEpisodes\ByNumber\Get\PodcastEpisodesByNumberResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_NUMBER), path: ['number' => $number]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_NUMBER), path: ['number' => $number]);
         return $result;
     }
 }

@@ -7,13 +7,12 @@ require __DIR__ . '/../vendor/autoload.php';
 use ElifeSDK\Articles;
 use ElifeSDK\Configuration;
 use ElifeSDK\ELifeSciencesAPISDK;
-use ElifeSDK\GetParams\Subjects as SubjectsParams;
+use ElifeSDK\Params\Query\Subjects\Get as SubjectsParams;
 use ElifeSDK\Subjects;
 
 ELifeSciencesAPISDK::configure(new Configuration());
 
-$params = new SubjectsParams();
-$params->perPage = 5;
+$params = new SubjectsParams(perPage: 5);
 $subjects = Subjects::get($params);
 echo $subjects->total, " subjects\n";
 foreach ($subjects->items as $subject) {

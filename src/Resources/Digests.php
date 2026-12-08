@@ -32,10 +32,10 @@ final class Digests extends \ElifeSDK\Client
     /**
      * Get a list of digests, sorted by start date.
      */
-    public function get(?\ElifeSDK\GetParams\Digests $params = null): \ElifeSDK\Responses\Digests\Get
+    public function get(?\ElifeSDK\Params\Query\Digests\Get $query = null): \ElifeSDK\Responses\Digests\Get
     {
         /** @var \ElifeSDK\Responses\Digests\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class Digests extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\Digests\ById\Get\DigestsByIdResponse
     {
         /** @var \ElifeSDK\Responses\Digests\ById\Get\DigestsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 
@@ -117,9 +117,9 @@ final class Digests extends \ElifeSDK\Client
     /**
      * Upsert a digest.
      */
-    public function putById(string $id, \ElifeSDK\Requests\Put\Digests\By\IdBodyRequest $payload): void
+    public function putById(string $id, \ElifeSDK\Requests\Put\Digests\By\IdBodyRequest $body): void
     {
-        $this->executeBody(self::operation(self::PUT_BY_ID), $payload, path: ['id' => $id]);
+        $this->executeInputs(self::operation(self::PUT_BY_ID), path: ['id' => $id], body: $body);
         return;
     }
 }

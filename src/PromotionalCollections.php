@@ -10,9 +10,9 @@ final class PromotionalCollections extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of promotional collections, sorted by date.
      */
-    public static function get(?\ElifeSDK\GetParams\PromotionalCollections $params = null): \ElifeSDK\Responses\PromotionalCollections\Get
+    public static function get(?\ElifeSDK\Params\Query\PromotionalCollections\Get $query = null): \ElifeSDK\Responses\PromotionalCollections\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\PromotionalCollections::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\PromotionalCollections::class)->get($query);
     }
 
     /** GET /promotional-collections/{id} [operationId: get.promotional-collections.by.id] */

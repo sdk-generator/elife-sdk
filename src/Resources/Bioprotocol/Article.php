@@ -25,7 +25,7 @@ final class Article extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\Bioprotocol\Article\ById\Get
     {
         /** @var \ElifeSDK\Responses\Bioprotocol\Article\ById\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

@@ -32,10 +32,10 @@ final class Interviews extends \ElifeSDK\Client
     /**
      * Get a list of interviews, sorted by publication date.
      */
-    public function get(?\ElifeSDK\GetParams\Interviews $params = null): \ElifeSDK\Responses\Interviews\Get
+    public function get(?\ElifeSDK\Params\Query\Interviews\Get $query = null): \ElifeSDK\Responses\Interviews\Get
     {
         /** @var \ElifeSDK\Responses\Interviews\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class Interviews extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\Interviews\ById\Get\InterviewsByIdResponse
     {
         /** @var \ElifeSDK\Responses\Interviews\ById\Get\InterviewsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

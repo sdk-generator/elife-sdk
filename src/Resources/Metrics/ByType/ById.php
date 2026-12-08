@@ -32,10 +32,10 @@ final class ById extends \ElifeSDK\Client
     /**
      * Get a metric for a piece of content
      */
-    public function getByMetric(\ElifeSDK\PathParams\Metrics\ByType\ById\ByMetric $identifier, ?\ElifeSDK\GetParams\Metrics\ByType\ById\ByMetric $params = null): \ElifeSDK\Responses\Metrics\ByType\ById\ByMetric\Get
+    public function getByMetric(\ElifeSDK\PathParams\Metrics\ByType\ById\ByMetric $identifier, ?\ElifeSDK\Params\Query\Metrics\ByType\ById\ByMetric\Get $query = null): \ElifeSDK\Responses\Metrics\ByType\ById\ByMetric\Get
     {
         /** @var \ElifeSDK\Responses\Metrics\ByType\ById\ByMetric\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_METRIC), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_METRIC), path: $identifier, query: $query);
         return $result;
     }
 }

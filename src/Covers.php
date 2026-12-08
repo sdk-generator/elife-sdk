@@ -10,8 +10,8 @@ final class Covers extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of covers.
      */
-    public static function get(?\ElifeSDK\GetParams\Covers $params = null): \ElifeSDK\Responses\Covers\Get
+    public static function get(?\ElifeSDK\Params\Query\Covers\Get $query = null): \ElifeSDK\Responses\Covers\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Covers::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\Covers::class)->get($query);
     }
 }

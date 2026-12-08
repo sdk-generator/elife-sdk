@@ -27,21 +27,18 @@ final class Search extends \ElifeSDK\Client
         ],
         'responseType' => '\\ElifeSDK\\Responses\\Search\\Get',
         'responseMediaType' => 'application/vnd.elife.search+json;version=2',
-        'querySerialization' => [
-            'elifeAssessmentSignificance[]' => 'multi',
-            'elifeAssessmentStrength[]' => 'multi',
-            'subject[]' => 'multi',
-            'type[]' => 'multi',
-        ],
     ];
 
     /**
      * Search.
      */
-    public function get(\ElifeSDK\GetParams\Search $params): \ElifeSDK\Responses\Search\Get
+    public function get(?\ElifeSDK\Params\Query\Search\Get $query = null): \ElifeSDK\Responses\Search\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \ElifeSDK\Responses\Search\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

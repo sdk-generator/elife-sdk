@@ -41,7 +41,7 @@ final class Related extends \ElifeSDK\Client
     public function get(int $id): \ElifeSDK\Collections\Articles\ById\Related\Get\ByIdRelatedCollection
     {
         /** @var \ElifeSDK\Collections\Articles\ById\Related\Get\ByIdRelatedCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id]);
         return $result;
     }
 }

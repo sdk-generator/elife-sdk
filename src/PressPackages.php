@@ -10,9 +10,9 @@ final class PressPackages extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of press packages, sorted by publication date.
      */
-    public static function get(?\ElifeSDK\GetParams\PressPackages $params = null): \ElifeSDK\Responses\PressPackages\Get
+    public static function get(?\ElifeSDK\Params\Query\PressPackages\Get $query = null): \ElifeSDK\Responses\PressPackages\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\PressPackages::class)->get($params);
+        return self::client()->resource(\ElifeSDK\Resources\PressPackages::class)->get($query);
     }
 
     /** GET /press-packages/{id} [operationId: get.press-packages.by.id] */

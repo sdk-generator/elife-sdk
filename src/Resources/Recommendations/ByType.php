@@ -32,10 +32,10 @@ final class ByType extends \ElifeSDK\Client
     /**
      * Get a list of recommendations.
      */
-    public function getById(\ElifeSDK\PathParams\Recommendations\ByType\ById $identifier, ?\ElifeSDK\GetParams\Recommendations\ByType\ById $params = null): \ElifeSDK\Responses\Recommendations\ByType\ById\Get
+    public function getById(\ElifeSDK\PathParams\Recommendations\ByType\ById $identifier, ?\ElifeSDK\Params\Query\Recommendations\ByType\ById\Get $query = null): \ElifeSDK\Responses\Recommendations\ByType\ById\Get
     {
         /** @var \ElifeSDK\Responses\Recommendations\ByType\ById\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 }

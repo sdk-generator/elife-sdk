@@ -32,10 +32,10 @@ final class Events extends \ElifeSDK\Client
     /**
      * Get a list of events, sorted by start date.
      */
-    public function get(?\ElifeSDK\GetParams\Events $params = null): \ElifeSDK\Responses\Events\Get
+    public function get(?\ElifeSDK\Params\Query\Events\Get $query = null): \ElifeSDK\Responses\Events\Get
     {
         /** @var \ElifeSDK\Responses\Events\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class Events extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\Events\ById\Get\EventsByIdResponse
     {
         /** @var \ElifeSDK\Responses\Events\ById\Get\EventsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

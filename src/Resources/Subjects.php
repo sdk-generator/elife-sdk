@@ -32,10 +32,10 @@ final class Subjects extends \ElifeSDK\Client
     /**
      * Get a list of subjects, sorted by name.
      */
-    public function get(?\ElifeSDK\GetParams\Subjects $params = null): \ElifeSDK\Responses\Subjects\Get
+    public function get(?\ElifeSDK\Params\Query\Subjects\Get $query = null): \ElifeSDK\Responses\Subjects\Get
     {
         /** @var \ElifeSDK\Responses\Subjects\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -74,7 +74,7 @@ final class Subjects extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\Subjects\ById\Get\SubjectsByIdResponse
     {
         /** @var \ElifeSDK\Responses\Subjects\ById\Get\SubjectsByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

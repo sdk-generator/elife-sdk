@@ -27,18 +27,15 @@ final class BlogArticles extends \ElifeSDK\Client
         ],
         'responseType' => '\\ElifeSDK\\Responses\\BlogArticles\\Get',
         'responseMediaType' => 'application/vnd.elife.blog-article-list+json;version=1',
-        'querySerialization' => [
-            'subject[]' => 'multi',
-        ],
     ];
 
     /**
      * Get a list of articles, sorted by publication date.
      */
-    public function get(?\ElifeSDK\GetParams\BlogArticles $params = null): \ElifeSDK\Responses\BlogArticles\Get
+    public function get(?\ElifeSDK\Params\Query\BlogArticles\Get $query = null): \ElifeSDK\Responses\BlogArticles\Get
     {
         /** @var \ElifeSDK\Responses\BlogArticles\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -77,7 +74,7 @@ final class BlogArticles extends \ElifeSDK\Client
     public function getById(string $id): \ElifeSDK\Responses\BlogArticles\ById\Get\BlogArticlesByIdResponse
     {
         /** @var \ElifeSDK\Responses\BlogArticles\ById\Get\BlogArticlesByIdResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

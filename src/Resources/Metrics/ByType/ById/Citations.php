@@ -29,7 +29,7 @@ final class Citations extends \ElifeSDK\Client
     public function get(\ElifeSDK\PathParams\Metrics\ByType\ById\Citations $identifier): \ElifeSDK\Collections\Metrics\ByType\ById\Citations\Get\ByIdCitationsCollection
     {
         /** @var \ElifeSDK\Collections\Metrics\ByType\ById\Citations\Get\ByIdCitationsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 }
