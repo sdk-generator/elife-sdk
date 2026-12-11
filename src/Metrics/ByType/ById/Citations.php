@@ -10,7 +10,7 @@ final class Citations extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get citation metrics for a piece of content
      */
-    public static function get(\ElifeSDK\PathParams\Metrics\ByType\ById\Citations $identifier): \ElifeSDK\Collections\Metrics\ByType\ById\Citations\Get\ByIdCitationsCollection
+    public static function get(\ElifeSDK\PathParams\Metrics\ByType\ById\Citations $identifier): \ElifeSDK\Collections\ResponseArray
     {
         return self::client()->resource(\ElifeSDK\Resources\Metrics\ByType\ById\Citations::class)->get($identifier);
     }

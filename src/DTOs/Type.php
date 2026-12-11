@@ -20,7 +20,7 @@ final class Type extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Enums\Type\IdEnum $id;
+    public \ElifeSDK\Enums\IdEnum $id;
     public string $label {
         set {
             $this->assigning('label', $value);
@@ -31,7 +31,7 @@ final class Type extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'id' => is_string($value) ? $this->id = \ElifeSDK\Enums\Type\IdEnum::from($value) : parent::assignMember($name, $value),
+            'id' => is_string($value) ? $this->id = \ElifeSDK\Enums\IdEnum::from($value) : parent::assignMember($name, $value),
             'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

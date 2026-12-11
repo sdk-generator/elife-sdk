@@ -34,7 +34,7 @@ final class Figshare extends \SDKGenerator\Runtime\DTO
     }
     public string $id;
     public string $title;
-    public \ElifeSDK\Enums\Figshare\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\FigshareEnum $type;
     public int $width {
         set {
             $this->assigning('width', $value);
@@ -48,7 +48,7 @@ final class Figshare extends \SDKGenerator\Runtime\DTO
             'height' => is_int($value) ? $this->height = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Figshare\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\FigshareEnum::from($value) : parent::assignMember($name, $value),
             'width' => is_int($value) ? $this->width = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

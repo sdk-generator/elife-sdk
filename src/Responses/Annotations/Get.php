@@ -17,14 +17,14 @@ final class Get extends \SDKGenerator\Runtime\DTO
     protected const array VALIDATION = [
         'items' => [
             'uniqueItems' => true,
-            'jsonSchema' => '{"items":{"anyOf":[{"required":["highlight"]},{"required":["content"]}]}}',
+            'jsonSchema' => '{"allOf":[{"items":{"anyOf":[{"required":["highlight"]},{"required":["content"]}]}},{"items":{"anyOf":[{"required":["highlight"]},{"required":["content"]}]}}]}',
         ],
         'total' => [
             'minimum' => 0,
         ],
     ];
 
-    public \ElifeSDK\Collections\Annotations\Get\AnnotationsItemsCollection $items {
+    public \ElifeSDK\Collections\Responses\Annotations\Get\AnnotationsItemsResponseArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;

@@ -10,8 +10,8 @@ final class Highlights extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get highlights list.
      */
-    public static function getByListResource(string $list_, ?\ElifeSDK\Params\Query\Highlights\ByListResource\Get $query = null): \ElifeSDK\Responses\Highlights\ByListResource\Get
+    public static function getByListResource(string $list, ?\ElifeSDK\Params\Query\Highlights\ByListResource\Get $query = null): \ElifeSDK\Responses\Highlights\ByListResource\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Highlights::class)->getByListResource($list_, $query);
+        return self::client()->resource(\ElifeSDK\Resources\Highlights::class)->getByListResource($list, $query);
     }
 }

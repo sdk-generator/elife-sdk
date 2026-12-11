@@ -35,7 +35,7 @@ final class CollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\AllOfResponseContentCollection $content {
+    public \ElifeSDK\Collections\OneOfContent18Array $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -44,7 +44,7 @@ final class CollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * List of curators, ordered by name
      */
-    public \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\AllOfResponseCuratorsCollection $curators {
+    public \ElifeSDK\Collections\PersonSnippet2Array $curators {
         set {
             $this->assigning('curators', $value);
             $this->curators = $value;
@@ -56,7 +56,7 @@ final class CollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
      * Description of the collection
      */
     public string $impactStatement;
-    public \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\PodcastEpisodesCollection $podcastEpisodes {
+    public \ElifeSDK\Collections\PodcastEpisode\SnippetArray $podcastEpisodes {
         set {
             $this->assigning('podcastEpisodes', $value);
             $this->podcastEpisodes = $value;
@@ -71,7 +71,7 @@ final class CollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $published;
-    public \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\AllOfResponseContentCollection $relatedContent {
+    public \ElifeSDK\Collections\OneOfContent18Array $relatedContent {
         set {
             $this->assigning('relatedContent', $value);
             $this->relatedContent = $value;
@@ -81,8 +81,8 @@ final class CollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Collection subjects
      */
-    public \ElifeSDK\Collections\Collection\Snippet\SubjectsCollection $subjects;
-    public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $summary;
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects;
+    public \ElifeSDK\Collections\ParagraphArray $summary;
     /**
      * Title
      */
@@ -102,10 +102,11 @@ final class CollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
-            'podcastEpisodes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->podcastEpisodes = new \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\PodcastEpisodesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\PodcastEpisode\Snippet::class)) : parent::assignMember($name, $value),
+            'podcastEpisodes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->podcastEpisodes = new \ElifeSDK\Collections\PodcastEpisode\SnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\PodcastEpisode\Snippet::class)) : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Collection\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
-            'summary' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->summary = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'selectedCurator' => $value instanceof \stdClass ? $this->selectedCurator = new \ElifeSDK\Responses\Collections\ById\Get\AllOfResponse\SelectedCuratorResponse($value) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'summary' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->summary = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

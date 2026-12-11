@@ -21,19 +21,19 @@ final class Quote33 extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $cite;
-    public \ElifeSDK\Collections\Profile29\ContentCollection $text {
+    public \ElifeSDK\Collections\OneOfSummaryArray $text {
         set {
             $this->assigning('text', $value);
             $this->text = $value;
         }
     }
-    public \ElifeSDK\Enums\Quote33\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\QuoteEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'cite' => is_string($value) ? $this->cite = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Quote33\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\QuoteEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -27,19 +27,19 @@ final class ResearchDetails extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Article\Snippet\SubjectsCollection $expertises {
+    public \ElifeSDK\Collections\SubjectSnippetArray $expertises {
         set {
             $this->assigning('expertises', $value);
             $this->expertises = $value;
         }
     }
-    public \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection $focuses {
+    public \ElifeSDK\Collections\StringMinLength1Array $focuses {
         set {
             $this->assigning('focuses', $value);
             $this->focuses = $value;
         }
     }
-    public \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection $organisms {
+    public \ElifeSDK\Collections\StringMinLength1Array $organisms {
         set {
             $this->assigning('organisms', $value);
             $this->organisms = $value;
@@ -49,9 +49,9 @@ final class ResearchDetails extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'expertises' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->expertises = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
-            'focuses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->focuses = new \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection($value) : parent::assignMember($name, $value),
-            'organisms' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->organisms = new \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection($value) : parent::assignMember($name, $value),
+            'expertises' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->expertises = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'focuses' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->focuses = $list : parent::assignMember($name, $value),
+            'organisms' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->organisms = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

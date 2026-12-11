@@ -4,21 +4,12 @@ declare(strict_types=1);
 
 namespace ElifeSDK\PathParams\Metrics\ByType\ById\Citations\Version;
 
-final class ByVersion extends \SDKGenerator\Runtime\DTO
+final class ByVersion extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'id',
         'type',
         'version',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'id' => 'id',
-            'type' => 'type',
-            'version' => 'version',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -28,11 +19,19 @@ final class ByVersion extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $id;
-    public \ElifeSDK\Enums\Metrics\ByType\ById\Citations\Version\ByVersion\Get\Path\PathTypeEnum $type;
+    public \ElifeSDK\Enums\Type\IdCitationsEnum $type;
     public int $version {
         set {
             $this->assigning('version', $value);
             $this->version = $value;
         }
+    }
+
+    public function __construct(string $id, \ElifeSDK\Enums\Type\IdCitationsEnum $type, int $version)
+    {
+        $this->id = $id;
+        $this->type = $type;
+        $this->version = $version;
+        $this->validateLevel('request');
     }
 }

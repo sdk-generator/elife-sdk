@@ -23,7 +23,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Community\Get\CommunityItemsCollection $items {
+    public \ElifeSDK\Collections\Responses\Community\Get\CommunityItemsResponseArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;

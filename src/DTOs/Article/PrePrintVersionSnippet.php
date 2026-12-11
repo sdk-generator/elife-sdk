@@ -26,7 +26,7 @@ final class PrePrintVersionSnippet extends \SDKGenerator\Runtime\DTO
      */
     public string $date;
     public string $description;
-    public \ElifeSDK\Enums\Article\PrePrintVersionSnippet\StatusEnum $status;
+    public \ElifeSDK\Enums\Status\VersionSnippetEnum $status;
     /**
      * Format: uri
      */
@@ -37,7 +37,7 @@ final class PrePrintVersionSnippet extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'date' => is_string($value) ? $this->date = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Article\PrePrintVersionSnippet\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Status\VersionSnippetEnum::from($value) : parent::assignMember($name, $value),
             'uri' => is_string($value) ? $this->uri = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

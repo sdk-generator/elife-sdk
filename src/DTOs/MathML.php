@@ -28,7 +28,7 @@ final class MathML extends \SDKGenerator\Runtime\DTO
             $this->mathml = $value;
         }
     }
-    public \ElifeSDK\Enums\MathML\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\MathMLEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -36,7 +36,7 @@ final class MathML extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
             'mathml' => is_string($value) ? $this->mathml = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\MathML\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\MathMLEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

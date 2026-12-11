@@ -24,20 +24,20 @@ final class List36 extends \SDKGenerator\Runtime\DTO
     /**
      * List items
      */
-    public \ElifeSDK\Collections\List36\ItemsCollection $items {
+    public \ElifeSDK\Collections\List36\ItemsArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;
         }
     }
-    public \ElifeSDK\Enums\List36\PrefixEnum $prefix;
-    public \ElifeSDK\Enums\List36\TypeEnum $type;
+    public \ElifeSDK\Enums\PrefixEnum $prefix;
+    public \ElifeSDK\Enums\Type\ListEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'prefix' => is_string($value) ? $this->prefix = \ElifeSDK\Enums\List36\PrefixEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\List36\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'prefix' => is_string($value) ? $this->prefix = \ElifeSDK\Enums\PrefixEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ListEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

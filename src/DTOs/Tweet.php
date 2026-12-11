@@ -53,7 +53,7 @@ final class Tweet extends \SDKGenerator\Runtime\DTO
             $this->text = $value;
         }
     }
-    public \ElifeSDK\Enums\Tweet\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\TweetEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -65,7 +65,7 @@ final class Tweet extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'mediaCard' => is_bool($value) ? $this->mediaCard = $value : parent::assignMember($name, $value),
             'text' => is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Tweet\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\TweetEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

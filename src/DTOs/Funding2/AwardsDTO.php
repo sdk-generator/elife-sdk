@@ -28,7 +28,7 @@ final class AwardsDTO extends \SDKGenerator\Runtime\DTO
         }
     }
     public string $id;
-    public \ElifeSDK\Collections\Funding2\AwardsItem\RecipientsCollection $recipients {
+    public \ElifeSDK\Collections\Funding2\AwardsItem\RecipientsArray $recipients {
         set {
             $this->assigning('recipients', $value);
             $this->recipients = $value;
@@ -42,6 +42,7 @@ final class AwardsDTO extends \SDKGenerator\Runtime\DTO
             'awardDoi' => is_string($value) ? $this->awardDoi = $value : parent::assignMember($name, $value),
             'awardId' => is_string($value) ? $this->awardId = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
+            'source' => $value instanceof \stdClass ? $this->source = new \ElifeSDK\DTOs\Funding2\AwardsItem\SourceDTO($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,12 +9,12 @@ namespace ElifeSDK\DTOs\Has;
  */
 class Attribution extends \SDKGenerator\Runtime\DTO
 {
-    public \ElifeSDK\Collections\StringCollection $attribution;
+    public \TypedArray\StringArray $attribution;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attribution' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->attribution = new \ElifeSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'attribution' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->attribution = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

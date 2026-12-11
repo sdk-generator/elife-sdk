@@ -62,7 +62,7 @@ final class ReferencesVariant12Response extends \SDKGenerator\Runtime\DTO
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\AllOfAllOfArticleVorResponseReferencesResponseVariant12\AllOfAllOfArticleVorResponseReferencesResponseVariant12TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ResponseVariant12Enum $type;
     /**
      * Format: uri
      */
@@ -78,7 +78,7 @@ final class ReferencesVariant12Response extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'publisher' => $value instanceof \stdClass ? $this->publisher = new \ElifeSDK\DTOs\Place($value) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfAllOfArticleVorResponseReferencesResponseVariant12\AllOfAllOfArticleVorResponseReferencesResponseVariant12TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ResponseVariant12Enum::from($value) : parent::assignMember($name, $value),
             'uri' => is_string($value) ? $this->uri = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

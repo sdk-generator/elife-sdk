@@ -6,5 +6,5 @@ namespace ElifeSDK\Responses\Interviews\ById\Get\AllOfResponse;
 
 final class AllOfResponseIntervieweeResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \ElifeSDK\Collections\Interviews\ById\Get\AllOfResponse\Interviewee\IntervieweeCvCollection $cv;
+    public \ElifeSDK\Collections\Responses\Interviews\ById\Get\AllOfResponse\Interviewee\IntervieweeCvResponseArray $cv;
 }

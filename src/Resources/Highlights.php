@@ -15,9 +15,6 @@ final class Highlights extends \ElifeSDK\Client
                 'api-key' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
@@ -32,10 +29,10 @@ final class Highlights extends \ElifeSDK\Client
     /**
      * Get highlights list.
      */
-    public function getByListResource(string $list_, ?\ElifeSDK\Params\Query\Highlights\ByListResource\Get $query = null): \ElifeSDK\Responses\Highlights\ByListResource\Get
+    public function getByListResource(string $list, ?\ElifeSDK\Params\Query\Highlights\ByListResource\Get $query = null): \ElifeSDK\Responses\Highlights\ByListResource\Get
     {
         /** @var \ElifeSDK\Responses\Highlights\ByListResource\Get $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_LIST_RESOURCE), path: ['list' => $list_], query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LIST_RESOURCE), path: ['list' => $list], query: $query);
         return $result;
     }
 }

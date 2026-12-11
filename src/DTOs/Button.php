@@ -16,7 +16,7 @@ final class Button extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $text;
-    public \ElifeSDK\Enums\Button\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ButtonEnum $type;
     /**
      * Format: uri
      */
@@ -26,7 +26,7 @@ final class Button extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'text' => is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Button\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ButtonEnum::from($value) : parent::assignMember($name, $value),
             'uri' => is_string($value) ? $this->uri = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

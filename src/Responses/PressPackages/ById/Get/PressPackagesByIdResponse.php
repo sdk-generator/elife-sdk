@@ -34,7 +34,7 @@ final class PressPackagesByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Descriptions of the publications referenced in the press package
      */
-    public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $about {
+    public \ElifeSDK\Collections\ParagraphArray $about {
         set {
             $this->assigning('about', $value);
             $this->about = $value;
@@ -43,7 +43,7 @@ final class PressPackagesByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Content
      */
-    public \ElifeSDK\Collections\Article\VoRSnippet\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfContentArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -55,7 +55,7 @@ final class PressPackagesByIdResponse extends \SDKGenerator\Runtime\DTO
      * Description of the press package
      */
     public string $impactStatement;
-    public \ElifeSDK\Collections\PressPackages\ById\Get\AllOfResponse\MediaContactsCollection $mediaContacts;
+    public \ElifeSDK\Collections\Responses\PressPackages\ById\Get\AllOfResponse\MediaContactsResponseArray $mediaContacts;
     /**
      * eLife restriction over the ISO8601 standard
      *
@@ -65,7 +65,7 @@ final class PressPackagesByIdResponse extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $published;
-    public \ElifeSDK\Collections\PressPackages\ById\Get\AllOfResponse\RelatedContentCollection $relatedContent {
+    public \ElifeSDK\Collections\Responses\PressPackages\ById\Get\AllOfResponse\RelatedContentResponseArray $relatedContent {
         set {
             $this->assigning('relatedContent', $value);
             $this->relatedContent = $value;
@@ -74,7 +74,7 @@ final class PressPackagesByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Press package subjects
      */
-    public \ElifeSDK\Collections\Article\Snippet\SubjectsCollection $subjects {
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects {
         set {
             $this->assigning('subjects', $value);
             $this->subjects = $value;
@@ -97,11 +97,11 @@ final class PressPackagesByIdResponse extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'about' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->about = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'about' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->about = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

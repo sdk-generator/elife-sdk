@@ -6,7 +6,7 @@ namespace ElifeSDK\DTOs\List36;
 
 final class ItemsDTO extends \SDKGenerator\Runtime\OneOf
 {
-    protected const array TYPES = ['string', \ElifeSDK\Collections\Box34\ContentCollection::class];
+    protected const array TYPES = ['string', \ElifeSDK\Collections\OneOfContent63Array::class];
     protected const array SELECTOR = [
         [
             'json' => [

@@ -27,7 +27,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Metrics\ByType\ById\ByMetric\Get\ByMetricPeriodsCollection $periods {
+    public \ElifeSDK\Collections\Responses\Metrics\ByType\ById\ByMetric\Get\ByMetricPeriodsResponseArray $periods {
         set {
             $this->assigning('periods', $value);
             $this->periods = $value;

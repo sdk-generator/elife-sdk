@@ -24,7 +24,7 @@ final class Question extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $answer {
+    public \ElifeSDK\Collections\ParagraphArray $answer {
         set {
             $this->assigning('answer', $value);
             $this->answer = $value;
@@ -36,14 +36,14 @@ final class Question extends \SDKGenerator\Runtime\DTO
             $this->question = $value;
         }
     }
-    public \ElifeSDK\Enums\Question\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\QuestionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'answer' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->answer = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'answer' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->answer = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'question' => is_string($value) ? $this->question = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Question\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\QuestionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

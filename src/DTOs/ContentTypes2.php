@@ -33,39 +33,6 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
         'toolsResources',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'blog-article' => 'blogArticle',
-        'expression-concern' => 'expressionConcern',
-        'labs-post' => 'labsPost',
-        'podcast-episode' => 'podcastEpisode',
-        'registered-report' => 'registeredReport',
-        'replication-study' => 'replicationStudy',
-        'research-advance' => 'researchAdvance',
-        'research-article' => 'researchArticle',
-        'research-communication' => 'researchCommunication',
-        'review-article' => 'reviewArticle',
-        'reviewed-preprint' => 'reviewedPreprint',
-        'scientific-correspondence' => 'scientificCorrespondence',
-        'short-report' => 'shortReport',
-        'tools-resources' => 'toolsResources',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'blogArticle' => 'blog-article',
-        'expressionConcern' => 'expression-concern',
-        'labsPost' => 'labs-post',
-        'podcastEpisode' => 'podcast-episode',
-        'registeredReport' => 'registered-report',
-        'replicationStudy' => 'replication-study',
-        'researchAdvance' => 'research-advance',
-        'researchArticle' => 'research-article',
-        'researchCommunication' => 'research-communication',
-        'reviewArticle' => 'review-article',
-        'reviewedPreprint' => 'reviewed-preprint',
-        'scientificCorrespondence' => 'scientific-correspondence',
-        'shortReport' => 'short-report',
-        'toolsResources' => 'tools-resources',
-    ];
-
     protected const array VALIDATION = [
         'blogArticle' => [
             'minimum' => 0,
@@ -135,6 +102,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of blog articles in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('blog-article')]
     public int $blogArticle {
         set {
             $this->assigning('blogArticle', $value);
@@ -171,6 +139,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of expression of concern articles in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('expression-concern')]
     public int $expressionConcern {
         set {
             $this->assigning('expressionConcern', $value);
@@ -207,6 +176,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of Labs posts in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('labs-post')]
     public int $labsPost {
         set {
             $this->assigning('labsPost', $value);
@@ -216,6 +186,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of podcast episodes in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('podcast-episode')]
     public int $podcastEpisode {
         set {
             $this->assigning('podcastEpisode', $value);
@@ -225,6 +196,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of registered reports in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('registered-report')]
     public int $registeredReport {
         set {
             $this->assigning('registeredReport', $value);
@@ -234,6 +206,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of replication studies in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('replication-study')]
     public int $replicationStudy {
         set {
             $this->assigning('replicationStudy', $value);
@@ -243,6 +216,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of research advances in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('research-advance')]
     public int $researchAdvance {
         set {
             $this->assigning('researchAdvance', $value);
@@ -252,6 +226,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of research articles in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('research-article')]
     public int $researchArticle {
         set {
             $this->assigning('researchArticle', $value);
@@ -261,6 +236,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of research communication articles in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('research-communication')]
     public int $researchCommunication {
         set {
             $this->assigning('researchCommunication', $value);
@@ -279,6 +255,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of review articles in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('review-article')]
     public int $reviewArticle {
         set {
             $this->assigning('reviewArticle', $value);
@@ -288,6 +265,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of reviewed-preprints in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('reviewed-preprint')]
     public int $reviewedPreprint {
         set {
             $this->assigning('reviewedPreprint', $value);
@@ -297,6 +275,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of scientific correspondence articles in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('scientific-correspondence')]
     public int $scientificCorrespondence {
         set {
             $this->assigning('scientificCorrespondence', $value);
@@ -306,6 +285,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of short reports in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('short-report')]
     public int $shortReport {
         set {
             $this->assigning('shortReport', $value);
@@ -315,6 +295,7 @@ final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
     /**
      * Number of tools and resources articles in the result set
      */
+    #[\SDKGenerator\Runtime\Wire('tools-resources')]
     public int $toolsResources {
         set {
             $this->assigning('toolsResources', $value);

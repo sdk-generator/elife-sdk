@@ -16,10 +16,6 @@ final class Version extends \ElifeSDK\Client
             ],
         ],
         'responseType' => '\\ElifeSDK\\Collections\\Metrics\\ByType\\ById\\Citations\\Version\\ByVersion\\Get\\VersionByVersionCollection',
-        'responseValidation' => [
-            'minItems' => 1,
-            'uniqueItems' => true,
-        ],
         'responseMediaType' => 'application/vnd.elife.metric-citations+json;version=1',
         'validation' => [
             'version' => [

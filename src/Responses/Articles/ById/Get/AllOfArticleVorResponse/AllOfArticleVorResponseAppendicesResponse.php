@@ -21,7 +21,7 @@ final class AllOfArticleVorResponseAppendicesResponse extends \SDKGenerator\Runt
         ],
     ];
 
-    public \ElifeSDK\Collections\Article\VoRSnippet2\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfAcknowledgementsArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;

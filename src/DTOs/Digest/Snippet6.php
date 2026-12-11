@@ -35,11 +35,11 @@ final class Snippet6 extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $published;
-    public \ElifeSDK\Enums\Digest\Snippet6\StageEnum $stage;
+    public \ElifeSDK\Enums\StageEnum $stage;
     /**
      * Digest subjects
      */
-    public \ElifeSDK\Collections\Article\Snippet\SubjectsCollection $subjects {
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects {
         set {
             $this->assigning('subjects', $value);
             $this->subjects = $value;
@@ -63,8 +63,8 @@ final class Snippet6 extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\Digest\Snippet6\StageEnum::from($value) : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\StageEnum::from($value) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

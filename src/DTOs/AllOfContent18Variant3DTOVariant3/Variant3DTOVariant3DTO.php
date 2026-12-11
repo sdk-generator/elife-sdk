@@ -65,7 +65,7 @@ final class Variant3DTOVariant3DTO extends \SDKGenerator\Runtime\DTO
      * Title
      */
     public string $title;
-    public \ElifeSDK\Enums\AllOfContent18Variant3DTOVariant3\AllOfContent18Variant3DTOVariant3TypeEnum $type;
+    public \ElifeSDK\Enums\Type\Variant3DTOVariant3Enum $type;
     /**
      * eLife restriction over the ISO8601 standard
      *
@@ -91,7 +91,7 @@ final class Variant3DTOVariant3DTO extends \SDKGenerator\Runtime\DTO
             'starts' => is_string($value) ? $this->starts = $value : parent::assignMember($name, $value),
             'timezone' => is_string($value) ? $this->timezone = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfContent18Variant3DTOVariant3\AllOfContent18Variant3DTOVariant3TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\Variant3DTOVariant3Enum::from($value) : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             'uri' => is_string($value) ? $this->uri = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

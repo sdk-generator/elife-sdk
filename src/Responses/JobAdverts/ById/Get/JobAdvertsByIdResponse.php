@@ -38,7 +38,7 @@ final class JobAdvertsByIdResponse extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $closingDate;
-    public \ElifeSDK\Collections\Article\VoRSnippet\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfContentArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;

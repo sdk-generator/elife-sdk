@@ -50,12 +50,12 @@ final class PoASnippet extends \ElifeSDK\DTOs\Article\Snippet
         ],
     ];
 
-    public \ElifeSDK\Enums\Article\PoASnippet\StatusEnum $status;
+    public \ElifeSDK\Enums\Status\ASnippetEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Article\PoASnippet\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Status\ASnippetEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -16,7 +16,7 @@ final class AllOfArticleVorResponseDigestResponse extends \SDKGenerator\Runtime\
         ],
     ];
 
-    public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $content {
+    public \ElifeSDK\Collections\ParagraphArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -27,7 +27,7 @@ final class AllOfArticleVorResponseDigestResponse extends \SDKGenerator\Runtime\
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'content' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->content = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'content' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->content = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'doi' => is_string($value) ? $this->doi = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

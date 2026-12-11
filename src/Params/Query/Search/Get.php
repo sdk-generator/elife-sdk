@@ -7,23 +7,7 @@ namespace ElifeSDK\Params\Query\Search;
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
     public const array REQUIRED_FIELDS = [
-        'for_',
-    ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'elifeAssessmentSignificance[]' => 'elifeAssessmentSignificance',
-            'elifeAssessmentStrength[]' => 'elifeAssessmentStrength',
-            'end-date' => 'endDate',
-            'for' => 'for_',
-            'order' => 'order',
-            'page' => 'page',
-            'per-page' => 'perPage',
-            'sort' => 'sort',
-            'start-date' => 'startDate',
-            'subject[]' => 'subject',
-            'type[]' => 'type',
-            'use-date' => 'useDate',
-        ],
+        'for',
     ];
 
     protected const array SERIALIZATION = [
@@ -31,29 +15,6 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'elifeAssessmentStrength[]' => 'multi',
         'subject[]' => 'multi',
         'type[]' => 'multi',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'elifeAssessmentSignificance[]' => 'elifeAssessmentSignificance',
-        'elifeAssessmentStrength[]' => 'elifeAssessmentStrength',
-        'end-date' => 'endDate',
-        'for' => 'for_',
-        'per-page' => 'perPage',
-        'start-date' => 'startDate',
-        'subject[]' => 'subject',
-        'type[]' => 'type',
-        'use-date' => 'useDate',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'elifeAssessmentSignificance' => 'elifeAssessmentSignificance[]',
-        'elifeAssessmentStrength' => 'elifeAssessmentStrength[]',
-        'endDate' => 'end-date',
-        'for_' => 'for',
-        'perPage' => 'per-page',
-        'startDate' => 'start-date',
-        'subject' => 'subject[]',
-        'type' => 'type[]',
-        'useDate' => 'use-date',
     ];
 
     protected const array VALIDATION = [
@@ -136,31 +97,39 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('elifeAssessmentSignificance[]')]
     public ?array $elifeAssessmentSignificance;
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('elifeAssessmentStrength[]')]
     public ?array $elifeAssessmentStrength;
+    #[\SDKGenerator\Runtime\Wire('end-date')]
     public ?string $endDate;
-    public string $for_;
-    public ?\ElifeSDK\Enums\Search\Get\Query\QueryOrderEnum $order;
+    public string $for;
+    public ?\ElifeSDK\Enums\OrderEnum $order;
     public ?int $page {
         set {
             $this->assigning('page', $value);
             $this->page = $value;
         }
     }
+    #[\SDKGenerator\Runtime\Wire('per-page')]
     public ?int $perPage {
         set {
             $this->assigning('perPage', $value);
             $this->perPage = $value;
         }
     }
-    public ?\ElifeSDK\Enums\Search\Get\Query\QuerySortEnum $sort;
+    public ?\ElifeSDK\Enums\Sort\SearchEnum $sort;
+    #[\SDKGenerator\Runtime\Wire('start-date')]
     public ?string $startDate;
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('subject[]')]
     public ?array $subject;
     /** @var list<string>|null */
+    #[\SDKGenerator\Runtime\Wire('type[]')]
     public ?array $type;
-    public ?\ElifeSDK\Enums\Search\Get\Query\UseDateEnum $useDate;
+    #[\SDKGenerator\Runtime\Wire('use-date')]
+    public ?\ElifeSDK\Enums\UseDate\CoversEnum $useDate;
 
     /**
      * @param list<string>|null|\SDKGenerator\Runtime\Omitted $elifeAssessmentSignificance
@@ -168,7 +137,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
      * @param list<string>|null|\SDKGenerator\Runtime\Omitted $subject
      * @param list<string>|null|\SDKGenerator\Runtime\Omitted $type
      */
-    public function __construct(string $for_, array|null|\SDKGenerator\Runtime\Omitted $elifeAssessmentSignificance = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $elifeAssessmentStrength = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $endDate = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\Search\Get\Query\QueryOrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $perPage = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\Search\Get\Query\QuerySortEnum|null|\SDKGenerator\Runtime\Omitted $sort = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $startDate = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $subject = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $type = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\Search\Get\Query\UseDateEnum|null|\SDKGenerator\Runtime\Omitted $useDate = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $for, array|null|\SDKGenerator\Runtime\Omitted $elifeAssessmentSignificance = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $elifeAssessmentStrength = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $endDate = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\OrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $perPage = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\Sort\SearchEnum|null|\SDKGenerator\Runtime\Omitted $sort = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $startDate = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $subject = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $type = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\UseDate\CoversEnum|null|\SDKGenerator\Runtime\Omitted $useDate = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($elifeAssessmentSignificance !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->elifeAssessmentSignificance = $elifeAssessmentSignificance;
@@ -179,7 +148,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         if ($endDate !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->endDate = $endDate;
         }
-        $this->for_ = $for_;
+        $this->for = $for;
         if ($order !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->order = $order;
         }

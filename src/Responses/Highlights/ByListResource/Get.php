@@ -20,7 +20,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Highlights\ByListResource\Get\ByListResourceItemsCollection $items;
+    public \ElifeSDK\Collections\Responses\Highlights\ByListResource\Get\ByListResourceItemsResponseArray $items;
     public int $total {
         set {
             $this->assigning('total', $value);

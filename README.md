@@ -18,13 +18,13 @@ Research articles (VOR and POA), reviewed preprints, subjects, collections, dige
 - **Checked against the live service.** An SDK generated from this description made 125 real calls across its operations: 123 answers matched it, and the 2 that did not found a gap in eLife's own description, corrected in [contract/SOURCE.md](contract/SOURCE.md).
 - **Versioned media types handled.** eLife serves `application/vnd.elife.article-vor+json; version=8` and older versions; the SDK asks for and reads the newest.
 - **Generated from eLife's published RAML, never edited by hand.** `src/` is produced by [sdk-generator](https://github.com/sdk-generator/sdk-generator) from the RAML 1.0 document (with its JSON schemas) described in [contract/SOURCE.md](contract/SOURCE.md), on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the source changes you regenerate, you do not patch.
-- **Typed end to end.** 48 operations and 824 typed request, answer and model classes. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** 48 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or later. The package uses sdk-runtime 3.x.
 
 ```bash
 composer require sdk-generator/elife-sdk

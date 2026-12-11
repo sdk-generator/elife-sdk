@@ -22,13 +22,6 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
         'volume',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'abstract' => 'abstract_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'abstract_' => 'abstract',
-    ];
-
     protected const array MODEL_VALIDATION = [
         'jsonSchema' => '{"allOf":[{"dependentRequired":{"authorLine":["authors"],"authors":["authorLine"]}},{"anyOf":[{"dependentRequired":{"authorResponse":["decisionLetter"]}},{"dependentRequired":{"authorResponse":["editorEvaluation"]}},{"dependentRequired":{"authorResponse":["elifeAssessment"]}},{"dependentRequired":{"authorResponse":["publicReviews"]}},{"dependentRequired":{"authorResponse":["recommendationsForAuthors"]}}]}]}',
     ];
@@ -42,10 +35,11 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
         ],
         'authors' => [
             'minItems' => 1,
+            'jsonSchema' => '{"items":{"schema":true,"type":"object","required":["type"],"oneOf":[{"properties":{"type":{"type":"string","enum":["on-behalf-of"]}},"required":["onBehalfOf"]},{"allOf":[{"properties":{"additionalInformation":{"type":"array","items":{"type":"string","minLength":1}},"affiliations":{"type":"array","items":{"type":"object","properties":{"name":{"type":"array","items":{"type":"string","minLength":1},"minItems":1},"address":{"type":"object","properties":{"formatted":{"type":"array","items":{"type":"string","minLength":1},"minItems":1},"components":{"type":"object","properties":{"streetAddress":{"type":"array","items":{"type":"string","minLength":1}},"locality":{"type":"array","items":{"type":"string","minLength":1}},"area":{"type":"array","items":{"type":"string","minLength":1}},"country":{"type":"string","minLength":1},"postalCode":{"type":"string","minLength":1}},"minProperties":1}},"required":["formatted","components"]}},"required":["name"]}},"competingInterests":{"type":"string","minLength":1},"contribution":{"type":"string","minLength":1},"emailAddresses":{"type":"array","items":{"type":"string","format":"email"}},"equalContributionGroups":{"type":"array","items":{"type":"integer","minimum":1}},"phoneNumbers":{"type":"array","items":{"type":"string","pattern":"^\\\\+[0-9]{8,15}(;ext=[0-9]+)?$"}},"postalAddresses":{"type":"array","items":{"type":"object","properties":{"formatted":{"type":"array","items":{"type":"string","minLength":1},"minItems":1},"components":{"type":"object","properties":{"streetAddress":{"type":"array","items":{"type":"string","minLength":1}},"locality":{"type":"array","items":{"type":"string","minLength":1}},"area":{"type":"array","items":{"type":"string","minLength":1}},"country":{"type":"string","minLength":1},"postalCode":{"type":"string","minLength":1}},"minProperties":1}},"required":["formatted","components"]}}}},{"oneOf":[{"allOf":[{"type":"object","properties":{"name":{"type":"object","properties":{"preferred":{"type":"string","minLength":1},"index":{}},"required":["preferred","index"]},"orcid":{"type":"string","pattern":"^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"}},"required":["name"]},{"properties":{"type":{"type":"string","enum":["person"]},"biography":{"type":"array","items":{"type":"object","properties":{"type":{"type":"string","enum":["paragraph"]},"text":{"type":"string"}},"required":["type","text"]}},"deceased":{"type":"boolean"},"role":{"type":"string","minLength":1}}}]},{"allOf":[{"properties":{"type":{"type":"string","enum":["group"]},"name":{"type":"string","minLength":1}},"required":["name"]},{"anyOf":[{"not":{"required":["groups","people"]}},{"properties":{"people":{"type":"array","items":{"type":"object","properties":{"name":{"type":"object","properties":{"preferred":{"type":"string","minLength":1},"index":{}},"required":["preferred","index"]},"orcid":{"type":"string","pattern":"^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"}},"required":["name"]},"minItems":2}},"required":["people"],"not":{"required":["groups"]}},{"properties":{"groups":{"type":"object","additionalProperties":{"type":"array","items":{"type":"object","properties":{"name":{"type":"object","properties":{"preferred":{"type":"string","minLength":1},"index":{}},"required":["preferred","index"]},"orcid":{"type":"string","pattern":"^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"}},"required":["name"]},"minItems":2},"minProperties":2}},"required":["groups"],"not":{"required":["people"]}}]}]}]}]}]}}',
         ],
         'body' => [
             'minItems' => 1,
-            'jsonSchema' => '{"items":{"required":["id"]}}',
+            'jsonSchema' => '{"allOf":[{"items":{"required":["id"]}},{"items":{"required":["id"]}}]}',
         ],
         'curationLabels' => [
             'uniqueItems' => true,
@@ -88,15 +82,15 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Responses\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseAbstractResponse $abstract_;
-    public \ElifeSDK\Collections\Article\VoRSnippet2\ElifeAssessment\ContentCollection $acknowledgements {
+    public \ElifeSDK\Responses\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseAbstractResponse $abstract;
+    public \ElifeSDK\Collections\OneOfAcknowledgementsArray $acknowledgements {
         set {
             $this->assigning('acknowledgements', $value);
             $this->acknowledgements = $value;
         }
     }
-    public \ElifeSDK\Collections\Article3\AdditionalFilesCollection $additionalFiles;
-    public \ElifeSDK\Collections\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseAppendicesCollection $appendices;
+    public \ElifeSDK\Collections\Asset\FileArray $additionalFiles;
+    public \ElifeSDK\Collections\Responses\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseAppendicesResponseArray $appendices;
     /**
      * For example:
      *   - Ian T Baldwin
@@ -115,14 +109,14 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
      * @var list<mixed>
      */
     public array $authors;
-    public \ElifeSDK\Collections\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseBodyCollection $body {
+    public \ElifeSDK\Collections\Responses\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseBodyResponseArray $body {
         set {
             $this->assigning('body', $value);
             $this->body = $value;
         }
     }
     public \ElifeSDK\Responses\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseCopyrightResponse $copyright;
-    public \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection $curationLabels {
+    public \ElifeSDK\Collections\StringMinLength1Array $curationLabels {
         set {
             $this->assigning('curationLabels', $value);
             $this->curationLabels = $value;
@@ -141,7 +135,7 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
             $this->elocationId = $value;
         }
     }
-    public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $ethics {
+    public \ElifeSDK\Collections\ParagraphArray $ethics {
         set {
             $this->assigning('ethics', $value);
             $this->ethics = $value;
@@ -171,12 +165,12 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
             $this->issue = $value;
         }
     }
-    public \ElifeSDK\Collections\Address\FormattedCollection $keywords;
+    public \ElifeSDK\Collections\StringMinLength1Array $keywords;
     /**
      * Format: uri
      */
     public string $pdf;
-    public \ElifeSDK\Collections\Articles\ById\Get\AllOfArticleVorResponse\PublicReviewsCollection $publicReviews {
+    public \ElifeSDK\Collections\Responses\Articles\ById\Get\AllOfArticleVorResponse\PublicReviewsResponseArray $publicReviews {
         set {
             $this->assigning('publicReviews', $value);
             $this->publicReviews = $value;
@@ -190,8 +184,8 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
      */
     public string $published;
     public \ElifeSDK\Responses\Articles\ById\Get\AllOfArticleVorResponse\ForAuthorsResponse $recommendationsForAuthors;
-    public \ElifeSDK\Collections\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseReferencesCollection $references;
-    public \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection $researchOrganisms {
+    public \ElifeSDK\Collections\Responses\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseReferencesResponseArray $references;
+    public \ElifeSDK\Collections\StringMinLength1Array $researchOrganisms {
         set {
             $this->assigning('researchOrganisms', $value);
             $this->researchOrganisms = $value;
@@ -204,9 +198,9 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $reviewedDate;
-    public \ElifeSDK\Collections\Article\ReviewersCollection $reviewers;
-    public \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseStageEnum $stage;
-    public \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseStatusEnum $status;
+    public \ElifeSDK\Collections\ReviewerArray $reviewers;
+    public \ElifeSDK\Enums\StageEnum $stage;
+    public \ElifeSDK\Enums\Status\RSnippetEnum $status;
     /**
      * Date and time this article was first published.
      * Not present if 'stage' is 'preview' and version is '1'.
@@ -214,7 +208,7 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $statusDate;
-    public \ElifeSDK\Collections\Article\Snippet\SubjectsCollection $subjects {
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects {
         set {
             $this->assigning('subjects', $value);
             $this->subjects = $value;
@@ -232,7 +226,7 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
             $this->titlePrefix = $value;
         }
     }
-    public \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseTypeEnum $type;
+    public \ElifeSDK\Enums\Type\ArticleSnippetEnum $type;
     public int $version {
         set {
             $this->assigning('version', $value);
@@ -261,28 +255,28 @@ final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'authorLine' => is_string($value) ? $this->authorLine = $value : parent::assignMember($name, $value),
-            'curationLabels' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->curationLabels = new \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection($value) : parent::assignMember($name, $value),
+            'curationLabels' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->curationLabels = $list : parent::assignMember($name, $value),
             'doi' => is_string($value) ? $this->doi = $value : parent::assignMember($name, $value),
             'doiVersion' => is_string($value) ? $this->doiVersion = $value : parent::assignMember($name, $value),
             'elocationId' => is_string($value) ? $this->elocationId = $value : parent::assignMember($name, $value),
-            'ethics' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ethics = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'ethics' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ethics = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'figuresPdf' => is_string($value) ? $this->figuresPdf = $value : parent::assignMember($name, $value),
             'funding' => $value instanceof \stdClass ? $this->funding = new \ElifeSDK\DTOs\Funding2($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             'issue' => is_int($value) ? $this->issue = $value : parent::assignMember($name, $value),
-            'keywords' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->keywords = new \ElifeSDK\Collections\Address\FormattedCollection($value) : parent::assignMember($name, $value),
+            'keywords' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->keywords = $list : parent::assignMember($name, $value),
             'pdf' => is_string($value) ? $this->pdf = $value : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'researchOrganisms' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->researchOrganisms = new \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection($value) : parent::assignMember($name, $value),
+            'researchOrganisms' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->researchOrganisms = $list : parent::assignMember($name, $value),
             'reviewedDate' => is_string($value) ? $this->reviewedDate = $value : parent::assignMember($name, $value),
-            'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseStageEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseStatusEnum::from($value) : parent::assignMember($name, $value),
+            'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\StageEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Status\RSnippetEnum::from($value) : parent::assignMember($name, $value),
             'statusDate' => is_string($value) ? $this->statusDate = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'titlePrefix' => is_string($value) ? $this->titlePrefix = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ArticleSnippetEnum::from($value) : parent::assignMember($name, $value),
             'version' => is_int($value) ? $this->version = $value : parent::assignMember($name, $value),
             'versionDate' => is_string($value) ? $this->versionDate = $value : parent::assignMember($name, $value),
             'volume' => is_int($value) ? $this->volume = $value : parent::assignMember($name, $value),

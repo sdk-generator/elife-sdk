@@ -30,7 +30,7 @@ final class PodcastEpisodesByNumberResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\PodcastEpisodes\ByNumber\Get\AllOfResponse\AllOfResponseChaptersCollection $chapters {
+    public \ElifeSDK\Collections\Responses\PodcastEpisodes\ByNumber\Get\AllOfResponse\AllOfResponseChaptersResponseArray $chapters {
         set {
             $this->assigning('chapters', $value);
             $this->chapters = $value;
@@ -59,7 +59,7 @@ final class PodcastEpisodesByNumberResponse extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $published;
-    public \ElifeSDK\Collections\PodcastEpisodes\ByNumber\Get\AllOfResponse\AllOfResponseSourcesCollection $sources {
+    public \ElifeSDK\Collections\Responses\PodcastEpisodes\ByNumber\Get\AllOfResponse\AllOfResponseSourcesResponseArray $sources {
         set {
             $this->assigning('sources', $value);
             $this->sources = $value;

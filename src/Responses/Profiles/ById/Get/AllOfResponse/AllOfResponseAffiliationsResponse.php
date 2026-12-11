@@ -11,13 +11,13 @@ final class AllOfResponseAffiliationsResponse extends \SDKGenerator\Runtime\DTO
         'value',
     ];
 
-    public \ElifeSDK\Enums\AccessLevel $access;
+    public \ElifeSDK\Enums\AccessLevelEnum $access;
     public \ElifeSDK\DTOs\Place $value;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'access' => is_string($value) ? $this->access = \ElifeSDK\Enums\AccessLevel::from($value) : parent::assignMember($name, $value),
+            'access' => is_string($value) ? $this->access = \ElifeSDK\Enums\AccessLevelEnum::from($value) : parent::assignMember($name, $value),
             'value' => $value instanceof \stdClass ? $this->value = new \ElifeSDK\DTOs\Place($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -30,7 +30,7 @@ final class PromotionalCollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\PromotionalCollections\ById\Get\AllOfResponse\AllOfResponseContentCollection $content {
+    public \ElifeSDK\Collections\OneOfContent64Array $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -39,14 +39,14 @@ final class PromotionalCollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * List of editors, ordered by name
      */
-    public \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\AllOfResponseCuratorsCollection $editors;
+    public \ElifeSDK\Collections\PersonSnippet2Array $editors;
     public string $id;
     public \ElifeSDK\Responses\PromotionalCollections\ById\Get\AllOfResponse\AllOfResponseImageResponse $image;
     /**
      * Description of the promotional collection
      */
     public string $impactStatement;
-    public \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\PodcastEpisodesCollection $podcastEpisodes {
+    public \ElifeSDK\Collections\PodcastEpisode\SnippetArray $podcastEpisodes {
         set {
             $this->assigning('podcastEpisodes', $value);
             $this->podcastEpisodes = $value;
@@ -61,7 +61,7 @@ final class PromotionalCollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $published;
-    public \ElifeSDK\Collections\PromotionalCollections\ById\Get\AllOfResponse\AllOfResponseContentCollection $relatedContent {
+    public \ElifeSDK\Collections\OneOfContent64Array $relatedContent {
         set {
             $this->assigning('relatedContent', $value);
             $this->relatedContent = $value;
@@ -70,8 +70,8 @@ final class PromotionalCollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Promotional collection subjects
      */
-    public \ElifeSDK\Collections\Collection\Snippet\SubjectsCollection $subjects;
-    public \ElifeSDK\Collections\Profile29\ContentCollection $summary;
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects;
+    public \ElifeSDK\Collections\OneOfSummaryArray $summary;
     /**
      * Title
      */
@@ -91,9 +91,9 @@ final class PromotionalCollectionsByIdResponse extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
-            'podcastEpisodes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->podcastEpisodes = new \ElifeSDK\Collections\Collections\ById\Get\AllOfResponse\PodcastEpisodesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\PodcastEpisode\Snippet::class)) : parent::assignMember($name, $value),
+            'podcastEpisodes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->podcastEpisodes = new \ElifeSDK\Collections\PodcastEpisode\SnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\PodcastEpisode\Snippet::class)) : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Collection\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

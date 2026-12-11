@@ -10,25 +10,6 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'access',
         'by',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'access' => 'access',
-            'by' => 'by',
-            'order' => 'order',
-            'page' => 'page',
-            'per-page' => 'perPage',
-            'use-date' => 'useDate',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'per-page' => 'perPage',
-        'use-date' => 'useDate',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'perPage' => 'per-page',
-        'useDate' => 'use-date',
-    ];
 
     protected const array VALIDATION = [
         'page' => [
@@ -40,24 +21,26 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public \ElifeSDK\Enums\Annotations\Get\Query\QueryAccessEnum $access;
+    public \ElifeSDK\Enums\AccessLevelEnum $access;
     public string $by;
-    public ?\ElifeSDK\Enums\Annotations\Get\Query\QueryOrderEnum $order;
+    public ?\ElifeSDK\Enums\OrderEnum $order;
     public ?int $page {
         set {
             $this->assigning('page', $value);
             $this->page = $value;
         }
     }
+    #[\SDKGenerator\Runtime\Wire('per-page')]
     public ?int $perPage {
         set {
             $this->assigning('perPage', $value);
             $this->perPage = $value;
         }
     }
-    public ?\ElifeSDK\Enums\Annotations\Get\Query\UseDateEnum $useDate;
+    #[\SDKGenerator\Runtime\Wire('use-date')]
+    public ?\ElifeSDK\Enums\UseDate\AnnotationsEnum $useDate;
 
-    public function __construct(\ElifeSDK\Enums\Annotations\Get\Query\QueryAccessEnum $access, string $by, \ElifeSDK\Enums\Annotations\Get\Query\QueryOrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $perPage = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\Annotations\Get\Query\UseDateEnum|null|\SDKGenerator\Runtime\Omitted $useDate = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\ElifeSDK\Enums\AccessLevelEnum $access, string $by, \ElifeSDK\Enums\OrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $perPage = \SDKGenerator\Runtime\Omitted::Value, \ElifeSDK\Enums\UseDate\AnnotationsEnum|null|\SDKGenerator\Runtime\Omitted $useDate = \SDKGenerator\Runtime\Omitted::Value)
     {
         $this->access = $access;
         $this->by = $by;

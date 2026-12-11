@@ -15,9 +15,6 @@ final class Digests extends \ElifeSDK\Client
                 'api-key' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
@@ -47,10 +44,6 @@ final class Digests extends \ElifeSDK\Client
             [
                 'api-key' => [],
             ],
-        ],
-        'errors' => [
-            404 => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
-            410 => '\\ElifeSDK\\Responses\\Errors\\Status410Response',
         ],
         'errorResponses' => [
             404 => [
@@ -88,10 +81,6 @@ final class Digests extends \ElifeSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\ElifeSDK\\Responses\\Errors\\Digests\\ById\\PutStatus400Response',
-            403 => '\\ElifeSDK\\Responses\\Errors\\Digests\\ById\\PutStatus403Response',
         ],
         'errorResponses' => [
             400 => [

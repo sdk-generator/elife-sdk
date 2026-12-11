@@ -23,7 +23,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Covers\Get\CoversItemsCollection $items {
+    public \ElifeSDK\Collections\Responses\Covers\Get\CoversItemsResponseArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;

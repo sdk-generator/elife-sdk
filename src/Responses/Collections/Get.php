@@ -23,7 +23,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Collections\Get\CollectionsItemsCollection $items {
+    public \ElifeSDK\Collections\Collection\SnippetArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;
@@ -39,7 +39,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \ElifeSDK\Collections\Collections\Get\CollectionsItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Collection\Snippet::class)) : parent::assignMember($name, $value),
+            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \ElifeSDK\Collections\Collection\SnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Collection\Snippet::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

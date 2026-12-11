@@ -59,7 +59,7 @@ final class Response3Variant8Response extends \SDKGenerator\Runtime\DTO
      * Title
      */
     public string $title;
-    public \ElifeSDK\Enums\AllOfItemsVariant3Response3Variant8\AllOfItemsVariant3Response3Variant8TypeEnum $type;
+    public \ElifeSDK\Enums\Type\Variant3DTOVariant3Enum $type;
     /**
      * Date and time this article was first published.
      * Not present if 'stage' is 'preview' and version is '1'.
@@ -83,7 +83,7 @@ final class Response3Variant8Response extends \SDKGenerator\Runtime\DTO
             'starts' => is_string($value) ? $this->starts = $value : parent::assignMember($name, $value),
             'timezone' => is_string($value) ? $this->timezone = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfItemsVariant3Response3Variant8\AllOfItemsVariant3Response3Variant8TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\Variant3DTOVariant3Enum::from($value) : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             'uri' => is_string($value) ? $this->uri = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

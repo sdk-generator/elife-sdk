@@ -23,8 +23,8 @@ final class ProfilesByIdResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Profiles\ById\Get\AllOfResponse\AllOfResponseAffiliationsCollection $affiliations;
-    public \ElifeSDK\Collections\Profiles\ById\Get\AllOfResponse\EmailAddressesCollection $emailAddresses;
+    public \ElifeSDK\Collections\Responses\Profiles\ById\Get\AllOfResponse\AllOfResponseAffiliationsResponseArray $affiliations;
+    public \ElifeSDK\Collections\Responses\Profiles\ById\Get\AllOfResponse\EmailAddressesResponseArray $emailAddresses;
     public string $id {
         set {
             $this->assigning('id', $value);

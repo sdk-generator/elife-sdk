@@ -24,7 +24,7 @@ final class AllOfArticleVorResponseBodyResponse extends \SDKGenerator\Runtime\DT
     /**
      * Content
      */
-    public \ElifeSDK\Collections\Article\VoRSnippet2\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfAcknowledgementsArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -37,14 +37,14 @@ final class AllOfArticleVorResponseBodyResponse extends \SDKGenerator\Runtime\DT
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\Articles\ById\Versions\ByVersion\Get\AllOfArticleVorResponse\AllOfBodyItem\AllOfBodyItemTypeEnum $type;
+    public \ElifeSDK\Enums\Type\ContentDTOVariant1Enum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Articles\ById\Versions\ByVersion\Get\AllOfArticleVorResponse\AllOfBodyItem\AllOfBodyItemTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ContentDTOVariant1Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

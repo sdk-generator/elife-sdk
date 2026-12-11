@@ -34,7 +34,7 @@ final class Box2 extends \SDKGenerator\Runtime\DTO
     /**
      * Content
      */
-    public \ElifeSDK\Collections\Box2\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfAcknowledgements2Array $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -54,7 +54,7 @@ final class Box2 extends \SDKGenerator\Runtime\DTO
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\Box2\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\BoxEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -63,7 +63,7 @@ final class Box2 extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Box2\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\BoxEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

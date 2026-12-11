@@ -47,7 +47,7 @@ final class Snippet3 extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $published;
-    public \ElifeSDK\Collections\PodcastEpisode\Snippet3\SourcesCollection $sources {
+    public \ElifeSDK\Collections\PodcastEpisode\Snippet3\SourcesArray $sources {
         set {
             $this->assigning('sources', $value);
             $this->sources = $value;

@@ -24,7 +24,7 @@ final class Question33 extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Profile29\ContentCollection $answer {
+    public \ElifeSDK\Collections\OneOfSummaryArray $answer {
         set {
             $this->assigning('answer', $value);
             $this->answer = $value;
@@ -36,13 +36,13 @@ final class Question33 extends \SDKGenerator\Runtime\DTO
             $this->question = $value;
         }
     }
-    public \ElifeSDK\Enums\Question33\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\QuestionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'question' => is_string($value) ? $this->question = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Question33\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\QuestionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

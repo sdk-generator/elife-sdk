@@ -27,7 +27,7 @@ final class Section34 extends \SDKGenerator\Runtime\DTO
     /**
      * Content
      */
-    public \ElifeSDK\Collections\Article\VoRSnippet23\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfContent62Array $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -40,14 +40,14 @@ final class Section34 extends \SDKGenerator\Runtime\DTO
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\Section34\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ContentDTOVariant1Enum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Section34\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ContentDTOVariant1Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

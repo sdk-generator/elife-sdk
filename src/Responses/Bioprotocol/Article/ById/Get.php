@@ -20,7 +20,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Bioprotocol\Article\ById\Get\ByIdItemsCollection $items;
+    public \ElifeSDK\Collections\Responses\Bioprotocol\Article\ById\Get\ByIdItemsResponseArray $items;
     public int $total {
         set {
             $this->assigning('total', $value);

@@ -38,7 +38,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * List of article versions, sorted by version in descending order
      */
-    public \ElifeSDK\Collections\Articles\ById\Versions\Get\VersionsVersionsCollection $versions {
+    public \ElifeSDK\Collections\Responses\Articles\ById\Versions\Get\VersionsVersionsResponseArray $versions {
         set {
             $this->assigning('versions', $value);
             $this->versions = $value;

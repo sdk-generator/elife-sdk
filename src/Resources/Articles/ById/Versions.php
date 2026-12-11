@@ -15,10 +15,6 @@ final class Versions extends \ElifeSDK\Client
                 'api-key' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
-            410 => '\\ElifeSDK\\Responses\\Errors\\Status410Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
@@ -56,10 +52,6 @@ final class Versions extends \ElifeSDK\Client
             [
                 'api-key' => [],
             ],
-        ],
-        'errors' => [
-            404 => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
-            410 => '\\ElifeSDK\\Responses\\Errors\\Status410Response',
         ],
         'errorResponses' => [
             404 => [

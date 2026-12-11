@@ -15,13 +15,13 @@ final class Paragraph extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $text;
-    public \ElifeSDK\Enums\Paragraph\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ParagraphEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'text' => is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Paragraph\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ParagraphEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -44,7 +44,7 @@ final class Variant3Variant5Response extends \SDKGenerator\Runtime\DTO
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\AllOfResponse2Variant3ResponseVariant5\AllOfResponse2Variant3ResponseVariant5TypeEnum $type;
+    public \ElifeSDK\Enums\Type\DTOVariant4Enum $type;
     /**
      * Date and time this article was first published.
      * Not present if 'stage' is 'preview' and version is '1'.
@@ -61,7 +61,7 @@ final class Variant3Variant5Response extends \SDKGenerator\Runtime\DTO
             'interviewee' => $value instanceof \stdClass ? $this->interviewee = new \ElifeSDK\DTOs\Person($value) : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfResponse2Variant3ResponseVariant5\AllOfResponse2Variant3ResponseVariant5TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\DTOVariant4Enum::from($value) : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
