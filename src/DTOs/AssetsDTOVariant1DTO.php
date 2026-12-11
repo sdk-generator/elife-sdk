@@ -27,7 +27,7 @@ final class AssetsDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\AllOfAssetsDTOVariant1\AllOfAssetsDTOVariant1CaptionCollection $caption {
+    public \ElifeSDK\Collections\AllOfAssetsDTOVariant1\AllOfAssetsDTOVariant1CaptionArray $caption {
         set {
             $this->assigning('caption', $value);
             $this->caption = $value;
@@ -48,14 +48,14 @@ final class AssetsDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
             $this->label = $value;
         }
     }
-    public \ElifeSDK\Collections\Article3\AdditionalFilesCollection $sourceData;
+    public \ElifeSDK\Collections\Asset\FileArray $sourceData;
     public string $title {
         set {
             $this->assigning('title', $value);
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\AllOfAssetsDTOVariant1\AllOfAssetsDTOVariant1TypeEnum $type;
+    public \ElifeSDK\Enums\Type\AssetsDTOVariant1Enum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -64,7 +64,7 @@ final class AssetsDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfAssetsDTOVariant1\AllOfAssetsDTOVariant1TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\AssetsDTOVariant1Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -18,7 +18,7 @@ final class SourceDTO extends \SDKGenerator\Runtime\DTO
 
     public \ElifeSDK\DTOs\Address $address;
     public string $funderId;
-    public \ElifeSDK\Collections\Address\FormattedCollection $name {
+    public \ElifeSDK\Collections\StringMinLength1Array $name {
         set {
             $this->assigning('name', $value);
             $this->name = $value;
@@ -30,7 +30,7 @@ final class SourceDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'address' => $value instanceof \stdClass ? $this->address = new \ElifeSDK\DTOs\Address($value) : parent::assignMember($name, $value),
             'funderId' => is_string($value) ? $this->funderId = $value : parent::assignMember($name, $value),
-            'name' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->name = new \ElifeSDK\Collections\Address\FormattedCollection($value) : parent::assignMember($name, $value),
+            'name' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->name = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

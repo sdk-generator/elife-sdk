@@ -34,9 +34,9 @@ final class Video extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\StringCollection $attribution;
+    public \TypedArray\StringArray $attribution;
     public bool $autoplay;
-    public \ElifeSDK\Collections\Video\CaptionCollection $caption {
+    public \ElifeSDK\Collections\Video\CaptionArray $caption {
         set {
             $this->assigning('caption', $value);
             $this->caption = $value;
@@ -51,7 +51,7 @@ final class Video extends \SDKGenerator\Runtime\DTO
     public string $id;
     public bool $loop;
     public \ElifeSDK\DTOs\IIIFImage $placeholder;
-    public \ElifeSDK\Collections\Video\SourcesCollection $sources {
+    public \ElifeSDK\Collections\Video\SourcesArray $sources {
         set {
             $this->assigning('sources', $value);
             $this->sources = $value;
@@ -63,7 +63,7 @@ final class Video extends \SDKGenerator\Runtime\DTO
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\Video\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\AssetsDTOVariant3Enum $type;
     public int $width {
         set {
             $this->assigning('width', $value);
@@ -74,13 +74,13 @@ final class Video extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attribution' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->attribution = new \ElifeSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'attribution' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->attribution = $list : parent::assignMember($name, $value),
             'autoplay' => is_bool($value) ? $this->autoplay = $value : parent::assignMember($name, $value),
             'height' => is_int($value) ? $this->height = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'loop' => is_bool($value) ? $this->loop = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Video\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\AssetsDTOVariant3Enum::from($value) : parent::assignMember($name, $value),
             'width' => is_int($value) ? $this->width = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

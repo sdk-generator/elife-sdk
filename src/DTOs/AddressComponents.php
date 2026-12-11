@@ -22,30 +22,30 @@ final class AddressComponents extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Address\FormattedCollection $area;
+    public \ElifeSDK\Collections\StringMinLength1Array $area;
     public string $country {
         set {
             $this->assigning('country', $value);
             $this->country = $value;
         }
     }
-    public \ElifeSDK\Collections\Address\FormattedCollection $locality;
+    public \ElifeSDK\Collections\StringMinLength1Array $locality;
     public string $postalCode {
         set {
             $this->assigning('postalCode', $value);
             $this->postalCode = $value;
         }
     }
-    public \ElifeSDK\Collections\Address\FormattedCollection $streetAddress;
+    public \ElifeSDK\Collections\StringMinLength1Array $streetAddress;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'area' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->area = new \ElifeSDK\Collections\Address\FormattedCollection($value) : parent::assignMember($name, $value),
+            'area' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->area = $list : parent::assignMember($name, $value),
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
-            'locality' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->locality = new \ElifeSDK\Collections\Address\FormattedCollection($value) : parent::assignMember($name, $value),
+            'locality' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->locality = $list : parent::assignMember($name, $value),
             'postalCode' => is_string($value) ? $this->postalCode = $value : parent::assignMember($name, $value),
-            'streetAddress' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->streetAddress = new \ElifeSDK\Collections\Address\FormattedCollection($value) : parent::assignMember($name, $value),
+            'streetAddress' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->streetAddress = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

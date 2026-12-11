@@ -21,20 +21,20 @@ final class Quote extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $cite;
-    public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $text {
+    public \ElifeSDK\Collections\ParagraphArray $text {
         set {
             $this->assigning('text', $value);
             $this->text = $value;
         }
     }
-    public \ElifeSDK\Enums\Quote\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\QuoteEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'cite' => is_string($value) ? $this->cite = $value : parent::assignMember($name, $value),
-            'text' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->text = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Quote\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'text' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->text = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\QuoteEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

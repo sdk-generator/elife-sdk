@@ -6,21 +6,6 @@ namespace ElifeSDK\Params\Query\Digests;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'order' => 'order',
-            'page' => 'page',
-            'per-page' => 'perPage',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'per-page' => 'perPage',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'perPage' => 'per-page',
-    ];
-
     protected const array VALIDATION = [
         'page' => [
             'minimum' => 1,
@@ -31,13 +16,14 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public ?\ElifeSDK\Enums\Digests\Get\Query\QueryOrderEnum $order;
+    public ?\ElifeSDK\Enums\OrderEnum $order;
     public ?int $page {
         set {
             $this->assigning('page', $value);
             $this->page = $value;
         }
     }
+    #[\SDKGenerator\Runtime\Wire('per-page')]
     public ?int $perPage {
         set {
             $this->assigning('perPage', $value);
@@ -45,7 +31,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         }
     }
 
-    public function __construct(\ElifeSDK\Enums\Digests\Get\Query\QueryOrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $perPage = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\ElifeSDK\Enums\OrderEnum|null|\SDKGenerator\Runtime\Omitted $order = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $perPage = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($order !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->order = $order;

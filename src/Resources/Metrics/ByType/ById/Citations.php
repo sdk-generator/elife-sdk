@@ -15,20 +15,16 @@ final class Citations extends \ElifeSDK\Client
                 'api-key' => [],
             ],
         ],
-        'responseType' => '\\ElifeSDK\\Collections\\Metrics\\ByType\\ById\\Citations\\Get\\ByIdCitationsCollection',
-        'responseValidation' => [
-            'minItems' => 1,
-            'uniqueItems' => true,
-        ],
+        'responseType' => '\\ElifeSDK\\Collections\\ResponseArray',
         'responseMediaType' => 'application/vnd.elife.metric-citations+json;version=1',
     ];
 
     /**
      * Get citation metrics for a piece of content
      */
-    public function get(\ElifeSDK\PathParams\Metrics\ByType\ById\Citations $identifier): \ElifeSDK\Collections\Metrics\ByType\ById\Citations\Get\ByIdCitationsCollection
+    public function get(\ElifeSDK\PathParams\Metrics\ByType\ById\Citations $identifier): \ElifeSDK\Collections\ResponseArray
     {
-        /** @var \ElifeSDK\Collections\Metrics\ByType\ById\Citations\Get\ByIdCitationsCollection $result */
+        /** @var \ElifeSDK\Collections\ResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }

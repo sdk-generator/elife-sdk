@@ -33,7 +33,7 @@ final class Response5Variant2Response extends \SDKGenerator\Runtime\DTO
     /**
      * Article subjects
      */
-    public \ElifeSDK\Collections\Article\Snippet\SubjectsCollection $subjects {
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects {
         set {
             $this->assigning('subjects', $value);
             $this->subjects = $value;
@@ -43,7 +43,7 @@ final class Response5Variant2Response extends \SDKGenerator\Runtime\DTO
      * Title
      */
     public string $title;
-    public \ElifeSDK\Enums\AllOfItemsVariant3Response5Variant2\AllOfItemsVariant3Response5Variant2TypeEnum $type;
+    public \ElifeSDK\Enums\Type\Variant3DTOVariant1Enum $type;
     /**
      * Date and time this article was first published.
      * Not present if 'stage' is 'preview' and version is '1'.
@@ -58,9 +58,9 @@ final class Response5Variant2Response extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfItemsVariant3Response5Variant2\AllOfItemsVariant3Response5Variant2TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\Variant3DTOVariant1Enum::from($value) : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -27,7 +27,7 @@ final class CopyrightVariant2Response extends \SDKGenerator\Runtime\DTO
             $this->holder = $value;
         }
     }
-    public \ElifeSDK\Enums\AllOfAllOfArticlePoaResponseCopyrightResponseVariant2\AllOfAllOfArticlePoaResponseCopyrightResponseVariant2LicenseEnum $license;
+    public \ElifeSDK\Enums\License\DTOVariant2Enum $license;
     public string $statement {
         set {
             $this->assigning('statement', $value);
@@ -39,7 +39,7 @@ final class CopyrightVariant2Response extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'holder' => is_string($value) ? $this->holder = $value : parent::assignMember($name, $value),
-            'license' => is_string($value) ? $this->license = \ElifeSDK\Enums\AllOfAllOfArticlePoaResponseCopyrightResponseVariant2\AllOfAllOfArticlePoaResponseCopyrightResponseVariant2LicenseEnum::from($value) : parent::assignMember($name, $value),
+            'license' => is_string($value) ? $this->license = \ElifeSDK\Enums\License\DTOVariant2Enum::from($value) : parent::assignMember($name, $value),
             'statement' => is_string($value) ? $this->statement = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

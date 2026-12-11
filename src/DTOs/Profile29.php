@@ -21,19 +21,19 @@ final class Profile29 extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Profile29\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfSummaryArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
         }
     }
     public \ElifeSDK\DTOs\IIIFImage $image;
-    public \ElifeSDK\Enums\Profile29\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ProfileEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Profile29\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ProfileEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

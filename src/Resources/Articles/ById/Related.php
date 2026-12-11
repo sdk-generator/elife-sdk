@@ -15,10 +15,6 @@ final class Related extends \ElifeSDK\Client
                 'api-key' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
-            410 => '\\ElifeSDK\\Responses\\Errors\\Status410Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
@@ -31,16 +27,16 @@ final class Related extends \ElifeSDK\Client
                 'mediaType' => 'application/problem+json',
             ],
         ],
-        'responseType' => '\\ElifeSDK\\Collections\\Articles\\ById\\Related\\Get\\ByIdRelatedCollection',
+        'responseType' => '\\ElifeSDK\\Collections\\Responses\\Articles\\ById\\Related\\Get\\ByIdRelatedResponseArray',
         'responseMediaType' => 'application/vnd.elife.article-related+json;version=2',
     ];
 
     /**
      * Get related articles.
      */
-    public function get(int $id): \ElifeSDK\Collections\Articles\ById\Related\Get\ByIdRelatedCollection
+    public function get(int $id): \ElifeSDK\Collections\Responses\Articles\ById\Related\Get\ByIdRelatedResponseArray
     {
-        /** @var \ElifeSDK\Collections\Articles\ById\Related\Get\ByIdRelatedCollection $result */
+        /** @var \ElifeSDK\Collections\Responses\Articles\ById\Related\Get\ByIdRelatedResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id]);
         return $result;
     }

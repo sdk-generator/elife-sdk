@@ -23,7 +23,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Recommendations\ByType\ById\Get\ByIdItemsCollection $items {
+    public \ElifeSDK\Collections\Responses\Recommendations\ByType\ById\Get\ByIdItemsResponseArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;

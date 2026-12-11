@@ -18,7 +18,7 @@ final class ContentDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
     /**
      * Content
      */
-    public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $content {
+    public \ElifeSDK\Collections\ParagraphArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -31,15 +31,15 @@ final class ContentDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
             $this->title = $value;
         }
     }
-    public \ElifeSDK\Enums\ContentDTOVariant1\ContentDTOVariant1TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ContentDTOVariant1Enum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'content' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->content = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'content' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->content = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\ContentDTOVariant1\ContentDTOVariant1TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ContentDTOVariant1Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

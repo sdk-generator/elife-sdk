@@ -10,7 +10,7 @@ final class Related extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get related articles.
      */
-    public static function get(int $id): \ElifeSDK\Collections\Articles\ById\Related\Get\ByIdRelatedCollection
+    public static function get(int $id): \ElifeSDK\Collections\Responses\Articles\ById\Related\Get\ByIdRelatedResponseArray
     {
         return self::client()->resource(\ElifeSDK\Resources\Articles\ById\Related::class)->get($id);
     }

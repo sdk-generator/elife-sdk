@@ -36,7 +36,7 @@ final class PressPackageSnippet extends \SDKGenerator\Runtime\DTO
     /**
      * Press package subjects
      */
-    public \ElifeSDK\Collections\Article\Snippet\SubjectsCollection $subjects {
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects {
         set {
             $this->assigning('subjects', $value);
             $this->subjects = $value;
@@ -60,7 +60,7 @@ final class PressPackageSnippet extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

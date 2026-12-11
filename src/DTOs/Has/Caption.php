@@ -18,7 +18,7 @@ class Caption extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Has\Caption\CaptionCollection $caption {
+    public \ElifeSDK\Collections\Has\Caption\CaptionArray $caption {
         set {
             $this->assigning('caption', $value);
             $this->caption = $value;

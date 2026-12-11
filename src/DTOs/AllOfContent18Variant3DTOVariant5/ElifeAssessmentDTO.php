@@ -23,7 +23,7 @@ final class ElifeAssessmentDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Article\VoRSnippet\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfContentArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -35,8 +35,8 @@ final class ElifeAssessmentDTO extends \SDKGenerator\Runtime\DTO
      * Format: uri
      */
     public string $scietyUri;
-    public \ElifeSDK\Collections\AllOfContent18Variant3DTOVariant5\ElifeAssessment\ElifeAssessmentSignificanceCollection $significance;
-    public \ElifeSDK\Collections\AllOfContent18Variant3DTOVariant5\ElifeAssessment\ElifeAssessmentStrengthCollection $strength {
+    public \ElifeSDK\Collections\SignificanceEnumArray $significance;
+    public \ElifeSDK\Collections\StrengthEnumArray $strength {
         set {
             $this->assigning('strength', $value);
             $this->strength = $value;

@@ -19,7 +19,7 @@ final class Funding extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Funding\AwardsCollection $awards;
+    public \ElifeSDK\Collections\Funding\AwardsArray $awards;
     public string $statement {
         set {
             $this->assigning('statement', $value);

@@ -50,7 +50,7 @@ final class Variant2Variant3Response extends \SDKGenerator\Runtime\DTO
             $this->journal = $value;
         }
     }
-    public \ElifeSDK\Enums\AllOfItemsVariant2ResponseVariant3\AllOfItemsVariant2ResponseVariant3TypeEnum $type;
+    public \ElifeSDK\Enums\Type\RelatedResponseVariant4Enum $type;
     /**
      * Format: uri
      */
@@ -62,7 +62,7 @@ final class Variant2Variant3Response extends \SDKGenerator\Runtime\DTO
             'articleTitle' => is_string($value) ? $this->articleTitle = $value : parent::assignMember($name, $value),
             'authorLine' => is_string($value) ? $this->authorLine = $value : parent::assignMember($name, $value),
             'journal' => is_string($value) ? $this->journal = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfItemsVariant2ResponseVariant3\AllOfItemsVariant2ResponseVariant3TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\RelatedResponseVariant4Enum::from($value) : parent::assignMember($name, $value),
             'uri' => is_string($value) ? $this->uri = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

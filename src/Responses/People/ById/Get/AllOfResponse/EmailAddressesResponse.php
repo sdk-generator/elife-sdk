@@ -11,7 +11,7 @@ final class EmailAddressesResponse extends \SDKGenerator\Runtime\DTO
         'value',
     ];
 
-    public \ElifeSDK\Enums\People\ById\Get\AllOfResponse\EmailAddressesItem\EmailAddressesItemAccessEnum $access;
+    public \ElifeSDK\Enums\AccessLevelEnum $access;
     /**
      * Format: email
      */
@@ -20,7 +20,7 @@ final class EmailAddressesResponse extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'access' => is_string($value) ? $this->access = \ElifeSDK\Enums\People\ById\Get\AllOfResponse\EmailAddressesItem\EmailAddressesItemAccessEnum::from($value) : parent::assignMember($name, $value),
+            'access' => is_string($value) ? $this->access = \ElifeSDK\Enums\AccessLevelEnum::from($value) : parent::assignMember($name, $value),
             'value' => is_string($value) ? $this->value = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

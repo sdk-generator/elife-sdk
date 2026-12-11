@@ -23,13 +23,13 @@ final class RecipientsDTOVariant2DTO extends \SDKGenerator\Runtime\DTO
             $this->name = $value;
         }
     }
-    public \ElifeSDK\Enums\RecipientsDTOVariant2\RecipientsDTOVariant2TypeEnum $type;
+    public \ElifeSDK\Enums\Type\RecipientsDTOVariant2Enum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\RecipientsDTOVariant2\RecipientsDTOVariant2TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\RecipientsDTOVariant2Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

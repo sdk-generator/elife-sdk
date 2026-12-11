@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace ElifeSDK\PathParams\Metrics\ByType\ById;
 
-final class Citations extends \SDKGenerator\Runtime\DTO
+final class Citations extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'id',
         'type',
     ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'id' => 'id',
-            'type' => 'type',
-        ],
-        'query' => [],
-        'header' => [],
-    ];
 
     public string $id;
-    public \ElifeSDK\Enums\Metrics\ByType\ById\Citations\Get\Path\PathTypeEnum $type;
+    public \ElifeSDK\Enums\Type\IdCitationsEnum $type;
+
+    public function __construct(string $id, \ElifeSDK\Enums\Type\IdCitationsEnum $type)
+    {
+        $this->id = $id;
+        $this->type = $type;
+        $this->validateLevel('request');
+    }
 }

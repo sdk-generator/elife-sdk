@@ -22,10 +22,10 @@ final class Current extends \ElifeSDK\Client
     /**
      * Get a list of current highlights.
      */
-    public function get(string $list_): \ElifeSDK\Responses\Highlights\ByListResource\Current\Get
+    public function get(string $list): \ElifeSDK\Responses\Highlights\ByListResource\Current\Get
     {
         /** @var \ElifeSDK\Responses\Highlights\ByListResource\Current\Get $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['list' => $list_]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['list' => $list]);
         return $result;
     }
 }

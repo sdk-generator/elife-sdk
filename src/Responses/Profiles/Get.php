@@ -23,7 +23,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Profiles\Get\ProfilesItemsCollection $items {
+    public \ElifeSDK\Collections\ProfileSnippetArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;

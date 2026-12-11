@@ -24,14 +24,14 @@ final class DTO2Variant1DTO extends \SDKGenerator\Runtime\DTO
             $this->orcid = $value;
         }
     }
-    public \ElifeSDK\Enums\AllOfRecipientsDTO2Variant1\AllOfRecipientsDTO2Variant1TypeEnum $type;
+    public \ElifeSDK\Enums\Type\RecipientsDTOVariant1Enum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'name' => $value instanceof \stdClass ? $this->name = new \ElifeSDK\DTOs\Name($value) : parent::assignMember($name, $value),
             'orcid' => is_string($value) ? $this->orcid = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfRecipientsDTO2Variant1\AllOfRecipientsDTO2Variant1TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\RecipientsDTOVariant1Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

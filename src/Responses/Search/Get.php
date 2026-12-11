@@ -28,13 +28,13 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Search\Get\SearchItemsCollection $items {
+    public \ElifeSDK\Collections\Responses\Search\Get\SearchItemsResponseArray $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;
         }
     }
-    public \ElifeSDK\Collections\Search\Get\SearchSubjectsCollection $subjects {
+    public \ElifeSDK\Collections\NumberOfResultsWithEachSubjectArray $subjects {
         set {
             $this->assigning('subjects', $value);
             $this->subjects = $value;

@@ -35,7 +35,7 @@ final class InterviewsByIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Content
      */
-    public \ElifeSDK\Collections\Article\VoRSnippet\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfContentArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;

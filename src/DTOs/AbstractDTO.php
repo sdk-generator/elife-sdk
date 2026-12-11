@@ -19,7 +19,7 @@ final class AbstractDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\AbstractDTO\ContentCollection $content {
+    public \ElifeSDK\Collections\AbstractDTO\ContentArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;

@@ -20,18 +20,18 @@ final class Figure35 extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\Figure35\AssetsCollection $assets {
+    public \ElifeSDK\Collections\Figure35\AssetsArray $assets {
         set {
             $this->assigning('assets', $value);
             $this->assets = $value;
         }
     }
-    public \ElifeSDK\Enums\Figure35\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\FigureEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Figure35\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\FigureEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

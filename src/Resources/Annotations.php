@@ -15,9 +15,6 @@ final class Annotations extends \ElifeSDK\Client
                 'api-key' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\ElifeSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\ElifeSDK\\Responses\\Errors\\Status404Response',

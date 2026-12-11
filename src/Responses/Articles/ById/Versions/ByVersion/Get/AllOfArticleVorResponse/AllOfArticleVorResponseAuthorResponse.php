@@ -16,7 +16,7 @@ final class AllOfArticleVorResponseAuthorResponse extends \SDKGenerator\Runtime\
         ],
     ];
 
-    public \ElifeSDK\Collections\Article\VoRSnippet2\ElifeAssessment\ContentCollection $content {
+    public \ElifeSDK\Collections\OneOfAcknowledgementsArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;

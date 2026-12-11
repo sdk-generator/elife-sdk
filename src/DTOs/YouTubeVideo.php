@@ -38,7 +38,7 @@ final class YouTubeVideo extends \ElifeSDK\DTOs\Has\Caption
         }
     }
     public string $id;
-    public \ElifeSDK\Enums\YouTubeVideo\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\TubeVideoEnum $type;
     public int $width {
         set {
             $this->assigning('width', $value);
@@ -51,7 +51,7 @@ final class YouTubeVideo extends \ElifeSDK\DTOs\Has\Caption
         match ($name) {
             'height' => is_int($value) ? $this->height = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\YouTubeVideo\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\TubeVideoEnum::from($value) : parent::assignMember($name, $value),
             'width' => is_int($value) ? $this->width = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

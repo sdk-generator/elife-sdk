@@ -24,19 +24,19 @@ final class Excerpt3 extends \SDKGenerator\Runtime\DTO
     /**
      * Content
      */
-    public \ElifeSDK\Collections\Excerpt3\ContentCollection $content {
+    public \ElifeSDK\Collections\Excerpt3\ContentArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
         }
     }
-    public \ElifeSDK\Enums\Excerpt3\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ExcerptEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'cite' => is_string($value) ? $this->cite = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Excerpt3\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ExcerptEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

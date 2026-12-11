@@ -10,8 +10,8 @@ final class Current extends \ElifeSDK\ELifeSciencesAPISDK
     /**
      * Get a list of current highlights.
      */
-    public static function get(string $list_): \ElifeSDK\Responses\Highlights\ByListResource\Current\Get
+    public static function get(string $list): \ElifeSDK\Responses\Highlights\ByListResource\Current\Get
     {
-        return self::client()->resource(\ElifeSDK\Resources\Highlights\ByListResource\Current::class)->get($list_);
+        return self::client()->resource(\ElifeSDK\Resources\Highlights\ByListResource\Current::class)->get($list);
     }
 }

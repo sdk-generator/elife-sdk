@@ -38,14 +38,14 @@ final class Code extends \SDKGenerator\Runtime\DTO
      *
      */
     public string $language;
-    public \ElifeSDK\Enums\Code\TypeEnum $type;
+    public \ElifeSDK\Enums\Type\CodeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'code' => is_string($value) ? $this->code = $value : parent::assignMember($name, $value),
             'language' => is_string($value) ? $this->language = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Code\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\CodeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

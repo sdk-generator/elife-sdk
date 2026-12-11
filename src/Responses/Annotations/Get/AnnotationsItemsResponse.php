@@ -23,12 +23,12 @@ final class AnnotationsItemsResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Enums\Annotations\Get\ItemsItem\ItemsItemAccessEnum $access;
+    public \ElifeSDK\Enums\AccessLevelEnum $access;
     /**
      * IDs of previous annotations in this thread (oldest first)
      */
-    public \ElifeSDK\Collections\StringCollection $ancestors;
-    public \ElifeSDK\Collections\Annotations\Get\ItemsItem\ItemsItemContentCollection $content {
+    public \TypedArray\StringArray $ancestors;
+    public \ElifeSDK\Collections\Responses\Annotations\Get\ItemsItem\ItemsItemContentResponseArray $content {
         set {
             $this->assigning('content', $value);
             $this->content = $value;
@@ -57,8 +57,8 @@ final class AnnotationsItemsResponse extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'access' => is_string($value) ? $this->access = \ElifeSDK\Enums\Annotations\Get\ItemsItem\ItemsItemAccessEnum::from($value) : parent::assignMember($name, $value),
-            'ancestors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ancestors = new \ElifeSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'access' => is_string($value) ? $this->access = \ElifeSDK\Enums\AccessLevelEnum::from($value) : parent::assignMember($name, $value),
+            'ancestors' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ancestors = $list : parent::assignMember($name, $value),
             'created' => is_string($value) ? $this->created = $value : parent::assignMember($name, $value),
             'document' => $value instanceof \stdClass ? $this->document = new \ElifeSDK\DTOs\AnnotatedDocument($value) : parent::assignMember($name, $value),
             'highlight' => is_string($value) ? $this->highlight = $value : parent::assignMember($name, $value),

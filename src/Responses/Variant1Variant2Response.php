@@ -17,13 +17,6 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
         'volume',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'abstract' => 'abstract_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'abstract_' => 'abstract',
-    ];
-
     protected const array VALIDATION = [
         'authorLine' => [
             'minLength' => 1,
@@ -60,7 +53,7 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\DTOs\AbstractDTO $abstract_;
+    public \ElifeSDK\DTOs\AbstractDTO $abstract;
     /**
      * For example:
      *   - Ian T Baldwin
@@ -74,7 +67,7 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
             $this->authorLine = $value;
         }
     }
-    public \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection $curationLabels {
+    public \ElifeSDK\Collections\StringMinLength1Array $curationLabels {
         set {
             $this->assigning('curationLabels', $value);
             $this->curationLabels = $value;
@@ -117,7 +110,7 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $published;
-    public \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection $researchOrganisms {
+    public \ElifeSDK\Collections\StringMinLength1Array $researchOrganisms {
         set {
             $this->assigning('researchOrganisms', $value);
             $this->researchOrganisms = $value;
@@ -130,8 +123,8 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $reviewedDate;
-    public \ElifeSDK\Enums\AllOfItemsVariant1ResponseVariant2\AllOfItemsVariant1ResponseVariant2StageEnum $stage;
-    public \ElifeSDK\Enums\AllOfItemsVariant1ResponseVariant2\AllOfItemsVariant1ResponseVariant2StatusEnum $status;
+    public \ElifeSDK\Enums\StageEnum $stage;
+    public \ElifeSDK\Enums\Status\RSnippetEnum $status;
     /**
      * Date and time this article was first published.
      * Not present if 'stage' is 'preview' and version is '1'.
@@ -139,7 +132,7 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $statusDate;
-    public \ElifeSDK\Collections\Article\Snippet\SubjectsCollection $subjects {
+    public \ElifeSDK\Collections\SubjectSnippetArray $subjects {
         set {
             $this->assigning('subjects', $value);
             $this->subjects = $value;
@@ -157,7 +150,7 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
             $this->titlePrefix = $value;
         }
     }
-    public \ElifeSDK\Enums\AllOfItemsVariant1ResponseVariant2\AllOfItemsVariant1ResponseVariant2TypeEnum $type;
+    public \ElifeSDK\Enums\Type\ArticleSnippetEnum $type;
     public int $version {
         set {
             $this->assigning('version', $value);
@@ -181,9 +174,9 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'abstract' => $value instanceof \stdClass ? $this->abstract_ = new \ElifeSDK\DTOs\AbstractDTO($value) : parent::assignMember($name, $value),
+            'abstract' => $value instanceof \stdClass ? $this->abstract = new \ElifeSDK\DTOs\AbstractDTO($value) : parent::assignMember($name, $value),
             'authorLine' => is_string($value) ? $this->authorLine = $value : parent::assignMember($name, $value),
-            'curationLabels' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->curationLabels = new \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection($value) : parent::assignMember($name, $value),
+            'curationLabels' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->curationLabels = $list : parent::assignMember($name, $value),
             'doi' => is_string($value) ? $this->doi = $value : parent::assignMember($name, $value),
             'doiVersion' => is_string($value) ? $this->doiVersion = $value : parent::assignMember($name, $value),
             'elocationId' => is_string($value) ? $this->elocationId = $value : parent::assignMember($name, $value),
@@ -192,15 +185,15 @@ final class Variant1Variant2Response extends \SDKGenerator\Runtime\DTO
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             'pdf' => is_string($value) ? $this->pdf = $value : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'researchOrganisms' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->researchOrganisms = new \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection($value) : parent::assignMember($name, $value),
+            'researchOrganisms' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\StringMinLength1Array::class, 'string')) !== null ? $this->researchOrganisms = $list : parent::assignMember($name, $value),
             'reviewedDate' => is_string($value) ? $this->reviewedDate = $value : parent::assignMember($name, $value),
-            'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\AllOfItemsVariant1ResponseVariant2\AllOfItemsVariant1ResponseVariant2StageEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\AllOfItemsVariant1ResponseVariant2\AllOfItemsVariant1ResponseVariant2StatusEnum::from($value) : parent::assignMember($name, $value),
+            'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\StageEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Status\RSnippetEnum::from($value) : parent::assignMember($name, $value),
             'statusDate' => is_string($value) ? $this->statusDate = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'titlePrefix' => is_string($value) ? $this->titlePrefix = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfItemsVariant1ResponseVariant2\AllOfItemsVariant1ResponseVariant2TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ArticleSnippetEnum::from($value) : parent::assignMember($name, $value),
             'version' => is_int($value) ? $this->version = $value : parent::assignMember($name, $value),
             'versionDate' => is_string($value) ? $this->versionDate = $value : parent::assignMember($name, $value),
             'volume' => is_int($value) ? $this->volume = $value : parent::assignMember($name, $value),

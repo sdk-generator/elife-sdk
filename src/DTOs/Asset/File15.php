@@ -31,8 +31,8 @@ final class File15 extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\StringCollection $attribution;
-    public \ElifeSDK\Collections\Asset\File15\CaptionCollection $caption {
+    public \TypedArray\StringArray $attribution;
+    public \ElifeSDK\Collections\Asset\File15\CaptionArray $caption {
         set {
             $this->assigning('caption', $value);
             $this->caption = $value;
@@ -67,7 +67,7 @@ final class File15 extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'attribution' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->attribution = new \ElifeSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'attribution' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->attribution = $list : parent::assignMember($name, $value),
             'doi' => is_string($value) ? $this->doi = $value : parent::assignMember($name, $value),
             'filename' => is_string($value) ? $this->filename = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),

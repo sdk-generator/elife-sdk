@@ -21,7 +21,7 @@ final class AllOfResponseChaptersResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\PodcastEpisodes\ByNumber\Get\AllOfResponse\AllOfChaptersItem\AllOfChaptersItemContentCollection $content;
+    public \ElifeSDK\Collections\Responses\PodcastEpisodes\ByNumber\Get\AllOfResponse\AllOfChaptersItem\AllOfChaptersItemContentResponseArray $content;
     /**
      * Description of the chapter
      */

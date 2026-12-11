@@ -33,7 +33,7 @@ final class Footnote extends \SDKGenerator\Runtime\DTO
             $this->label = $value;
         }
     }
-    public \ElifeSDK\Collections\Footnote\TextCollection $text {
+    public \ElifeSDK\Collections\Footnote\TextArray $text {
         set {
             $this->assigning('text', $value);
             $this->text = $value;
