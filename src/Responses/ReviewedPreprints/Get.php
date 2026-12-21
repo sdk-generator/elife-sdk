@@ -23,7 +23,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \ElifeSDK\Collections\ReviewedPreprint\Snippet8Array $items {
+    public \ElifeSDK\Collections\ReviewedPreprint\Snippet7Array $items {
         set {
             $this->assigning('items', $value);
             $this->items = $value;

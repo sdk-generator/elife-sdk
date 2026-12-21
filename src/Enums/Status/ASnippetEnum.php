@@ -12,7 +12,6 @@ namespace ElifeSDK\Enums\Status;
  * - ArticlePoASnippet7.Status
  * - Articles.ById.Get.AllOfArticlePoaResponse.Status
  * - Articles.ById.Versions.ByVersion.Get.AllOfArticlePoaResponse.Status
- * - AllOfItemsVariant1ResponseVariant1.Status
  */
 enum ASnippetEnum: string
 {

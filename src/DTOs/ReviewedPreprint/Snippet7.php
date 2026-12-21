@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\ReviewedPreprint;
 /**
  * Reviewed preprint snippet
  */
-final class Snippet8 extends \ElifeSDK\DTOs\Has\ElifeAssessment
+final class Snippet7 extends \ElifeSDK\DTOs\Has\ElifeAssessment
 {
     public const array REQUIRED_FIELDS = [];
 
@@ -68,7 +68,7 @@ final class Snippet8 extends \ElifeSDK\DTOs\Has\ElifeAssessment
         }
     }
     public string $id;
-    public \ElifeSDK\DTOs\ReviewedPreprint\Snippet8\ImageDTO $image {
+    public \ElifeSDK\DTOs\ReviewedPreprint\Snippet7\ImageDTO $image {
         set {
             $this->assigning('image', $value);
             $this->image = $value;

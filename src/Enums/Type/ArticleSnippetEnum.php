@@ -18,7 +18,7 @@ namespace ElifeSDK\Enums\Type;
  * - Articles.ById.Get.AllOfArticlePoaResponse.Type
  * - Articles.ById.Get.AllOfArticleVorResponse.Type
  * - Articles.ById.Versions.ByVersion.Get.AllOfArticlePoaResponse.Type
- * - and 3 more
+ * - and 1 more
  */
 enum ArticleSnippetEnum: string
 {

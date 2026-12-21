@@ -18,7 +18,7 @@ namespace ElifeSDK\Enums;
  * - AllOfContent15Variant3DTOVariant2.Stage
  * - AllOfContent18Variant3DTOVariant2.Stage
  * - AllOfContent18Variant3DTOVariant5.Stage
- * - and 27 more
+ * - and 24 more
  */
 enum StageEnum: string
 {

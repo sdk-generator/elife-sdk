@@ -9,7 +9,6 @@ namespace ElifeSDK\Enums\Type;
  * - PodcastEpisodeChapter.Type
  * - AllOfItemsVariant3Response4Variant8.Type
  * - AllOfResponse2Variant3ResponseVariant8.Type
- * - AllOfItemsVariant2ResponseVariant4.Type
  */
 enum EpisodeChapterEnum: string
 {

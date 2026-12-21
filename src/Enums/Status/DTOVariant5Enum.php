@@ -11,14 +11,13 @@ namespace ElifeSDK\Enums\Status;
  * - ReviewedPreprintSnippet.Status
  * - ReviewedPreprintSnippet2.Status
  * - ReviewedPreprintSnippet6.Status
- * - ReviewedPreprintSnippet8.Status
+ * - ReviewedPreprintSnippet7.Status
  * - AllOfByIdRelatedResponseVariant3.Status
  * - AllOfItemsVariant3Response2Variant6.Status
  * - AllOfItemsVariant3Response3Variant6.Status
  * - AllOfResponse2Variant3Response2Variant1.Status
- * - AllOfItemsVariant2ResponseVariant2.Status
  * - ReviewedPreprints.ById.Get.AllOfResponse.Status
- * - and 1 more
+ * - AllOfItemsVariant3Response5Variant1.Status
  */
 enum DTOVariant5Enum: string
 {

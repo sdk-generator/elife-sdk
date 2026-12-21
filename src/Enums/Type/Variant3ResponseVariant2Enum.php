@@ -12,7 +12,6 @@ namespace ElifeSDK\Enums\Type;
  * - AllOfItemsVariant3Response4Variant2.Type
  * - AllOfResponse2Variant3ResponseVariant2.Type
  * - AllOfContentVariant3ResponseVariant1.Type
- * - AllOfItemsVariant2ResponseVariant1.Type
  * - AllOfItemsVariant3Response5Variant3.Type
  */
 enum Variant3ResponseVariant2Enum: string

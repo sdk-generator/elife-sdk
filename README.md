@@ -15,10 +15,10 @@ Research articles (VOR and POA), reviewed preprints, subjects, collections, dige
 
 - **Generated from a RAML API description.** eLife describes its API in RAML 1.0 with draft-04 JSON schemas; the generator reads that document as it is published.
 - Free API without a key: install and call.
-- **Checked against the live service.** An SDK generated from this description made 125 real calls across its operations: 123 answers matched it, and the 2 that did not found a gap in eLife's own description, corrected in [contract/SOURCE.md](contract/SOURCE.md).
+- **Checked against the live service.** An SDK generated from the previous contract revision made 125 real calls across its operations: 123 answers matched it, and the 2 that did not found a gap in eLife's own description, corrected in [contract/SOURCE.md](contract/SOURCE.md).
 - **Versioned media types handled.** eLife serves `application/vnd.elife.article-vor+json; version=8` and older versions; the SDK asks for and reads the newest.
 - **Generated from eLife's published RAML, never edited by hand.** `src/` is produced by [sdk-generator](https://github.com/sdk-generator/sdk-generator) from the RAML 1.0 document (with its JSON schemas) described in [contract/SOURCE.md](contract/SOURCE.md), on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the source changes you regenerate, you do not patch.
-- **Typed end to end.** 48 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** 47 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
@@ -57,7 +57,7 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 
 ## What it covers
 
-48 operations. The biggest areas:
+47 operations. The upstream RAML removed Recommendations. Code that calls `Recommendations\ByType::getById()` must stop using that call before upgrading; the contract provides no replacement. For example, code that only retrieves articles can continue to use the Articles operations below. The biggest areas:
 
 | Area | Operations |
 | --- | --- |
