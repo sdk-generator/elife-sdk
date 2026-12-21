@@ -16,7 +16,7 @@
 ## Regenerating
 
 ```bash
-git clone --branch v3.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
+git clone --branch v4.0.0 --depth 1 https://github.com/sdk-generator/sdk-generator && (cd sdk-generator && composer install)
 php sdk-generator/bin/generate-sdk.php contract/api.raml build ElifeSDK sdk-generator/elife-sdk
 rm -rf src && cp -r build/src src
 ```

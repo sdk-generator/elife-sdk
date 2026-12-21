@@ -18,7 +18,7 @@ namespace ElifeSDK\Enums;
  * - Highlights.ByListResource.Get.Query.Order
  * - Interviews.Get.Query.Order
  * - JobAdverts.Get.Query.Order
- * - and 11 more
+ * - and 10 more
  */
 enum OrderEnum: string
 {

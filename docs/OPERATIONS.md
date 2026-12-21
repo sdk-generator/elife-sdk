@@ -46,7 +46,6 @@
 | Get a profile. | GET | `/profiles/{id}` | `Profiles::getById()` |
 | Get a list of promotional collections, sorted by date. | GET | `/promotional-collections` | `PromotionalCollections::get()` |
 | Get a promotional collection. | GET | `/promotional-collections/{id}` | `PromotionalCollections::getById()` |
-| Get a list of recommendations. | GET | `/recommendations/{type}/{id}` | `Recommendations\ByType::getById()` |
 | Get a list of Reviewed preprints, sorted by date. | GET | `/reviewed-preprints` | `ReviewedPreprints::get()` |
 | Get a reviewed preprint. | GET | `/reviewed-preprints/{id}` | `ReviewedPreprints::getById()` |
 | Search. | GET | `/search` | `Search::get()` |

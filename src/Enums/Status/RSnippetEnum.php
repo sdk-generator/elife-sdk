@@ -13,7 +13,6 @@ namespace ElifeSDK\Enums\Status;
  * - ArticleVoRSnippet7.Status
  * - Articles.ById.Get.AllOfArticleVorResponse.Status
  * - Articles.ById.Versions.ByVersion.Get.AllOfArticleVorResponse.Status
- * - AllOfItemsVariant1ResponseVariant2.Status
  */
 enum RSnippetEnum: string
 {

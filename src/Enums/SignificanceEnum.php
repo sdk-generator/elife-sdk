@@ -18,7 +18,7 @@ namespace ElifeSDK\Enums;
  * - HasElifeAssessment23.ElifeAssessment.SignificanceItem
  * - Articles.ById.Get.AllOfArticleVorResponse.ElifeAssessment.SignificanceItem
  * - AllOfByIdRelatedResponseVariant3.ElifeAssessment.SignificanceItem
- * - and 8 more
+ * - and 6 more
  */
 enum SignificanceEnum: string
 {

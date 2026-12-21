@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Subject
  */
-final class Subject extends \ElifeSDK\DTOs\SubjectSnippet44
+final class Subject extends \ElifeSDK\DTOs\SubjectSnippet42
 {
     public const array REQUIRED_FIELDS = [
         'id',

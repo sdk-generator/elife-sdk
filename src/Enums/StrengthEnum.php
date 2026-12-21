@@ -18,7 +18,7 @@ namespace ElifeSDK\Enums;
  * - HasElifeAssessment23.ElifeAssessment.StrengthItem
  * - Articles.ById.Get.AllOfArticleVorResponse.ElifeAssessment.StrengthItem
  * - AllOfByIdRelatedResponseVariant3.ElifeAssessment.StrengthItem
- * - and 8 more
+ * - and 6 more
  */
 enum StrengthEnum: string
 {

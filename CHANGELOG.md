@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+**Breaking:** eLife removed `GET /recommendations/{type}/{id}` from its published RAML. The generated SDK no longer exposes `Recommendations\\ByType::getById()` or the endpoint-specific types. Remove these calls before updating; there is no replacement in the contract. Regeneration also changes some generated subject and reviewed-preprint types: re-run static analysis on consumers that refer to these types directly. The promotional-collection summary overlay is preserved. No live endpoint check was performed for this update.
+
 ## [0.4.0] — 2026-12-11
 
 Regenerated with `sdk-generator` 4.0.0. The package requires `sdk-runtime` 3.x and `typed-array` 1.5 or later. Review the generated enum and collection names, and use named arguments for grouped path parameters. [Runtime migration](https://github.com/sdk-generator/sdk-runtime/blob/v3.0.0/docs/MIGRATING.md) · [Generated collections](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md)
