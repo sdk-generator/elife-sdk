@@ -7,7 +7,7 @@ use \ElifeSDK\Collections\{
     DigestSnippetC2a7584977Subjects, GetDigestsByIdResponse200Content, GetDigestsByIdResponse200RelatedContent
 };
 use \ElifeSDK\DTOs\DigestSnippetC2a7584977\Image;
-use \ElifeSDK\Enums\Stage;
+use \ElifeSDK\Enums\Digests\ById\Get\Response200Stage;
 use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -26,7 +26,7 @@ final class Response200 extends DTO
     public string $published;
 
     #[Required]
-    public Stage $stage;
+    public Response200Stage $stage;
 
     public DigestSnippetC2a7584977Subjects $subjects;
 

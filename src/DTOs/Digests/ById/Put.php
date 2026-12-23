@@ -7,7 +7,7 @@ use \ElifeSDK\Collections\{
     DigestSnippetC2a7584977Subjects, PutDigestsByIdBodyContent, PutDigestsByIdBodyRelatedContent
 };
 use \ElifeSDK\DTOs\DigestSnippetC2a7584977\Image;
-use \ElifeSDK\Enums\Stage;
+use \ElifeSDK\Enums\Digests\ById\PutStage;
 use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -26,7 +26,7 @@ final class Put extends DTO
     public string $published;
 
     #[Required]
-    public Stage $stage;
+    public PutStage $stage;
 
     public DigestSnippetC2a7584977Subjects $subjects;
 

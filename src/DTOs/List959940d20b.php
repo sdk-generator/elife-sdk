@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\DTOs;
 
 use \ElifeSDK\Collections\List959940d20bItems;
-use \ElifeSDK\Enums\Prefix;
+use \ElifeSDK\Enums\List959940d20bPrefix;
 use \SDKRuntime\Attributes\{Items, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -14,7 +14,7 @@ final class List959940d20b extends DTO
     public List959940d20bItems $items;
 
     #[Required]
-    public Prefix $prefix;
+    public List959940d20bPrefix $prefix;
 
     #[Wire('type')]
     public const string TYPE = 'list';

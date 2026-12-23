@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\Collections\GetMetricsByTypeByIdCitationsResponse200;
-use \ElifeSDK\Path\IdTypePath;
+use \ElifeSDK\Path\GetMetricsByTypeByIdCitationsPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\Headers;
@@ -14,7 +14,7 @@ use \SDKRuntime\Request\Headers;
 final class MetricsCitationsApi extends ElifeSDK
 {
     public static function getByTypeAndId(
-        IdTypePath $path,
+        GetMetricsByTypeByIdCitationsPath $path,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): GetMetricsByTypeByIdCitationsResponse200 {

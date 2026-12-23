@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\DTOs\AssetFile3b3beedc19\Caption\Item;
 
 use \ElifeSDK\Collections\Strings;
-use \ElifeSDK\Enums\Type8;
+use \ElifeSDK\Enums\AssetFile3b3beedc19\Caption\Item\Option3Type;
 use \SDKRuntime\Attributes\Pattern;
 use \SDKRuntime\Models\DTO;
 
@@ -15,5 +15,5 @@ final class Option3 extends DTO
 
     public Strings $tables;
 
-    public Type8 $type;
+    public Option3Type $type;
 }

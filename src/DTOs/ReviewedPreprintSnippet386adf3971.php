@@ -6,7 +6,7 @@ namespace ElifeSDK\DTOs;
 use \ElifeSDK\Collections\{ReviewedPreprintSnippet386adf3971Subjects, Strings};
 use \ElifeSDK\DTOs\ArticleVoRSnippet24938433c8\ElifeAssessment;
 use \ElifeSDK\DTOs\ReviewedPreprintSnippet386adf3971\Image;
-use \ElifeSDK\Enums\{Stage, Status3};
+use \ElifeSDK\Enums\{ReviewedPreprintSnippet386adf3971Stage, ReviewedPreprintSnippet386adf3971Status};
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -39,9 +39,9 @@ final class ReviewedPreprintSnippet386adf3971 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Stage $stage;
+    public ReviewedPreprintSnippet386adf3971Stage $stage;
 
-    public Status3 $status;
+    public ReviewedPreprintSnippet386adf3971Status $status;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;

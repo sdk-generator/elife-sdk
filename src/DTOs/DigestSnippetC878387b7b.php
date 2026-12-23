@@ -5,7 +5,7 @@ namespace ElifeSDK\DTOs;
 
 use \ElifeSDK\Collections\DigestSnippetC878387b7bSubjects;
 use \ElifeSDK\DTOs\DigestSnippetC878387b7b\Image;
-use \ElifeSDK\Enums\Stage;
+use \ElifeSDK\Enums\DigestSnippetC878387b7bStage;
 use \SDKRuntime\Attributes\{Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -24,7 +24,7 @@ final class DigestSnippetC878387b7b extends DTO
     public string $published;
 
     #[Required]
-    public Stage $stage;
+    public DigestSnippetC878387b7bStage $stage;
 
     public DigestSnippetC878387b7bSubjects $subjects;
 

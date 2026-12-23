@@ -10,7 +10,7 @@ use \ElifeSDK\Collections\{
 };
 use \ElifeSDK\DTOs\Article71d9ebcbb4\DataSets;
 use \ElifeSDK\DTOs\ArticlePoASnippetDdae5e9a54\Image;
-use \ElifeSDK\Enums\{Stage, Type};
+use \ElifeSDK\Enums\{Article71d9ebcbb4Stage, Article71d9ebcbb4Type};
 use \SDKRuntime\Attributes\{Items, Length, Pattern, Range, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -39,7 +39,7 @@ final class Article71d9ebcbb4 extends DTO
     public Strings $researchOrganisms;
 
     #[Required]
-    public Stage $stage;
+    public Article71d9ebcbb4Stage $stage;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
@@ -53,7 +53,7 @@ final class Article71d9ebcbb4 extends DTO
     public string $titlePrefix;
 
     #[Required]
-    public Type $type;
+    public Article71d9ebcbb4Type $type;
 
     #[Required, Range(min: 1)]
     public int $version;

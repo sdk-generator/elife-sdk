@@ -6,7 +6,7 @@ namespace ElifeSDK\Query;
 use \ElifeSDK\Collections\{
     GetSearchQueryElifeAssessmentSignificance, GetSearchQueryElifeAssessmentStrength, GetSearchQueryType, Strings
 };
-use \ElifeSDK\Enums\{Order, Sort2, UseDate2};
+use \ElifeSDK\Enums\Search\Get\{QueryOrder, QuerySort, QueryUseDate};
 use \SDKRuntime\Attributes\{Range, Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
@@ -24,7 +24,7 @@ final class GetSearchQuery extends QueryParams
     #[Required]
     public string $for;
 
-    public Order $order;
+    public QueryOrder $order;
 
     #[Range(min: 1)]
     public int $page;
@@ -32,7 +32,7 @@ final class GetSearchQuery extends QueryParams
     #[Wire('per-page'), Range(min: 1, max: 100)]
     public int $perPage;
 
-    public Sort2 $sort;
+    public QuerySort $sort;
 
     #[Wire('start-date')]
     public string $startDate;
@@ -44,5 +44,5 @@ final class GetSearchQuery extends QueryParams
     public GetSearchQueryType $type;
 
     #[Wire('use-date')]
-    public UseDate2 $useDate;
+    public QueryUseDate $useDate;
 }

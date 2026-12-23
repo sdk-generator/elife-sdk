@@ -3,19 +3,19 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query;
 
-use \ElifeSDK\Enums\{Access, Order, UseDate};
+use \ElifeSDK\Enums\Annotations\Get\{QueryAccess, QueryOrder, QueryUseDate};
 use \SDKRuntime\Attributes\{Range, Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
 final class GetAnnotationsQuery extends QueryParams
 {
     #[Required]
-    public Access $access;
+    public QueryAccess $access;
 
     #[Required]
     public string $by;
 
-    public Order $order;
+    public QueryOrder $order;
 
     #[Range(min: 1)]
     public int $page;
@@ -24,5 +24,5 @@ final class GetAnnotationsQuery extends QueryParams
     public int $perPage;
 
     #[Wire('use-date')]
-    public UseDate $useDate;
+    public QueryUseDate $useDate;
 }

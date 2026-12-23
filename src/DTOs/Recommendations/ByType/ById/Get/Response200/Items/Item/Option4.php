@@ -6,14 +6,14 @@ namespace ElifeSDK\DTOs\Recommendations\ByType\ById\Get\Response200\Items\Item;
 use \ElifeSDK\Collections\{ReviewedPreprintSnippet06471a7bebSubjects, Strings};
 use \ElifeSDK\DTOs\ArticleVoRSnippet24938433c8\ElifeAssessment;
 use \ElifeSDK\DTOs\ReviewedPreprintSnippet06471a7beb\Image;
-use \ElifeSDK\Enums\{Stage, Status3, Type5};
+use \ElifeSDK\Enums\Recommendations\ByType\ById\Get\Response200\Items\Item\{Option4Stage, Option4Status, Option4Type};
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Schema};
 use \SDKRuntime\Models\DTO;
 
 #[Schema('{"properties":{"curationLabels":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
 final class Option4 extends DTO
 {
-    public Type5 $type;
+    public Option4Type $type;
 
     public ElifeAssessment $elifeAssessment;
 
@@ -41,9 +41,9 @@ final class Option4 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Stage $stage;
+    public Option4Stage $stage;
 
-    public Status3 $status;
+    public Option4Status $status;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;

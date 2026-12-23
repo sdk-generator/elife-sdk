@@ -3,15 +3,15 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query;
 
-use \ElifeSDK\Enums\{By, Order};
+use \ElifeSDK\Enums\Metrics\ByType\ById\ByMetric\Get\{QueryBy, QueryOrder};
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 
 final class GetMetricsByTypeByIdByMetricQuery extends QueryParams
 {
-    public By $by;
+    public QueryBy $by;
 
-    public Order $order;
+    public QueryOrder $order;
 
     #[Range(min: 1)]
     public int $page;

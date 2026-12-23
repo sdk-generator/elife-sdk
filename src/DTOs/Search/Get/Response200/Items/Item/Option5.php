@@ -5,13 +5,13 @@ namespace ElifeSDK\DTOs\Search\Get\Response200\Items\Item;
 
 use \ElifeSDK\Collections\CollectionSnippet0346f1f019Subjects;
 use \ElifeSDK\DTOs\CollectionSnippet0346f1f019\{Image, SelectedCurator};
-use \ElifeSDK\Enums\Type13;
+use \ElifeSDK\Enums\Search\Get\Response200\Items\Item\Option5Type;
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Option5 extends DTO
 {
-    public Type13 $type;
+    public Option5Type $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

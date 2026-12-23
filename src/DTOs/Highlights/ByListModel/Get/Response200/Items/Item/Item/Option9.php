@@ -5,13 +5,13 @@ namespace ElifeSDK\DTOs\Highlights\ByListModel\Get\Response200\Items\Item\Item;
 
 use \ElifeSDK\Collections\PodcastEpisodeSnippet23a2f0eb61Sources;
 use \ElifeSDK\DTOs\PodcastEpisodeSnippet23a2f0eb61\Image;
-use \ElifeSDK\Enums\Type15;
+use \ElifeSDK\Enums\Highlights\ByListModel\Get\Response200\Items\Item\Item\Option9Type;
 use \SDKRuntime\Attributes\{Items, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Option9 extends DTO
 {
-    public Type15 $type;
+    public Option9Type $type;
 
     #[Required]
     public Image $image;

@@ -6,7 +6,7 @@ namespace ElifeSDK\DTOs\Recommendations\ByType\ById\Get\Response200\Items\Item;
 use \ElifeSDK\Collections\{ArticlePoASnippetDdae5e9a54Subjects, Strings};
 use \ElifeSDK\DTOs\AbstractModel;
 use \ElifeSDK\DTOs\ArticlePoASnippetDdae5e9a54\Image;
-use \ElifeSDK\Enums\{Stage, Status, Type};
+use \ElifeSDK\Enums\Recommendations\ByType\ById\Get\Response200\Items\Item\{Option1Stage, Option1Status, Option1Type};
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -35,7 +35,7 @@ final class Option1 extends DTO
     public Strings $researchOrganisms;
 
     #[Required]
-    public Stage $stage;
+    public Option1Stage $stage;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
@@ -49,7 +49,7 @@ final class Option1 extends DTO
     public string $titlePrefix;
 
     #[Required]
-    public Type $type;
+    public Option1Type $type;
 
     #[Required, Range(min: 1)]
     public int $version;
@@ -60,7 +60,7 @@ final class Option1 extends DTO
     #[Required, Range(min: 1)]
     public int $volume;
 
-    public Status $status;
+    public Option1Status $status;
 
     public AbstractModel $abstract;
 }

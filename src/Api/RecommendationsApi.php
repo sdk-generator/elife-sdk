@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\DTOs\Recommendations\ByType\ById\Get\{Response200, Response404};
-use \ElifeSDK\Path\IdTypePath;
+use \ElifeSDK\Path\GetRecommendationsByTypeByIdPath;
 use \ElifeSDK\Query\GetRecommendationsByTypeByIdQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -15,7 +15,7 @@ use \SDKRuntime\Request\Headers;
 final class RecommendationsApi extends ElifeSDK
 {
     public static function getByTypeAndId(
-        IdTypePath $path,
+        GetRecommendationsByTypeByIdPath $path,
         ?GetRecommendationsByTypeByIdQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,

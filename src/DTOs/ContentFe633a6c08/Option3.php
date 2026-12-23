@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace ElifeSDK\DTOs\ContentFe633a6c08;
 
 use \ElifeSDK\Collections\BlogArticleSnippet94f56f8d5bSubjects;
-use \ElifeSDK\Enums\Type9;
+use \ElifeSDK\Enums\ContentFe633a6c08\Option3Type;
 use \SDKRuntime\Attributes\{Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
 #[Schema('{"properties":{"subjects":{"uniqueItems":true}}}')]
 final class Option3 extends DTO
 {
-    public Type9 $type;
+    public Option3Type $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

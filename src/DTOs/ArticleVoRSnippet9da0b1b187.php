@@ -6,7 +6,9 @@ namespace ElifeSDK\DTOs;
 use \ElifeSDK\Collections\{ArticlePoASnippetDdae5e9a54Subjects, Strings};
 use \ElifeSDK\DTOs\ArticlePoASnippetDdae5e9a54\Image;
 use \ElifeSDK\DTOs\ArticleVoRSnippet9da0b1b187\ElifeAssessment;
-use \ElifeSDK\Enums\{Stage, Status2, Type};
+use \ElifeSDK\Enums\{
+    ArticleVoRSnippet9da0b1b187Stage, ArticleVoRSnippet9da0b1b187Status, ArticleVoRSnippet9da0b1b187Type
+};
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -35,7 +37,7 @@ final class ArticleVoRSnippet9da0b1b187 extends DTO
     public Strings $researchOrganisms;
 
     #[Required]
-    public Stage $stage;
+    public ArticleVoRSnippet9da0b1b187Stage $stage;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
@@ -49,7 +51,7 @@ final class ArticleVoRSnippet9da0b1b187 extends DTO
     public string $titlePrefix;
 
     #[Required]
-    public Type $type;
+    public ArticleVoRSnippet9da0b1b187Type $type;
 
     #[Required, Range(min: 1)]
     public int $version;
@@ -75,5 +77,5 @@ final class ArticleVoRSnippet9da0b1b187 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Status2 $status;
+    public ArticleVoRSnippet9da0b1b187Status $status;
 }

@@ -6,7 +6,7 @@ namespace ElifeSDK\DTOs\ReviewedPreprints\ById\Get;
 use \ElifeSDK\Collections\{ReviewedPreprintSnippet243d641920Subjects, Strings};
 use \ElifeSDK\DTOs\ArticleVoRSnippet24938433c8\ElifeAssessment;
 use \ElifeSDK\DTOs\ReviewedPreprintSnippet243d641920\Image;
-use \ElifeSDK\Enums\{Stage, Status3};
+use \ElifeSDK\Enums\ReviewedPreprints\ById\Get\{Response200Stage, Response200Status};
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -39,9 +39,9 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Stage $stage;
+    public Response200Stage $stage;
 
-    public Status3 $status;
+    public Response200Status $status;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;

@@ -5,7 +5,7 @@ namespace ElifeSDK\DTOs\Annotations\Get\Response200\Items;
 
 use \ElifeSDK\Collections\{GetAnnotationsResponse200ItemsItemContent, Strings};
 use \ElifeSDK\DTOs\AnnotatedDocument;
-use \ElifeSDK\Enums\Access;
+use \ElifeSDK\Enums\Annotations\Get\Response200\Items\ItemAccess;
 use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ use \SDKRuntime\Models\DTO;
 final class Item extends DTO
 {
     #[Required]
-    public Access $access;
+    public ItemAccess $access;
 
     public Strings $ancestors;
 

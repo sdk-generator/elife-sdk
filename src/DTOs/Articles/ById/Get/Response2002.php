@@ -17,7 +17,7 @@ use \ElifeSDK\DTOs\ArticleVoRSnippet9da0b1b187\ElifeAssessment;
 use \ElifeSDK\DTOs\Articles\ById\Get\Response2002\{
     AbstractModel, AuthorResponse, DecisionLetter, Digest, EditorEvaluation, RecommendationsForAuthors
 };
-use \ElifeSDK\Enums\{Stage, Status2, Type};
+use \ElifeSDK\Enums\Articles\ById\Get\{Response2002Stage, Response2002Status, Response2002Type};
 use \SDKRuntime\Attributes\{Items, Length, Pattern, Range, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -46,7 +46,7 @@ final class Response2002 extends DTO
     public Strings $researchOrganisms;
 
     #[Required]
-    public Stage $stage;
+    public Response2002Stage $stage;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
@@ -60,7 +60,7 @@ final class Response2002 extends DTO
     public string $titlePrefix;
 
     #[Required]
-    public Type $type;
+    public Response2002Type $type;
 
     #[Required, Range(min: 1)]
     public int $version;
@@ -86,7 +86,7 @@ final class Response2002 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Status2 $status;
+    public Response2002Status $status;
 
     public AbstractModel $abstract;
 

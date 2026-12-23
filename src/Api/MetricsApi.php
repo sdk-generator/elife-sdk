@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\DTOs\Metrics\ByType\ById\ByMetric\Get\{Response200, Response404};
-use \ElifeSDK\Path\IdMetricTypePath;
+use \ElifeSDK\Path\GetMetricsByTypeByIdByMetricPath;
 use \ElifeSDK\Query\GetMetricsByTypeByIdByMetricQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -15,7 +15,7 @@ use \SDKRuntime\Request\Headers;
 final class MetricsApi extends ElifeSDK
 {
     public static function getByTypeAndIdAndMetric(
-        IdMetricTypePath $path,
+        GetMetricsByTypeByIdByMetricPath $path,
         ?GetMetricsByTypeByIdByMetricQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,

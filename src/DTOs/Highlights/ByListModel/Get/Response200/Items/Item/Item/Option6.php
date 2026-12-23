@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Highlights\ByListModel\Get\Response200\Items\Item\Item;
 
-use \ElifeSDK\Enums\Type11;
+use \ElifeSDK\Enums\Highlights\ByListModel\Get\Response200\Items\Item\Item\Option6Type;
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Option6 extends DTO
 {
-    public Type11 $type;
+    public Option6Type $type;
 
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $ends;

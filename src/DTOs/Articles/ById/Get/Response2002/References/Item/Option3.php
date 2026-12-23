@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\DTOs\Articles\ById\Get\Response2002\References\Item;
 
 use \ElifeSDK\Collections\GetArticlesByIdResponse2002ReferencesItemOption3Authors;
-use \ElifeSDK\Enums\AuthorsType;
+use \ElifeSDK\Enums\Articles\ById\Get\Response2002\References\Item\Option3AuthorsType;
 use \SDKRuntime\Attributes\{Items, Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -16,7 +16,7 @@ final class Option3 extends DTO
     public bool $authorsEtAl;
 
     #[Required]
-    public AuthorsType $authorsType;
+    public Option3AuthorsType $authorsType;
 
     #[Required, Length(min: 1)]
     public string $title;

@@ -5,14 +5,14 @@ namespace ElifeSDK\DTOs\ContentFe633a6c08;
 
 use \ElifeSDK\Collections\DigestSnippetC2a7584977Subjects;
 use \ElifeSDK\DTOs\DigestSnippetC2a7584977\Image;
-use \ElifeSDK\Enums\{Stage, Type10};
+use \ElifeSDK\Enums\ContentFe633a6c08\{Option4Stage, Option4Type};
 use \SDKRuntime\Attributes\{Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
 #[Schema('{"properties":{"subjects":{"uniqueItems":true}}}')]
 final class Option4 extends DTO
 {
-    public Type10 $type;
+    public Option4Type $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
@@ -26,7 +26,7 @@ final class Option4 extends DTO
     public string $published;
 
     #[Required]
-    public Stage $stage;
+    public Option4Stage $stage;
 
     public DigestSnippetC2a7584977Subjects $subjects;
 

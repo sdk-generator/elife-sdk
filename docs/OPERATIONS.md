@@ -10,12 +10,12 @@ use \ElifeSDK\DTOs\Annotations\Get\Response200\Items\Item;
 
 ## Enum example
 
-For [`Item`](../src/DTOs/Annotations/Get/Response200/Items/Item.php), check that `access` is set before comparing it with [`Access`](../src/Enums/Access.php). The following Runtime 4 example uses the wire value `public`.
+For [`Item`](../src/DTOs/Annotations/Get/Response200/Items/Item.php), check that `access` is set before comparing it with [`ItemAccess`](../src/Enums/Annotations/Get/Response200/Items/ItemAccess.php). The following Runtime 4 example uses the wire value `public`.
 
 ```php
-use \ElifeSDK\Enums\Access;
+use \ElifeSDK\Enums\Annotations\Get\Response200\Items\ItemAccess;
 
-$matches = isset($record->access) && $record->access === Access::PublicModel;
+$matches = isset($record->access) && $record->access === ItemAccess::PublicModel;
 ```
 
 ## Published Runtime 3 operations

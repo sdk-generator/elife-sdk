@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace ElifeSDK\Query;
 
 use \ElifeSDK\Collections\Strings;
-use \ElifeSDK\Enums\Order;
+use \ElifeSDK\Enums\BlogArticles\Get\QueryOrder;
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 
 final class GetBlogArticlesQuery extends QueryParams
 {
-    public Order $order;
+    public QueryOrder $order;
 
     #[Range(min: 1)]
     public int $page;

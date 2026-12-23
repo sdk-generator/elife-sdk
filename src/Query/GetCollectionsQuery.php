@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\Query;
 
 use \ElifeSDK\Collections\Strings;
-use \ElifeSDK\Enums\Order;
+use \ElifeSDK\Enums\Collections\Get\QueryOrder;
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 
@@ -13,7 +13,7 @@ final class GetCollectionsQuery extends QueryParams
     #[Wire('containing[]')]
     public Strings $containing;
 
-    public Order $order;
+    public QueryOrder $order;
 
     #[Range(min: 1)]
     public int $page;

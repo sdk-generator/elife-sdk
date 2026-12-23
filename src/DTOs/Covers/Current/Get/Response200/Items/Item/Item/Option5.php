@@ -5,13 +5,13 @@ namespace ElifeSDK\DTOs\Covers\Current\Get\Response200\Items\Item\Item;
 
 use \ElifeSDK\DTOs\Person7cf5c223c9;
 use \ElifeSDK\DTOs\InterviewSnippetCommonPropertiesC2846d0fa8\Image;
-use \ElifeSDK\Enums\Type12;
+use \ElifeSDK\Enums\Covers\Current\Get\Response200\Items\Item\Item\Option5Type;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Option5 extends DTO
 {
-    public Type12 $type;
+    public Option5Type $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

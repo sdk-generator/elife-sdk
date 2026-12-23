@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query;
 
-use \ElifeSDK\Enums\{Order, Show};
+use \ElifeSDK\Enums\Events\Get\{QueryOrder, QueryShow};
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 
 final class GetEventsQuery extends QueryParams
 {
-    public Order $order;
+    public QueryOrder $order;
 
     #[Range(min: 1)]
     public int $page;
@@ -17,5 +17,5 @@ final class GetEventsQuery extends QueryParams
     #[Wire('per-page'), Range(min: 1, max: 100)]
     public int $perPage;
 
-    public Show $show;
+    public QueryShow $show;
 }
