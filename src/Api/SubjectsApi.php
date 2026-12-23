@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetSubjectsByIdResponse200, GetSubjectsByIdResponse404, GetSubjectsByIdResponse410, GetSubjectsResponse200,
-    GetSubjectsResponse404
-};
+use \ElifeSDK\DTOs\Subjects\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\Subjects\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetSubjectsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class SubjectsApi extends ElifeSDK
         ?GetSubjectsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetSubjectsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetSubjectsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/subjects',
@@ -33,7 +31,7 @@ final class SubjectsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetSubjectsResponse200::class, 404 => GetSubjectsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.subject-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class SubjectsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetSubjectsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetSubjectsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/subjects/{id}',
@@ -57,7 +55,7 @@ final class SubjectsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetSubjectsByIdResponse200::class, 404 => GetSubjectsByIdResponse404::class, 410 => GetSubjectsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.subject+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

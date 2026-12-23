@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\PodcastEpisodeSnippetDe65200b08;
+use \ElifeSDK\DTOs\PodcastEpisodeSnippetDe65200b08;
 use \TypedArray\TypedCollection;
 
 final class GetCollectionsByIdResponse200PodcastEpisodes extends TypedCollection

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\PersonD4d525cbfb;
+use \ElifeSDK\DTOs\PersonD4d525cbfb;
 use \TypedArray\TypedCollection;
 
 final class GetPeopleResponse200Items extends TypedCollection

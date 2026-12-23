@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetInterviewsByIdResponse200, GetInterviewsByIdResponse404, GetInterviewsByIdResponse410, GetInterviewsResponse200,
-    GetInterviewsResponse404
-};
+use \ElifeSDK\DTOs\Interviews\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\Interviews\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetInterviewsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class InterviewsApi extends ElifeSDK
         ?GetInterviewsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetInterviewsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetInterviewsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/interviews',
@@ -33,7 +31,7 @@ final class InterviewsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetInterviewsResponse200::class, 404 => GetInterviewsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.interview-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class InterviewsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetInterviewsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetInterviewsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/interviews/{id}',
@@ -57,7 +55,7 @@ final class InterviewsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetInterviewsByIdResponse200::class, 404 => GetInterviewsByIdResponse404::class, 410 => GetInterviewsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.interview+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

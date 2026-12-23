@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetCollectionsByIdResponse200, GetCollectionsByIdResponse404, GetCollectionsByIdResponse410,
-    GetCollectionsResponse200, GetCollectionsResponse404
-};
+use \ElifeSDK\DTOs\Collections\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\Collections\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetCollectionsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class CollectionsApi extends ElifeSDK
         ?GetCollectionsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetCollectionsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetCollectionsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/collections',
@@ -33,7 +31,7 @@ final class CollectionsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetCollectionsResponse200::class, 404 => GetCollectionsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.collection-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class CollectionsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetCollectionsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetCollectionsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/collections/{id}',
@@ -57,7 +55,7 @@ final class CollectionsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetCollectionsByIdResponse200::class, 404 => GetCollectionsByIdResponse404::class, 410 => GetCollectionsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.collection+json;version=3'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

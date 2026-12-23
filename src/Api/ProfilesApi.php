@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetProfilesByIdResponse200, GetProfilesByIdResponse404, GetProfilesByIdResponse410, GetProfilesResponse200,
-    GetProfilesResponse404
-};
+use \ElifeSDK\DTOs\Profiles\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\Profiles\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetProfilesQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class ProfilesApi extends ElifeSDK
         ?GetProfilesQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetProfilesResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetProfilesResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/profiles',
@@ -33,7 +31,7 @@ final class ProfilesApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetProfilesResponse200::class, 404 => GetProfilesResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.profile-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class ProfilesApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetProfilesByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetProfilesByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/profiles/{id}',
@@ -57,7 +55,7 @@ final class ProfilesApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetProfilesByIdResponse200::class, 404 => GetProfilesByIdResponse404::class, 410 => GetProfilesByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.profile+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

@@ -5,10 +5,10 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetArticlesByIdResponse200, GetArticlesByIdResponse2002, GetArticlesByIdResponse404, GetArticlesByIdResponse410,
-    GetArticlesResponse200, GetArticlesResponse404
+use \ElifeSDK\DTOs\Articles\ById\Get\{
+    Response200 as Response2002, Response2002 as Response20022, Response404 as Response4042, Response410
 };
+use \ElifeSDK\DTOs\Articles\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetArticlesQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +20,9 @@ final class ArticlesApi extends ElifeSDK
         ?GetArticlesQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetArticlesResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetArticlesResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/articles',
@@ -33,7 +33,7 @@ final class ArticlesApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetArticlesResponse200::class, 404 => GetArticlesResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.article-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +44,9 @@ final class ArticlesApi extends ElifeSDK
         int $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetArticlesByIdResponse200|GetArticlesByIdResponse2002 {
+    ): Response2002|Response20022 {
         $connector = self::connection($connector);
-        /** @var GetArticlesByIdResponse200|GetArticlesByIdResponse2002 $result */
+        /** @var Response2002|Response20022 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/articles/{id}',
@@ -57,7 +57,7 @@ final class ArticlesApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => ['application/vnd.elife.article-poa+json;version=4' => GetArticlesByIdResponse200::class, 'application/vnd.elife.article-vor+json;version=8' => GetArticlesByIdResponse2002::class], 404 => GetArticlesByIdResponse404::class, 410 => GetArticlesByIdResponse410::class],
+            responses: [200 => ['application/vnd.elife.article-poa+json;version=4' => Response2002::class, 'application/vnd.elife.article-vor+json;version=8' => Response20022::class], 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.article-poa+json;version=4, application/vnd.elife.article-vor+json;version=8'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

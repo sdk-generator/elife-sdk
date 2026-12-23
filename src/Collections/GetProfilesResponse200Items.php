@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\ProfileSnippet;
+use \ElifeSDK\DTOs\ProfileSnippet;
 use \TypedArray\TypedCollection;
 
 final class GetProfilesResponse200Items extends TypedCollection

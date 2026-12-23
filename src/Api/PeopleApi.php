@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetPeopleByIdResponse200, GetPeopleByIdResponse404, GetPeopleByIdResponse410, GetPeopleResponse200,
-    GetPeopleResponse404
-};
+use \ElifeSDK\DTOs\People\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\People\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetPeopleQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class PeopleApi extends ElifeSDK
         ?GetPeopleQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetPeopleResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetPeopleResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/people',
@@ -33,7 +31,7 @@ final class PeopleApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetPeopleResponse200::class, 404 => GetPeopleResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.person-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class PeopleApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetPeopleByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetPeopleByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/people/{id}',
@@ -57,7 +55,7 @@ final class PeopleApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetPeopleByIdResponse200::class, 404 => GetPeopleByIdResponse404::class, 410 => GetPeopleByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.person+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

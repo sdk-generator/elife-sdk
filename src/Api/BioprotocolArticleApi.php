@@ -5,7 +5,7 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\GetBioprotocolArticleByIdResponse200;
+use \ElifeSDK\DTOs\Bioprotocol\Article\ById\Get\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
@@ -16,7 +16,7 @@ final class BioprotocolArticleApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetBioprotocolArticleByIdResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
         return self::call(
             method: Methods::GET,
@@ -28,7 +28,7 @@ final class BioprotocolArticleApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetBioprotocolArticleByIdResponse200::class],
+            responses: [200 => Response200::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.bioprotocol+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

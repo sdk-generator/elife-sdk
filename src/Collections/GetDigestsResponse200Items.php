@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\DigestSnippet5be283100a;
+use \ElifeSDK\DTOs\DigestSnippet5be283100a;
 use \TypedArray\TypedCollection;
 
 final class GetDigestsResponse200Items extends TypedCollection

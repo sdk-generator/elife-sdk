@@ -5,7 +5,7 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{GetHighlightsByListResponse200, GetHighlightsByListResponse404};
+use \ElifeSDK\DTOs\Highlights\ByListModel\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetHighlightsByListQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -18,9 +18,9 @@ final class HighlightsApi extends ElifeSDK
         ?GetHighlightsByListQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetHighlightsByListResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetHighlightsByListResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/highlights/{list}',
@@ -32,7 +32,7 @@ final class HighlightsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetHighlightsByListResponse200::class, 404 => GetHighlightsByListResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.highlight-list+json;version=3'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

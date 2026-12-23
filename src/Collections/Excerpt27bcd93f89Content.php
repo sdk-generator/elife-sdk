@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\{Code, ListA5a8b364ca, MathML, Paragraph, TableCded99e71e};
+use \ElifeSDK\DTOs\{Code, ListA5a8b364ca, MathML, Paragraph, TableCded99e71e};
 use \SDKRuntime\Attributes\Discriminator;
 use \TypedArray\TypedCollection;
 

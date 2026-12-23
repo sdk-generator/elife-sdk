@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\AssetFile2d4fe0e030;
+use \ElifeSDK\DTOs\AssetFile2d4fe0e030;
 use \TypedArray\TypedCollection;
 
 final class Figure7fe0ae36c6AssetsItemOption1SourceData extends TypedCollection

@@ -5,7 +5,7 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{GetAnnotationsResponse200, GetAnnotationsResponse404};
+use \ElifeSDK\DTOs\Annotations\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetAnnotationsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -17,9 +17,9 @@ final class AnnotationsApi extends ElifeSDK
         GetAnnotationsQuery $query,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetAnnotationsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetAnnotationsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/annotations',
@@ -30,7 +30,7 @@ final class AnnotationsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetAnnotationsResponse200::class, 404 => GetAnnotationsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.annotation-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

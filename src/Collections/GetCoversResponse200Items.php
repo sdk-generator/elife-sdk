@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\GetCoversResponse200ItemsItem;
+use \ElifeSDK\DTOs\Covers\Get\Response200\Items\Item;
 use \TypedArray\TypedCollection;
 
 final class GetCoversResponse200Items extends TypedCollection
 {
-    protected GetCoversResponse200ItemsItem $type;
+    protected Item $type;
 }

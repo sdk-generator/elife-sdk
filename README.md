@@ -13,7 +13,9 @@ Research articles (VOR and POA), reviewed preprints, subjects, collections, dige
 
 ## Runtime 4 preview
 
-Use [`Access`](docs/OPERATIONS.md#enum-example) for `GetAnnotationsResponse200ItemsItem::$access`. The sections below describe the published Runtime 3 package.
+Import [`Item`](docs/OPERATIONS.md#dto-imports) from `ElifeSDK\DTOs\Annotations\Get\Response200\Items`.
+
+Use [`Access`](docs/OPERATIONS.md#enum-example) for `Annotations\Get\Response200\Items\Item::$access`. The sections below describe the published Runtime 3 package.
 
 ## Why this SDK
 

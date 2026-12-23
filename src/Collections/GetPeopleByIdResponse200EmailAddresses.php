@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\GetPeopleByIdResponse200EmailAddressesItem;
+use \ElifeSDK\DTOs\People\ById\Get\Response200\EmailAddresses\Item;
 use \TypedArray\TypedCollection;
 
 final class GetPeopleByIdResponse200EmailAddresses extends TypedCollection
 {
-    protected GetPeopleByIdResponse200EmailAddressesItem $type;
+    protected Item $type;
 }

@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\Collections\GetArticlesByIdRelatedResponse200;
-use \ElifeSDK\DTO\{GetArticlesByIdRelatedResponse404, GetArticlesByIdRelatedResponse410};
+use \ElifeSDK\DTOs\Articles\ById\Related\Get\{Response404, Response410};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
@@ -30,7 +30,7 @@ final class ArticlesRelatedApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetArticlesByIdRelatedResponse200::class, 404 => GetArticlesByIdRelatedResponse404::class, 410 => GetArticlesByIdRelatedResponse410::class],
+            responses: [200 => GetArticlesByIdRelatedResponse200::class, 404 => Response404::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.article-related+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

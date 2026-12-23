@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetJobAdvertsByIdResponse200, GetJobAdvertsByIdResponse404, GetJobAdvertsByIdResponse410, GetJobAdvertsResponse200,
-    GetJobAdvertsResponse404
-};
+use \ElifeSDK\DTOs\JobAdverts\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\JobAdverts\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetJobAdvertsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class JobAdvertsApi extends ElifeSDK
         ?GetJobAdvertsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetJobAdvertsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetJobAdvertsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/job-adverts',
@@ -33,7 +31,7 @@ final class JobAdvertsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetJobAdvertsResponse200::class, 404 => GetJobAdvertsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.job-advert-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class JobAdvertsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetJobAdvertsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetJobAdvertsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/job-adverts/{id}',
@@ -57,7 +55,7 @@ final class JobAdvertsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetJobAdvertsByIdResponse200::class, 404 => GetJobAdvertsByIdResponse404::class, 410 => GetJobAdvertsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.job-advert+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

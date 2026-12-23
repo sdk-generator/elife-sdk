@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\GetArticlesByIdResponse2002PublicReviewsItem;
+use \ElifeSDK\DTOs\Articles\ById\Get\Response2002\PublicReviews\Item;
 use \TypedArray\TypedCollection;
 
 final class GetArticlesByIdResponse2002PublicReviews extends TypedCollection
 {
-    protected GetArticlesByIdResponse2002PublicReviewsItem $type;
+    protected Item $type;
 }

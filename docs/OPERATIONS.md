@@ -1,8 +1,16 @@
 # eLife SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Item`](../src/DTOs/Annotations/Get/Response200/Items/Item.php) in this SDK.
+
+```php
+use \ElifeSDK\DTOs\Annotations\Get\Response200\Items\Item;
+```
+
 ## Enum example
 
-For [`GetAnnotationsResponse200ItemsItem`](../src/DTO/GetAnnotationsResponse200ItemsItem.php), check that `access` is set before comparing it with [`Access`](../src/Enums/Access.php). The following Runtime 4 example uses the wire value `public`.
+For [`Item`](../src/DTOs/Annotations/Get/Response200/Items/Item.php), check that `access` is set before comparing it with [`Access`](../src/Enums/Access.php). The following Runtime 4 example uses the wire value `public`.
 
 ```php
 use \ElifeSDK\Enums\Access;

@@ -5,7 +5,7 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{GetRecommendationsByTypeByIdResponse200, GetRecommendationsByTypeByIdResponse404};
+use \ElifeSDK\DTOs\Recommendations\ByType\ById\Get\{Response200, Response404};
 use \ElifeSDK\Path\IdTypePath;
 use \ElifeSDK\Query\GetRecommendationsByTypeByIdQuery;
 use \SDKClient\Methods;
@@ -19,9 +19,9 @@ final class RecommendationsApi extends ElifeSDK
         ?GetRecommendationsByTypeByIdQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetRecommendationsByTypeByIdResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetRecommendationsByTypeByIdResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/recommendations/{type}/{id}',
@@ -33,7 +33,7 @@ final class RecommendationsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetRecommendationsByTypeByIdResponse200::class, 404 => GetRecommendationsByTypeByIdResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.recommendations+json;version=3'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

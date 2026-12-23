@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetAnnualReportsByYearResponse200, GetAnnualReportsByYearResponse404, GetAnnualReportsByYearResponse410,
-    GetAnnualReportsResponse200, GetAnnualReportsResponse404
-};
+use \ElifeSDK\DTOs\AnnualReports\ByYear\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\AnnualReports\Get\{Response200, Response404};
 use \ElifeSDK\Path\YearPath;
 use \ElifeSDK\Query\GetAnnualReportsQuery;
 use \SDKClient\Methods;
@@ -21,9 +19,9 @@ final class AnnualReportsApi extends ElifeSDK
         ?GetAnnualReportsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetAnnualReportsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetAnnualReportsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/annual-reports',
@@ -34,7 +32,7 @@ final class AnnualReportsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetAnnualReportsResponse200::class, 404 => GetAnnualReportsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.annual-report-list+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -45,9 +43,9 @@ final class AnnualReportsApi extends ElifeSDK
         YearPath $path,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetAnnualReportsByYearResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetAnnualReportsByYearResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/annual-reports/{year}',
@@ -58,7 +56,7 @@ final class AnnualReportsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetAnnualReportsByYearResponse200::class, 404 => GetAnnualReportsByYearResponse404::class, 410 => GetAnnualReportsByYearResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.annual-report+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

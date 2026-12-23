@@ -5,7 +5,7 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{GetMetricsByTypeByIdByMetricResponse200, GetMetricsByTypeByIdByMetricResponse404};
+use \ElifeSDK\DTOs\Metrics\ByType\ById\ByMetric\Get\{Response200, Response404};
 use \ElifeSDK\Path\IdMetricTypePath;
 use \ElifeSDK\Query\GetMetricsByTypeByIdByMetricQuery;
 use \SDKClient\Methods;
@@ -19,9 +19,9 @@ final class MetricsApi extends ElifeSDK
         ?GetMetricsByTypeByIdByMetricQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetMetricsByTypeByIdByMetricResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetMetricsByTypeByIdByMetricResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/metrics/{type}/{id}/{metric}',
@@ -33,7 +33,7 @@ final class MetricsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetMetricsByTypeByIdByMetricResponse200::class, 404 => GetMetricsByTypeByIdByMetricResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.metric-time-period+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

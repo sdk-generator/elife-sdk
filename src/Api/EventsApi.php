@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetEventsByIdResponse200, GetEventsByIdResponse404, GetEventsByIdResponse410, GetEventsResponse200,
-    GetEventsResponse404
-};
+use \ElifeSDK\DTOs\Events\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\Events\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetEventsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class EventsApi extends ElifeSDK
         ?GetEventsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetEventsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetEventsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/events',
@@ -33,7 +31,7 @@ final class EventsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetEventsResponse200::class, 404 => GetEventsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.event-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class EventsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetEventsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetEventsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/events/{id}',
@@ -57,7 +55,7 @@ final class EventsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetEventsByIdResponse200::class, 404 => GetEventsByIdResponse404::class, 410 => GetEventsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.event+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

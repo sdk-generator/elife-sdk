@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\FundingA2f7688517AwardsItem;
+use \ElifeSDK\DTOs\FundingA2f7688517\Awards\Item;
 use \TypedArray\TypedCollection;
 
 final class FundingA2f7688517Awards extends TypedCollection
 {
-    protected FundingA2f7688517AwardsItem $type;
+    protected Item $type;
 }

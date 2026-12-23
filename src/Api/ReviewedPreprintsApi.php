@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetReviewedPreprintsByIdResponse200, GetReviewedPreprintsByIdResponse404, GetReviewedPreprintsByIdResponse410,
-    GetReviewedPreprintsResponse200, GetReviewedPreprintsResponse404
-};
+use \ElifeSDK\DTOs\ReviewedPreprints\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\ReviewedPreprints\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetReviewedPreprintsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class ReviewedPreprintsApi extends ElifeSDK
         ?GetReviewedPreprintsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetReviewedPreprintsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetReviewedPreprintsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/reviewed-preprints',
@@ -33,7 +31,7 @@ final class ReviewedPreprintsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetReviewedPreprintsResponse200::class, 404 => GetReviewedPreprintsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.reviewed-preprint-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class ReviewedPreprintsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetReviewedPreprintsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetReviewedPreprintsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/reviewed-preprints/{id}',
@@ -57,7 +55,7 @@ final class ReviewedPreprintsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetReviewedPreprintsByIdResponse200::class, 404 => GetReviewedPreprintsByIdResponse404::class, 410 => GetReviewedPreprintsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.reviewed-preprint+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

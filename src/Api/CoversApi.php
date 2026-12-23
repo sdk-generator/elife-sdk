@@ -5,7 +5,7 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{GetCoversResponse200, GetCoversResponse404};
+use \ElifeSDK\DTOs\Covers\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetCoversQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -17,9 +17,9 @@ final class CoversApi extends ElifeSDK
         ?GetCoversQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetCoversResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetCoversResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/covers',
@@ -30,7 +30,7 @@ final class CoversApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetCoversResponse200::class, 404 => GetCoversResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.cover-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

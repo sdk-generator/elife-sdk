@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-use \ElifeSDK\DTO\{
+use \ElifeSDK\DTOs\{
     Button, Code, Excerpt892f9da099, Figshare, Figure740f852a4d, GoogleMap, Image5c16211671, ListD2263559aa, MathML,
     Paragraph, Profile52a68c19ae, Question26e1e21654, QuoteF331c911cf, TableCded99e71e, TweetCfab109d4f,
     Video568143ef2f, YouTubeVideoEed28413cb

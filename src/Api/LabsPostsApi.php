@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetLabsPostsByIdResponse200, GetLabsPostsByIdResponse404, GetLabsPostsByIdResponse410, GetLabsPostsResponse200,
-    GetLabsPostsResponse404
-};
+use \ElifeSDK\DTOs\LabsPosts\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\LabsPosts\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetLabsPostsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class LabsPostsApi extends ElifeSDK
         ?GetLabsPostsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetLabsPostsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetLabsPostsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/labs-posts',
@@ -33,7 +31,7 @@ final class LabsPostsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetLabsPostsResponse200::class, 404 => GetLabsPostsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.labs-post-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class LabsPostsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetLabsPostsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetLabsPostsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/labs-posts/{id}',
@@ -57,7 +55,7 @@ final class LabsPostsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetLabsPostsByIdResponse200::class, 404 => GetLabsPostsByIdResponse404::class, 410 => GetLabsPostsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.labs-post+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

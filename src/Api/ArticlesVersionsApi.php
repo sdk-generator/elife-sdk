@@ -5,11 +5,10 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetArticlesByIdVersionsByVersionResponse200, GetArticlesByIdVersionsByVersionResponse2002,
-    GetArticlesByIdVersionsByVersionResponse404, GetArticlesByIdVersionsByVersionResponse410,
-    GetArticlesByIdVersionsResponse200, GetArticlesByIdVersionsResponse404, GetArticlesByIdVersionsResponse410
+use \ElifeSDK\DTOs\Articles\ById\Versions\ByVersion\Get\{
+    Response200 as Response2002, Response2002 as Response20022, Response404 as Response4042, Response410 as Response4102
 };
+use \ElifeSDK\DTOs\Articles\ById\Versions\Get\{Response200, Response404, Response410};
 use \ElifeSDK\Path\IdVersionPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -21,9 +20,9 @@ final class ArticlesVersionsApi extends ElifeSDK
         int $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetArticlesByIdVersionsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetArticlesByIdVersionsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/articles/{id}/versions',
@@ -34,7 +33,7 @@ final class ArticlesVersionsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetArticlesByIdVersionsResponse200::class, 404 => GetArticlesByIdVersionsResponse404::class, 410 => GetArticlesByIdVersionsResponse410::class],
+            responses: [200 => Response200::class, 404 => Response404::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.article-history+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -45,9 +44,9 @@ final class ArticlesVersionsApi extends ElifeSDK
         IdVersionPath $path,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetArticlesByIdVersionsByVersionResponse200|GetArticlesByIdVersionsByVersionResponse2002 {
+    ): Response2002|Response20022 {
         $connector = self::connection($connector);
-        /** @var GetArticlesByIdVersionsByVersionResponse200|GetArticlesByIdVersionsByVersionResponse2002 $result */
+        /** @var Response2002|Response20022 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/articles/{id}/versions/{version}',
@@ -58,7 +57,7 @@ final class ArticlesVersionsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => ['application/vnd.elife.article-poa+json;version=4' => GetArticlesByIdVersionsByVersionResponse200::class, 'application/vnd.elife.article-vor+json;version=8' => GetArticlesByIdVersionsByVersionResponse2002::class], 404 => GetArticlesByIdVersionsByVersionResponse404::class, 410 => GetArticlesByIdVersionsByVersionResponse410::class],
+            responses: [200 => ['application/vnd.elife.article-poa+json;version=4' => Response2002::class, 'application/vnd.elife.article-vor+json;version=8' => Response20022::class], 404 => Response4042::class, 410 => Response4102::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.article-poa+json;version=4, application/vnd.elife.article-vor+json;version=8'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

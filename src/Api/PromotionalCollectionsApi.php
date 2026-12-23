@@ -5,10 +5,10 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetPromotionalCollectionsByIdResponse200, GetPromotionalCollectionsByIdResponse404,
-    GetPromotionalCollectionsByIdResponse410, GetPromotionalCollectionsResponse200, GetPromotionalCollectionsResponse404
+use \ElifeSDK\DTOs\PromotionalCollections\ById\Get\{
+    Response200 as Response2002, Response404 as Response4042, Response410
 };
+use \ElifeSDK\DTOs\PromotionalCollections\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetPromotionalCollectionsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +20,9 @@ final class PromotionalCollectionsApi extends ElifeSDK
         ?GetPromotionalCollectionsQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetPromotionalCollectionsResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetPromotionalCollectionsResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/promotional-collections',
@@ -33,7 +33,7 @@ final class PromotionalCollectionsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetPromotionalCollectionsResponse200::class, 404 => GetPromotionalCollectionsResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.promotional-collection-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +44,9 @@ final class PromotionalCollectionsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetPromotionalCollectionsByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetPromotionalCollectionsByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/promotional-collections/{id}',
@@ -57,7 +57,7 @@ final class PromotionalCollectionsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetPromotionalCollectionsByIdResponse200::class, 404 => GetPromotionalCollectionsByIdResponse404::class, 410 => GetPromotionalCollectionsByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.promotional-collection+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

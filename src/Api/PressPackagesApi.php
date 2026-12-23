@@ -5,10 +5,8 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{
-    GetPressPackagesByIdResponse200, GetPressPackagesByIdResponse404, GetPressPackagesByIdResponse410,
-    GetPressPackagesResponse200, GetPressPackagesResponse404
-};
+use \ElifeSDK\DTOs\PressPackages\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\PressPackages\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetPressPackagesQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -20,9 +18,9 @@ final class PressPackagesApi extends ElifeSDK
         ?GetPressPackagesQuery $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetPressPackagesResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetPressPackagesResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/press-packages',
@@ -33,7 +31,7 @@ final class PressPackagesApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetPressPackagesResponse200::class, 404 => GetPressPackagesResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.press-package-list+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -44,9 +42,9 @@ final class PressPackagesApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetPressPackagesByIdResponse200 {
+    ): Response2002 {
         $connector = self::connection($connector);
-        /** @var GetPressPackagesByIdResponse200 $result */
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/press-packages/{id}',
@@ -57,7 +55,7 @@ final class PressPackagesApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetPressPackagesByIdResponse200::class, 404 => GetPressPackagesByIdResponse404::class, 410 => GetPressPackagesByIdResponse410::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.press-package+json;version=4'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

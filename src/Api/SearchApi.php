@@ -5,7 +5,7 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTO\{GetSearchResponse200, GetSearchResponse404};
+use \ElifeSDK\DTOs\Search\Get\{Response200, Response404};
 use \ElifeSDK\Query\GetSearchQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -17,9 +17,9 @@ final class SearchApi extends ElifeSDK
         GetSearchQuery $query,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): GetSearchResponse200 {
+    ): Response200 {
         $connector = self::connection($connector);
-        /** @var GetSearchResponse200 $result */
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/search',
@@ -30,7 +30,7 @@ final class SearchApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => GetSearchResponse200::class, 404 => GetSearchResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.search+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
