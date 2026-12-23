@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type9: string
 {
-    case Digest = 'digest';
+    case BlogArticle = 'blog-article';
 }

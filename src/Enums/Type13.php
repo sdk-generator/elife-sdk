@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type13: string
 {
-    case LabsPost = 'labs-post';
+    case Collection = 'collection';
 }

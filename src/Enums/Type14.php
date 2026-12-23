@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type14: string
 {
-    case PodcastEpisode = 'podcast-episode';
+    case LabsPost = 'labs-post';
 }

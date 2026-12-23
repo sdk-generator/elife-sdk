@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type7: string
 {
-    case Table = 'table';
+    case Section = 'section';
 }

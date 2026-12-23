@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type12: string
 {
-    case Collection = 'collection';
+    case Interview = 'interview';
 }

@@ -1,5 +1,17 @@
 # eLife SDK for PHP: operations
 
+## Enum example
+
+For [`GetAnnotationsResponse200ItemsItem`](../src/DTO/GetAnnotationsResponse200ItemsItem.php), check that `access` is set before comparing it with [`Access`](../src/Enums/Access.php). The following Runtime 4 example uses the wire value `public`.
+
+```php
+use \ElifeSDK\Enums\Access;
+
+$matches = isset($record->access) && $record->access === Access::PublicModel;
+```
+
+## Published Runtime 3 operations
+
 48 operations. Each is a static method of a facade class (`ElifeSDK\...`); configure the SDK once with `ELifeSciencesAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(Resources\...::class)`.
 
 | Operation | HTTP | Path | Call |

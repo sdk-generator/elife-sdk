@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type5: string
 {
-    case ExternalArticle = 'external-article';
+    case ReviewedPreprint = 'reviewed-preprint';
 }

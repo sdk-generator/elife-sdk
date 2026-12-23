@@ -11,6 +11,10 @@ Research articles (VOR and POA), reviewed preprints, subjects, collections, dige
 
 > Unofficial. Not affiliated with, endorsed by or supported by eLife Sciences Publications, Ltd. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Use [`Access`](docs/OPERATIONS.md#enum-example) for `GetAnnotationsResponse200ItemsItem::$access`. The sections below describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - **Generated from a RAML API description.** eLife describes its API in RAML 1.0 with draft-04 JSON schemas; the generator reads that document as it is published.

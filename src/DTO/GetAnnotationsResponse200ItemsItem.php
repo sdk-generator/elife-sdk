@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\DTO;
 
 use \ElifeSDK\Collections\{GetAnnotationsResponse200ItemsItemContent, Strings};
-use \ElifeSDK\Enums\AccessLevel;
+use \ElifeSDK\Enums\Access;
 use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
@@ -12,7 +12,7 @@ use \SDKRuntime\Models\DTO;
 final class GetAnnotationsResponse200ItemsItem extends DTO
 {
     #[Required]
-    public AccessLevel $access;
+    public Access $access;
 
     public Strings $ancestors;
 

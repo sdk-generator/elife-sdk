@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace ElifeSDK\DTO;
 
 use \ElifeSDK\Collections\CollectionSnippet0346f1f019Subjects;
-use \ElifeSDK\Enums\Type12;
+use \ElifeSDK\Enums\Type13;
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GetSearchResponse200ItemsItemOption5 extends DTO
 {
-    public Type12 $type;
+    public Type13 $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

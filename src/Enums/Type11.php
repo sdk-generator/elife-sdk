@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type11: string
 {
-    case Interview = 'interview';
+    case Event = 'event';
 }

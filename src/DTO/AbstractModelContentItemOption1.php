@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\DTO;
 
 use \ElifeSDK\Collections\AbstractModelContentItemOption1Content;
-use \ElifeSDK\Enums\Type6;
+use \ElifeSDK\Enums\Type7;
 use \SDKRuntime\Attributes\{Items, Length, Pattern};
 use \SDKRuntime\Models\DTO;
 
@@ -19,5 +19,5 @@ final class AbstractModelContentItemOption1 extends DTO
     #[Length(min: 1)]
     public string $title;
 
-    public Type6 $type;
+    public Type7 $type;
 }

@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace ElifeSDK\DTO;
 
 use \ElifeSDK\Collections\{ReviewedPreprintSnippetD8d86e7646Subjects, Strings};
-use \ElifeSDK\Enums\{Stage, Status3, Type4};
+use \ElifeSDK\Enums\{Stage, Status3, Type5};
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Schema};
 use \SDKRuntime\Models\DTO;
 
 #[Schema('{"properties":{"curationLabels":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
 final class GetPromotionalCollectionsByIdResponse200ContentItemOption7 extends DTO
 {
-    public Type4 $type;
+    public Type5 $type;
 
     public ArticleVoRSnippetA6a8cb42d8ElifeAssessment $elifeAssessment;
 

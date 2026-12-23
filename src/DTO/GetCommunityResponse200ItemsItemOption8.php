@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace ElifeSDK\DTO;
 
 use \ElifeSDK\Collections\PodcastEpisodeSnippet23a2f0eb61Sources;
-use \ElifeSDK\Enums\Type14;
+use \ElifeSDK\Enums\Type15;
 use \SDKRuntime\Attributes\{Items, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GetCommunityResponse200ItemsItemOption8 extends DTO
 {
-    public Type14 $type;
+    public Type15 $type;
 
     #[Required]
     public PodcastEpisodeSnippet23a2f0eb61Image $image;

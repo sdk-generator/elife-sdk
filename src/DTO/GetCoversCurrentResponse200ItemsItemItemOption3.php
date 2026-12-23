@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace ElifeSDK\DTO;
 
 use \ElifeSDK\Collections\BlogArticleSnippetB8cc584b1fSubjects;
-use \ElifeSDK\Enums\Type8;
+use \ElifeSDK\Enums\Type9;
 use \SDKRuntime\Attributes\{Pattern, Required, Schema};
 use \SDKRuntime\Models\DTO;
 
 #[Schema('{"properties":{"subjects":{"uniqueItems":true}}}')]
 final class GetCoversCurrentResponse200ItemsItemItemOption3 extends DTO
 {
-    public Type8 $type;
+    public Type9 $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

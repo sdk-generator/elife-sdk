@@ -3,11 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Enums;
 
-enum ArticleVoRSnippet24938433c8ElifeAssessmentSignificanceItem: string
+enum ElifeAssessmentSignificance: string
 {
     case Fundamental = 'fundamental';
     case Important = 'important';
     case Landmark = 'landmark';
+    case NotApplicable = 'not-applicable';
+    case NotAssigned = 'not-assigned';
     case Useful = 'useful';
     case Valuable = 'valuable';
 }

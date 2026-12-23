@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type10: string
 {
-    case Event = 'event';
+    case Digest = 'digest';
 }

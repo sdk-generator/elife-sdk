@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTO;
 
-use \ElifeSDK\Enums\Type13;
+use \ElifeSDK\Enums\Type14;
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GetHighlightsByListCurrentResponse200ItemsItemItemOption8 extends DTO
 {
-    public Type13 $type;
+    public Type14 $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

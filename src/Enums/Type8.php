@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type8: string
 {
-    case BlogArticle = 'blog-article';
+    case Table = 'table';
 }

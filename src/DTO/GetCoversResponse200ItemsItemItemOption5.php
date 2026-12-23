@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTO;
 
-use \ElifeSDK\Enums\Type11;
+use \ElifeSDK\Enums\Type12;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GetCoversResponse200ItemsItemItemOption5 extends DTO
 {
-    public Type11 $type;
+    public Type12 $type;
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

@@ -3,12 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Enums;
 
-enum ArticleVoRSnippet24938433c8ElifeAssessmentStrengthItem: string
+enum ElifeAssessmentStrength: string
 {
     case Compelling = 'compelling';
     case Convincing = 'convincing';
     case Exceptional = 'exceptional';
     case Inadequate = 'inadequate';
     case Incomplete = 'incomplete';
+    case NotApplicable = 'not-applicable';
+    case NotAssigned = 'not-assigned';
     case Solid = 'solid';
 }

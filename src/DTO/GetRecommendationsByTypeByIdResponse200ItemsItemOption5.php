@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTO;
 
-use \ElifeSDK\Enums\Type5;
+use \ElifeSDK\Enums\Type6;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class GetRecommendationsByTypeByIdResponse200ItemsItemOption5 extends DTO
 {
-    public Type5 $type;
+    public Type6 $type;
 
     #[Required, Length(min: 1)]
     public string $articleTitle;

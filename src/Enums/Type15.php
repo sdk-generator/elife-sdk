@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type15: string
 {
-    case PressPackage = 'press-package';
+    case PodcastEpisode = 'podcast-episode';
 }

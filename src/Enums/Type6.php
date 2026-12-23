@@ -5,5 +5,5 @@ namespace ElifeSDK\Enums;
 
 enum Type6: string
 {
-    case Section = 'section';
+    case ExternalArticle = 'external-article';
 }
