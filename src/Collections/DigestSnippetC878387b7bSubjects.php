@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace ElifeSDK\Collections;
+
+use \ElifeSDK\DTO\SubjectSnippet70d61b945c;
+use \TypedArray\TypedCollection;
+
+final class DigestSnippetC878387b7bSubjects extends TypedCollection
+{
+    protected SubjectSnippet70d61b945c $type;
+}

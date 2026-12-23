@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace ElifeSDK\Collections;
+
+use \ElifeSDK\DTO\Paragraph;
+use \TypedArray\TypedCollection;
+
+final class Article0dff907a21Ethics extends TypedCollection
+{
+    protected Paragraph $type;
+}

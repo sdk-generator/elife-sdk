@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace ElifeSDK\Collections;
+
+use \ElifeSDK\DTO\DataSetD48bb8cc59;
+use \TypedArray\TypedCollection;
+
+final class Article71d9ebcbb4DataSetsUsed extends TypedCollection
+{
+    protected DataSetD48bb8cc59 $type;
+}

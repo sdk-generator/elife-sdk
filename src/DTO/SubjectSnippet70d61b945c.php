@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace ElifeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class SubjectSnippet70d61b945c extends DTO
+{
+    #[Required, Pattern('^[a-z0-9-]+$')]
+    public string $id;
+
+    #[Required, Length(min: 1)]
+    public string $name;
+}

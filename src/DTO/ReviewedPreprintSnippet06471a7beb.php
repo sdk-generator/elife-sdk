@@ -1,0 +1,63 @@
+<?php
+declare(strict_types=1);
+
+namespace ElifeSDK\DTO;
+
+use \ElifeSDK\Collections\{ReviewedPreprintSnippet06471a7bebSubjects, Strings};
+use \ElifeSDK\Enums\{Stage, Status3};
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Schema};
+use \SDKRuntime\Models\DTO;
+
+#[Schema('{"properties":{"curationLabels":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
+final class ReviewedPreprintSnippet06471a7beb extends DTO
+{
+    public ArticleVoRSnippet24938433c8ElifeAssessment $elifeAssessment;
+
+    #[Length(min: 1)]
+    public string $authorLine;
+
+    public Strings $curationLabels;
+
+    #[Pattern('^10[.][0-9]{4,}[^\\s"/<>]*/[^\\s"]+$')]
+    public string $doi;
+
+    #[Length(min: 1)]
+    public string $elocationId;
+
+    #[Pattern('^[a-z0-9-]+$')]
+    public string $id;
+
+    public ReviewedPreprintSnippet06471a7bebImage $image;
+
+    public string $pdf;
+
+    #[Pattern('^....-..-..T..:..:..Z$')]
+    public string $published;
+
+    #[Pattern('^....-..-..T..:..:..Z$')]
+    public string $reviewedDate;
+
+    public Stage $stage;
+
+    public Status3 $status;
+
+    #[Pattern('^....-..-..T..:..:..Z$')]
+    public string $statusDate;
+
+    public ReviewedPreprintSnippet06471a7bebSubjects $subjects;
+
+    #[Length(min: 1)]
+    public string $title;
+
+    #[Length(min: 1)]
+    public string $titlePrefix;
+
+    #[Range(min: 1)]
+    public int $version;
+
+    #[Pattern('^....-..-..T..:..:..Z$')]
+    public string $versionDate;
+
+    #[Range(min: 1)]
+    public int $volume;
+}
