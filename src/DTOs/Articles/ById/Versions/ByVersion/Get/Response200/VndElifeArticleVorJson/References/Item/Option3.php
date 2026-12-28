@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\DTOs\Articles\ById\Versions\ByVersion\Get\Response200\VndElifeArticleVorJson\References\Item;
 
 use \ElifeSDK\Collections\Articles\ById\Versions\ByVersion\Get\Response200\VndElifeArticleVorJson\References\Item\Option3\Authors;
-use \ElifeSDK\Enums\Articles\ById\Get\Response200\VndElifeArticleVorJson\References\Item\Option3AuthorsType;
+use \ElifeSDK\Enums\Articles\ById\Versions\ByVersion\Get\Response200\VndElifeArticleVorJson\References\Item\Option3AuthorsType;
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\JobAdverts;
 
-use \ElifeSDK\Enums\{QueryOrder, QueryShow};
+use \ElifeSDK\Enums\JobAdverts\Get\{QueryOrder, QueryShow};
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 

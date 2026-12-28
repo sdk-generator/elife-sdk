@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\Metrics\ByType\ById\ByMetric;
 
-use \ElifeSDK\Enums\QueryOrder;
-use \ElifeSDK\Enums\Metrics\ByType\ById\ByMetric\Get\QueryBy;
+use \ElifeSDK\Enums\Metrics\ByType\ById\ByMetric\Get\{QueryBy, QueryOrder};
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 

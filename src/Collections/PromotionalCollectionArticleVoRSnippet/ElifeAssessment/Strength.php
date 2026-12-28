@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections\PromotionalCollectionArticleVoRSnippet\ElifeAssessment;
 
-use \ElifeSDK\Enums\HasElifeAssessment\ElifeAssessmentStrength;
+use \ElifeSDK\Enums\PromotionalCollectionArticleVoRSnippet\ElifeAssessmentStrength;
 use \TypedArray\TypedCollection;
 
 final class Strength extends TypedCollection

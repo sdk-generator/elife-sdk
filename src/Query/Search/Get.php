@@ -5,8 +5,7 @@ namespace ElifeSDK\Query\Search;
 
 use \ElifeSDK\Collections\Strings;
 use \ElifeSDK\Collections\Search\Get\Query\{ElifeAssessmentSignificance, ElifeAssessmentStrength, Type};
-use \ElifeSDK\Enums\{QueryOrder, QueryUseDate};
-use \ElifeSDK\Enums\Search\Get\QuerySort;
+use \ElifeSDK\Enums\Search\Get\{QueryOrder, QuerySort, QueryUseDate};
 use \SDKRuntime\Attributes\{Range, Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 

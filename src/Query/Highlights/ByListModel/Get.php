@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\Highlights\ByListModel;
 
-use \ElifeSDK\Enums\QueryOrder;
+use \ElifeSDK\Enums\Highlights\ByListModel\Get\QueryOrder;
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 

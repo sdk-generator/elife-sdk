@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\Annotations;
 
-use \ElifeSDK\Enums\QueryOrder;
-use \ElifeSDK\Enums\Annotations\Get\{QueryAccess, QueryUseDate};
+use \ElifeSDK\Enums\Annotations\Get\{QueryAccess, QueryOrder, QueryUseDate};
 use \SDKRuntime\Attributes\{Range, Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 

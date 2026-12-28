@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\AnnualReports;
 
-use \ElifeSDK\Enums\QueryOrder;
+use \ElifeSDK\Enums\AnnualReports\Get\QueryOrder;
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 

@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\Covers;
 
-use \ElifeSDK\Enums\{QueryOrder, QueryUseDate};
-use \ElifeSDK\Enums\Covers\Get\QuerySort;
+use \ElifeSDK\Enums\Covers\Get\{QueryOrder, QuerySort, QueryUseDate};
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 

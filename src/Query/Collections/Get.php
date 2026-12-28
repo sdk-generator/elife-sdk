@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ElifeSDK\Query\Collections;
 
 use \ElifeSDK\Collections\Strings;
-use \ElifeSDK\Enums\QueryOrder;
+use \ElifeSDK\Enums\Collections\Get\QueryOrder;
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 

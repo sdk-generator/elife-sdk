@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\Digests;
 
-use \ElifeSDK\Enums\QueryOrder;
+use \ElifeSDK\Enums\Digests\Get\QueryOrder;
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 

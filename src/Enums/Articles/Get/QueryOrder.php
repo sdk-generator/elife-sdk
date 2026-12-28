@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace ElifeSDK\Enums;
+namespace ElifeSDK\Enums\Articles\Get;
 
 enum QueryOrder: string
 {

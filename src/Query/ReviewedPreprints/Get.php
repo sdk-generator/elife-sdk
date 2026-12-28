@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Query\ReviewedPreprints;
 
-use \ElifeSDK\Enums\{QueryOrder, QueryUseDate};
+use \ElifeSDK\Enums\ReviewedPreprints\Get\{QueryOrder, QueryUseDate};
 use \SDKRuntime\Attributes\{Range, Wire};
 use \SDKRuntime\Request\QueryParams;
 
