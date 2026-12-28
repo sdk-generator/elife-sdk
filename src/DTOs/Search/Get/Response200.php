@@ -3,23 +3,23 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Search\Get;
 
-use \ElifeSDK\Collections\{GetSearchResponse200Items, GetSearchResponse200Subjects};
-use \ElifeSDK\DTOs\ContentTypesFebb816ade;
-use \SDKRuntime\Attributes\{Range, Required, Schema};
+use \ElifeSDK\Collections\NumberOfResultsWithEachSubjectArray;
+use \ElifeSDK\Collections\Search\Get\Response200\Items;
+use \ElifeSDK\DTOs\Search\V2\ContentTypes;
+use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"items":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required]
-    public GetSearchResponse200Items $items;
+    public Items $items;
 
     #[Required]
-    public GetSearchResponse200Subjects $subjects;
+    public NumberOfResultsWithEachSubjectArray $subjects;
 
     #[Required, Range(min: 0)]
     public int $total;
 
     #[Required]
-    public ContentTypesFebb816ade $types;
+    public ContentTypes $types;
 }

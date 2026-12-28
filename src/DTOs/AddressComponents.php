@@ -4,10 +4,9 @@ declare(strict_types=1);
 namespace ElifeSDK\DTOs;
 
 use \ElifeSDK\Collections\Strings;
-use \SDKRuntime\Attributes\{Length, Schema};
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"minProperties":1}')]
 final class AddressComponents extends DTO
 {
     public Strings $area;

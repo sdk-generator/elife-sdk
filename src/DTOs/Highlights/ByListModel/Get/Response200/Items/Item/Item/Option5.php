@@ -3,16 +3,16 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Highlights\ByListModel\Get\Response200\Items\Item\Item;
 
-use \ElifeSDK\Collections\DigestSnippetC878387b7bSubjects;
-use \ElifeSDK\DTOs\DigestSnippetC878387b7b\Image;
-use \ElifeSDK\Enums\Highlights\ByListModel\Get\Response200\Items\Item\Item\{Option5Stage, Option5Type};
-use \SDKRuntime\Attributes\{Pattern, Required, Schema};
+use \ElifeSDK\Collections\SubjectSnippetArray;
+use \ElifeSDK\DTOs\HighlightListDigestSnippet\Image;
+use \ElifeSDK\Enums\DigestSnippetStage;
+use \SDKRuntime\Attributes\{Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"subjects":{"uniqueItems":true}}}')]
 final class Option5 extends DTO
 {
-    public Option5Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'digest';
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
@@ -26,9 +26,9 @@ final class Option5 extends DTO
     public string $published;
 
     #[Required]
-    public Option5Stage $stage;
+    public DigestSnippetStage $stage;
 
-    public DigestSnippetC878387b7bSubjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;

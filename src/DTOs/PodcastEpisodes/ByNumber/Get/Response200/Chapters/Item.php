@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\PodcastEpisodes\ByNumber\Get\Response200\Chapters;
 
-use \ElifeSDK\Collections\GetPodcastEpisodesByNumberResponse200ChaptersItemContent;
+use \ElifeSDK\Collections\PodcastEpisodes\ByNumber\Get\Response200\Chapters\Item\Content;
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -22,5 +22,5 @@ final class Item extends DTO
     #[Required]
     public string $title;
 
-    public GetPodcastEpisodesByNumberResponse200ChaptersItemContent $content;
+    public Content $content;
 }

@@ -3,15 +3,15 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Highlights\ByListModel\Current\Get\Response200\Items\Item\Item;
 
-use \ElifeSDK\DTOs\Person7cf5c223c9;
-use \ElifeSDK\DTOs\InterviewSnippetCommonPropertiesC2846d0fa8\Image;
-use \ElifeSDK\Enums\Highlights\ByListModel\Current\Get\Response200\Items\Item\Item\Option7Type;
-use \SDKRuntime\Attributes\{Length, Pattern, Required};
+use \ElifeSDK\DTOs\Person;
+use \ElifeSDK\DTOs\ItemsInterviewSnippet\Image;
+use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class Option7 extends DTO
 {
-    public Option7Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'interview';
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
@@ -22,7 +22,7 @@ final class Option7 extends DTO
     public string $impactStatement;
 
     #[Required]
-    public Person7cf5c223c9 $interviewee;
+    public Person $interviewee;
 
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $published;

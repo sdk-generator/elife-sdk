@@ -3,17 +3,18 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Search\Get\Response200\Items\Item;
 
-use \ElifeSDK\Collections\{ReviewedPreprintSnippet06471a7bebSubjects, Strings};
-use \ElifeSDK\DTOs\ArticleVoRSnippet24938433c8\ElifeAssessment;
-use \ElifeSDK\DTOs\ReviewedPreprintSnippet06471a7beb\Image;
-use \ElifeSDK\Enums\Search\Get\Response200\Items\Item\{Option3Stage, Option3Status, Option3Type};
-use \SDKRuntime\Attributes\{Length, Pattern, Range, Schema};
+use \ElifeSDK\Collections\{Strings, SubjectSnippetArray};
+use \ElifeSDK\DTOs\ArticleRelated\V2\ReviewedPreprintSnippet\Image;
+use \ElifeSDK\DTOs\HasElifeAssessment\ElifeAssessment;
+use \ElifeSDK\Enums\DigestSnippetStage;
+use \ElifeSDK\Enums\ArticleRelated\V2\ReviewedPreprintSnippetStatus;
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"curationLabels":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
 final class Option3 extends DTO
 {
-    public Option3Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'reviewed-preprint';
 
     public ElifeAssessment $elifeAssessment;
 
@@ -28,7 +29,7 @@ final class Option3 extends DTO
     #[Length(min: 1)]
     public string $elocationId;
 
-    #[Pattern('^[a-z0-9-]+$')]
+    #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
 
     public Image $image;
@@ -41,16 +42,18 @@ final class Option3 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Option3Stage $stage;
+    #[Required]
+    public DigestSnippetStage $stage;
 
-    public Option3Status $status;
+    #[Required]
+    public ReviewedPreprintSnippetStatus $status;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
 
-    public ReviewedPreprintSnippet06471a7bebSubjects $subjects;
+    public SubjectSnippetArray $subjects;
 
-    #[Length(min: 1)]
+    #[Required, Length(min: 1)]
     public string $title;
 
     #[Length(min: 1)]

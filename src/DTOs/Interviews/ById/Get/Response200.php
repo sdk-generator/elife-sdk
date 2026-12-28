@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Interviews\ById\Get;
 
-use \ElifeSDK\Collections\GetInterviewsByIdResponse200Content;
+use \ElifeSDK\Collections\Interviews\ById\Get\Response200\Content;
 use \ElifeSDK\DTOs\Interviews\ById\Get\Response200\{Image, Interviewee};
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Response200 extends DTO
@@ -30,6 +30,6 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $updated;
 
-    #[Required, Items(min: 1)]
-    public GetInterviewsByIdResponse200Content $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 }

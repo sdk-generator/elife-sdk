@@ -3,15 +3,16 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Recommendations\ByType\ById\Get\Response200\Items\Item;
 
-use \ElifeSDK\Collections\{ArticlePoASnippetDdae5e9a54Subjects, Strings};
+use \ElifeSDK\Collections\{Strings, SubjectSnippetArray};
 use \ElifeSDK\DTOs\AbstractModel;
-use \ElifeSDK\DTOs\ArticlePoASnippetDdae5e9a54\Image;
-use \ElifeSDK\DTOs\ArticleVoRSnippet24938433c8\ElifeAssessment;
-use \ElifeSDK\Enums\Recommendations\ByType\ById\Get\Response200\Items\Item\{Option2Stage, Option2Status, Option2Type};
-use \SDKRuntime\Attributes\{Length, Pattern, Range, Required, Schema};
+use \ElifeSDK\DTOs\ArticleHistory\V1\Versions\ArticlePoASnippet\Image;
+use \ElifeSDK\DTOs\HasElifeAssessment\ElifeAssessment;
+use \ElifeSDK\Enums\{
+    DigestSnippetStage, PromotionalCollectionArticleVoRSnippetStatus, PromotionalCollectionArticleVoRSnippetType
+};
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"researchOrganisms":{"uniqueItems":true},"subjects":{"uniqueItems":true},"curationLabels":{"uniqueItems":true}}}')]
 final class Option2 extends DTO
 {
     #[Required, Pattern('^10[.][0-9]{4,}[^\\s"/<>]*/[^\\s"]+$')]
@@ -36,12 +37,12 @@ final class Option2 extends DTO
     public Strings $researchOrganisms;
 
     #[Required]
-    public Option2Stage $stage;
+    public DigestSnippetStage $stage;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
 
-    public ArticlePoASnippetDdae5e9a54Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required, Length(min: 1)]
     public string $title;
@@ -50,7 +51,7 @@ final class Option2 extends DTO
     public string $titlePrefix;
 
     #[Required]
-    public Option2Type $type;
+    public PromotionalCollectionArticleVoRSnippetType $type;
 
     #[Required, Range(min: 1)]
     public int $version;
@@ -76,7 +77,7 @@ final class Option2 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Option2Status $status;
+    public PromotionalCollectionArticleVoRSnippetStatus $status;
 
     public AbstractModel $abstract;
 }

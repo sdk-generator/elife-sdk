@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Recommendations\ByType\ById\Get\Response200\Items\Item;
 
-use \ElifeSDK\Collections\{ArticlePoASnippetDdae5e9a54Subjects, Strings};
+use \ElifeSDK\Collections\{Strings, SubjectSnippetArray};
 use \ElifeSDK\DTOs\AbstractModel;
-use \ElifeSDK\DTOs\ArticlePoASnippetDdae5e9a54\Image;
-use \ElifeSDK\Enums\Recommendations\ByType\ById\Get\Response200\Items\Item\{Option1Stage, Option1Status, Option1Type};
-use \SDKRuntime\Attributes\{Length, Pattern, Range, Required, Schema};
+use \ElifeSDK\DTOs\ArticleHistory\V1\Versions\ArticlePoASnippet\Image;
+use \ElifeSDK\Enums\{DigestSnippetStage, PromotionalCollectionArticleVoRSnippetType};
+use \ElifeSDK\Enums\ArticleHistory\V1\Versions\ArticlePoASnippetStatus;
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"researchOrganisms":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
 final class Option1 extends DTO
 {
     #[Length(min: 1)]
@@ -35,12 +35,12 @@ final class Option1 extends DTO
     public Strings $researchOrganisms;
 
     #[Required]
-    public Option1Stage $stage;
+    public DigestSnippetStage $stage;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
 
-    public ArticlePoASnippetDdae5e9a54Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required, Length(min: 1)]
     public string $title;
@@ -49,7 +49,7 @@ final class Option1 extends DTO
     public string $titlePrefix;
 
     #[Required]
-    public Option1Type $type;
+    public PromotionalCollectionArticleVoRSnippetType $type;
 
     #[Required, Range(min: 1)]
     public int $version;
@@ -60,7 +60,7 @@ final class Option1 extends DTO
     #[Required, Range(min: 1)]
     public int $volume;
 
-    public Option1Status $status;
+    public ArticlePoASnippetStatus $status;
 
     public AbstractModel $abstract;
 }

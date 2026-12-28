@@ -3,16 +3,12 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\PressPackages\ById\Get;
 
-use \ElifeSDK\Collections\{
-    GetPressPackagesByIdResponse200About, GetPressPackagesByIdResponse200Content,
-    GetPressPackagesByIdResponse200MediaContacts, GetPressPackagesByIdResponse200RelatedContent,
-    PressPackageSnippetEfb6144854Subjects
-};
+use \ElifeSDK\Collections\{ParagraphArray, SubjectSnippetArray};
+use \ElifeSDK\Collections\PressPackages\ById\Get\Response200\{Content, MediaContacts, RelatedContent};
 use \ElifeSDK\DTOs\PressPackages\ById\Get\Response200\Image;
-use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"subjects":{"uniqueItems":true},"relatedContent":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required, Pattern('^[a-z0-9-]+$')]
@@ -23,7 +19,7 @@ final class Response200 extends DTO
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $published;
 
-    public PressPackageSnippetEfb6144854Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;
@@ -31,15 +27,15 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $updated;
 
-    #[Items(min: 1)]
-    public GetPressPackagesByIdResponse200About $about;
+    #[Length(min: 1)]
+    public ParagraphArray $about;
 
-    #[Required, Items(min: 1)]
-    public GetPressPackagesByIdResponse200Content $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 
     public Image $image;
 
-    public GetPressPackagesByIdResponse200MediaContacts $mediaContacts;
+    public MediaContacts $mediaContacts;
 
-    public GetPressPackagesByIdResponse200RelatedContent $relatedContent;
+    public RelatedContent $relatedContent;
 }

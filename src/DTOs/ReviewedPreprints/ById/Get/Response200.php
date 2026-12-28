@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\ReviewedPreprints\ById\Get;
 
-use \ElifeSDK\Collections\{ReviewedPreprintSnippet243d641920Subjects, Strings};
-use \ElifeSDK\DTOs\ArticleVoRSnippet24938433c8\ElifeAssessment;
-use \ElifeSDK\DTOs\ReviewedPreprintSnippet243d641920\Image;
-use \ElifeSDK\Enums\ReviewedPreprints\ById\Get\{Response200Stage, Response200Status};
-use \SDKRuntime\Attributes\{Length, Pattern, Range, Schema};
+use \ElifeSDK\Collections\{Strings, SubjectSnippetArray};
+use \ElifeSDK\DTOs\HasElifeAssessment\ElifeAssessment;
+use \ElifeSDK\DTOs\ReviewedPreprintList\V1\Items\ReviewedPreprintSnippet\Image;
+use \ElifeSDK\Enums\DigestSnippetStage;
+use \ElifeSDK\Enums\ArticleRelated\V2\ReviewedPreprintSnippetStatus;
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"curationLabels":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     public ElifeAssessment $elifeAssessment;
@@ -26,7 +26,7 @@ final class Response200 extends DTO
     #[Length(min: 1)]
     public string $elocationId;
 
-    #[Pattern('^[a-z0-9-]+$')]
+    #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
 
     public Image $image;
@@ -39,16 +39,18 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $reviewedDate;
 
-    public Response200Stage $stage;
+    #[Required]
+    public DigestSnippetStage $stage;
 
-    public Response200Status $status;
+    #[Required]
+    public ReviewedPreprintSnippetStatus $status;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
 
-    public ReviewedPreprintSnippet243d641920Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
-    #[Length(min: 1)]
+    #[Required, Length(min: 1)]
     public string $title;
 
     #[Length(min: 1)]

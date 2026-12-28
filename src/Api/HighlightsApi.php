@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\DTOs\Highlights\ByListModel\Get\{Response200, Response404};
-use \ElifeSDK\Query\GetHighlightsByListQuery;
+use \ElifeSDK\Query\Highlights\ByListModel\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
@@ -15,7 +15,7 @@ final class HighlightsApi extends ElifeSDK
 {
     public static function getByListModel(
         string $list,
-        ?GetHighlightsByListQuery $query = null,
+        ?Get $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): Response200 {

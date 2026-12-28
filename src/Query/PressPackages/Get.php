@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+
+namespace ElifeSDK\Query\PressPackages;
+
+use \ElifeSDK\Collections\Strings;
+use \ElifeSDK\Enums\QueryOrder;
+use \SDKRuntime\Attributes\{Range, Wire};
+use \SDKRuntime\Request\QueryParams;
+
+final class Get extends QueryParams
+{
+    public QueryOrder $order;
+
+    #[Range(min: 1)]
+    public int $page;
+
+    #[Wire('per-page'), Range(min: 1, max: 100)]
+    public int $perPage;
+
+    #[Wire('subject[]')]
+    public Strings $subject;
+}

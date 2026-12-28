@@ -3,15 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Digests\ById;
 
-use \ElifeSDK\Collections\{
-    DigestSnippetC2a7584977Subjects, PutDigestsByIdBodyContent, PutDigestsByIdBodyRelatedContent
-};
-use \ElifeSDK\DTOs\DigestSnippetC2a7584977\Image;
-use \ElifeSDK\Enums\Digests\ById\PutStage;
-use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
+use \ElifeSDK\Collections\SubjectSnippetArray;
+use \ElifeSDK\Collections\Digests\ById\Put\{Content, RelatedContent};
+use \ElifeSDK\DTOs\DigestSnippet\Image;
+use \ElifeSDK\Enums\DigestSnippetStage;
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"subjects":{"uniqueItems":true},"relatedContent":{"uniqueItems":true}}}')]
 final class Put extends DTO
 {
     #[Required, Pattern('^[a-z0-9-]+$')]
@@ -26,9 +24,9 @@ final class Put extends DTO
     public string $published;
 
     #[Required]
-    public PutStage $stage;
+    public DigestSnippetStage $stage;
 
-    public DigestSnippetC2a7584977Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;
@@ -36,9 +34,9 @@ final class Put extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $updated;
 
-    #[Required, Items(min: 1)]
-    public PutDigestsByIdBodyContent $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 
-    #[Required, Items(min: 1)]
-    public PutDigestsByIdBodyRelatedContent $relatedContent;
+    #[Required, Length(min: 1)]
+    public RelatedContent $relatedContent;
 }

@@ -3,15 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Digests\ById\Get;
 
-use \ElifeSDK\Collections\{
-    DigestSnippetC2a7584977Subjects, GetDigestsByIdResponse200Content, GetDigestsByIdResponse200RelatedContent
-};
-use \ElifeSDK\DTOs\DigestSnippetC2a7584977\Image;
-use \ElifeSDK\Enums\Digests\ById\Get\Response200Stage;
-use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
+use \ElifeSDK\Collections\SubjectSnippetArray;
+use \ElifeSDK\Collections\Digests\ById\Get\Response200\{Content, RelatedContent};
+use \ElifeSDK\DTOs\DigestSnippet\Image;
+use \ElifeSDK\Enums\DigestSnippetStage;
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"subjects":{"uniqueItems":true},"relatedContent":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required, Pattern('^[a-z0-9-]+$')]
@@ -26,9 +24,9 @@ final class Response200 extends DTO
     public string $published;
 
     #[Required]
-    public Response200Stage $stage;
+    public DigestSnippetStage $stage;
 
-    public DigestSnippetC2a7584977Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;
@@ -36,9 +34,9 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $updated;
 
-    #[Required, Items(min: 1)]
-    public GetDigestsByIdResponse200Content $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 
-    #[Required, Items(min: 1)]
-    public GetDigestsByIdResponse200RelatedContent $relatedContent;
+    #[Required, Length(min: 1)]
+    public RelatedContent $relatedContent;
 }

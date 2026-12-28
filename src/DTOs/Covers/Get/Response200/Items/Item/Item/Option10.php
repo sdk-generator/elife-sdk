@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Covers\Get\Response200\Items\Item\Item;
 
-use \ElifeSDK\Enums\Covers\Get\Response200\Items\Item\Item\Option10Type;
-use \SDKRuntime\Attributes\{Pattern, Required};
+use \SDKRuntime\Attributes\{Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class Option10 extends DTO
 {
-    public Option10Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'event';
 
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $ends;

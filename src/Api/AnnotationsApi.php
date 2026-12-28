@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\DTOs\Annotations\Get\{Response200, Response404};
-use \ElifeSDK\Query\GetAnnotationsQuery;
+use \ElifeSDK\Query\Annotations\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\Headers;
@@ -14,7 +14,7 @@ use \SDKRuntime\Request\Headers;
 final class AnnotationsApi extends ElifeSDK
 {
     public static function get(
-        GetAnnotationsQuery $query,
+        Get $query,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): Response200 {

@@ -6,10 +6,10 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\DTOs\Digests\ById\Put;
-use \ElifeSDK\DTOs\Digests\ById\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\Digests\ById\Get\{Response200 as GetResponse200, Response404 as GetResponse404, Response410};
 use \ElifeSDK\DTOs\Digests\ById\Put\{Response400, Response403};
 use \ElifeSDK\DTOs\Digests\Get\{Response200, Response404};
-use \ElifeSDK\Query\GetDigestsQuery;
+use \ElifeSDK\Query\Digests\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
@@ -17,7 +17,7 @@ use \SDKRuntime\Request\{Headers, UriParams};
 final class DigestsApi extends ElifeSDK
 {
     public static function get(
-        ?GetDigestsQuery $query = null,
+        ?Get $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): Response200 {
@@ -44,9 +44,9 @@ final class DigestsApi extends ElifeSDK
         string $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): Response2002 {
+    ): GetResponse200 {
         $connector = self::connection($connector);
-        /** @var Response2002 $result */
+        /** @var GetResponse200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/digests/{id}',
@@ -57,7 +57,7 @@ final class DigestsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
+            responses: [200 => GetResponse200::class, 404 => GetResponse404::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.digest+json;version=1'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

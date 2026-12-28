@@ -5,10 +5,10 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTOs\AnnualReports\ByYear\Get\{Response200 as Response2002, Response404 as Response4042, Response410};
+use \ElifeSDK\DTOs\AnnualReports\ByYear\Get\{Response200 as GetResponse200, Response404 as GetResponse404, Response410};
 use \ElifeSDK\DTOs\AnnualReports\Get\{Response200, Response404};
-use \ElifeSDK\Path\YearPath;
-use \ElifeSDK\Query\GetAnnualReportsQuery;
+use \ElifeSDK\Path\AnnualReports\ByYear;
+use \ElifeSDK\Query\AnnualReports\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\Headers;
@@ -16,7 +16,7 @@ use \SDKRuntime\Request\Headers;
 final class AnnualReportsApi extends ElifeSDK
 {
     public static function get(
-        ?GetAnnualReportsQuery $query = null,
+        ?Get $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): Response200 {
@@ -40,12 +40,12 @@ final class AnnualReportsApi extends ElifeSDK
     }
 
     public static function getByYear(
-        YearPath $path,
+        ByYear $path,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): Response2002 {
+    ): GetResponse200 {
         $connector = self::connection($connector);
-        /** @var Response2002 $result */
+        /** @var GetResponse200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/annual-reports/{year}',
@@ -56,7 +56,7 @@ final class AnnualReportsApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => Response2002::class, 404 => Response4042::class, 410 => Response410::class],
+            responses: [200 => GetResponse200::class, 404 => GetResponse404::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.annual-report+json;version=2'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

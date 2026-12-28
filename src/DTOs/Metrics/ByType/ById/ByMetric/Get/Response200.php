@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Metrics\ByType\ById\ByMetric\Get;
 
-use \ElifeSDK\Collections\GetMetricsByTypeByIdByMetricResponse200Periods;
-use \SDKRuntime\Attributes\{Range, Required, Schema};
+use \ElifeSDK\Collections\Metrics\ByType\ById\ByMetric\Get\Response200\Periods;
+use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"periods":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required]
-    public GetMetricsByTypeByIdByMetricResponse200Periods $periods;
+    public Periods $periods;
 
     #[Required, Range(min: 0)]
     public int $totalPeriods;

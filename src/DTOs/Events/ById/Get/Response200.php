@@ -3,12 +3,11 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Events\ById\Get;
 
-use \ElifeSDK\Collections\GetEventsByIdResponse200Content;
+use \ElifeSDK\Collections\Events\ById\Get\Response200\Content;
 use \ElifeSDK\DTOs\Events\ById\Get\Response200\Image;
-use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"allOf":[{"oneOf":[{"required":["content"],"not":{"required":["uri"]}},{"required":["uri"],"not":{"required":["content"]}}]}]}')]
 final class Response200 extends DTO
 {
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
@@ -36,8 +35,8 @@ final class Response200 extends DTO
 
     public string $uri;
 
-    #[Items(min: 1)]
-    public GetEventsByIdResponse200Content $content;
+    #[Length(min: 1)]
+    public Content $content;
 
     public Image $image;
 }

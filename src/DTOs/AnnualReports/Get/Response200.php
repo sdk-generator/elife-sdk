@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\AnnualReports\Get;
 
-use \ElifeSDK\Collections\GetAnnualReportsResponse200Items;
-use \SDKRuntime\Attributes\{Range, Required, Schema};
+use \ElifeSDK\Collections\AnnualReportArray;
+use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"items":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required]
-    public GetAnnualReportsResponse200Items $items;
+    public AnnualReportArray $items;
 
     #[Required, Range(min: 0)]
     public int $total;

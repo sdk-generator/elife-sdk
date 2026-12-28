@@ -3,17 +3,17 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Highlights\ByListModel\Current\Get\Response200\Items\Item\Item;
 
-use \ElifeSDK\DTOs\{PodcastEpisodeChapter05fc4c4f21, PodcastEpisodeSnippet23a2f0eb61};
+use \ElifeSDK\DTOs\{ItemsPodcastEpisodeSnippet, PodcastEpisodeChapter};
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class Option10 extends DTO
 {
     #[Required]
-    public PodcastEpisodeChapter05fc4c4f21 $chapter;
+    public PodcastEpisodeChapter $chapter;
 
     #[Required]
-    public PodcastEpisodeSnippet23a2f0eb61 $episode;
+    public ItemsPodcastEpisodeSnippet $episode;
 
     #[Wire('type')]
     public const string TYPE = 'podcast-episode-chapter';

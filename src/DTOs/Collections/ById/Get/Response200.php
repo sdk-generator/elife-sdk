@@ -3,17 +3,13 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Collections\ById\Get;
 
-use \ElifeSDK\Collections\{
-    CollectionSnippetD1c6896e24Subjects, GetCollectionsByIdResponse200Content, GetCollectionsByIdResponse200Curators,
-    GetCollectionsByIdResponse200PodcastEpisodes, GetCollectionsByIdResponse200RelatedContent,
-    GetCollectionsByIdResponse200Summary
-};
-use \ElifeSDK\DTOs\CollectionSnippetD1c6896e24\SelectedCurator;
+use \ElifeSDK\Collections\{ParagraphArray, PersonSnippetArray, PodcastEpisodeSnippetArray, SubjectSnippetArray};
+use \ElifeSDK\Collections\Collections\ById\Get\Response200\{Content, RelatedContent};
+use \ElifeSDK\DTOs\CollectionSnippet\SelectedCurator;
 use \ElifeSDK\DTOs\Collections\ById\Get\Response200\Image;
-use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"content":{"uniqueItems":true},"podcastEpisodes":{"uniqueItems":true},"relatedContent":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required, Pattern('^[a-z0-9-]+$')]
@@ -30,7 +26,7 @@ final class Response200 extends DTO
     #[Required]
     public SelectedCurator $selectedCurator;
 
-    public CollectionSnippetD1c6896e24Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;
@@ -38,15 +34,15 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $updated;
 
-    #[Required, Items(min: 1)]
-    public GetCollectionsByIdResponse200Content $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 
-    #[Required, Items(min: 1)]
-    public GetCollectionsByIdResponse200Curators $curators;
+    #[Required, Length(min: 1)]
+    public PersonSnippetArray $curators;
 
-    public GetCollectionsByIdResponse200PodcastEpisodes $podcastEpisodes;
+    public PodcastEpisodeSnippetArray $podcastEpisodes;
 
-    public GetCollectionsByIdResponse200RelatedContent $relatedContent;
+    public RelatedContent $relatedContent;
 
-    public GetCollectionsByIdResponse200Summary $summary;
+    public ParagraphArray $summary;
 }

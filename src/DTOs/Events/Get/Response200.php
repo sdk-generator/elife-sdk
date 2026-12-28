@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Events\Get;
 
-use \ElifeSDK\Collections\GetEventsResponse200Items;
-use \SDKRuntime\Attributes\{Range, Required, Schema};
+use \ElifeSDK\Collections\EventSnippetArray;
+use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"items":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required]
-    public GetEventsResponse200Items $items;
+    public EventSnippetArray $items;
 
     #[Required, Range(min: 0)]
     public int $total;

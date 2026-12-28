@@ -3,15 +3,15 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Search\Get\Response200\Items\Item;
 
-use \ElifeSDK\Collections\PodcastEpisodeSnippet23a2f0eb61Sources;
-use \ElifeSDK\DTOs\PodcastEpisodeSnippet23a2f0eb61\Image;
-use \ElifeSDK\Enums\Search\Get\Response200\Items\Item\Option8Type;
-use \SDKRuntime\Attributes\{Items, Pattern, Range, Required};
+use \ElifeSDK\Collections\ItemsPodcastEpisodeSnippet\Sources;
+use \ElifeSDK\DTOs\ItemsPodcastEpisodeSnippet\Image;
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class Option8 extends DTO
 {
-    public Option8Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'podcast-episode';
 
     #[Required]
     public Image $image;
@@ -24,8 +24,8 @@ final class Option8 extends DTO
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $published;
 
-    #[Required, Items(min: 1)]
-    public PodcastEpisodeSnippet23a2f0eb61Sources $sources;
+    #[Required, Length(min: 1)]
+    public Sources $sources;
 
     #[Required]
     public string $title;

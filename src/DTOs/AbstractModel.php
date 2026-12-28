@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-use \ElifeSDK\Collections\AbstractModelContent;
-use \SDKRuntime\Attributes\{Items, Required};
+use \ElifeSDK\Collections\AbstractModel\Content;
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class AbstractModel extends DTO
 {
-    #[Required, Items(min: 1)]
-    public AbstractModelContent $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 }

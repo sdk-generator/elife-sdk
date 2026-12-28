@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Highlights\ByListModel\Current\Get\Response200\Items\Item\Item;
 
-use \ElifeSDK\Collections\BlogArticleSnippetB8cc584b1fSubjects;
-use \ElifeSDK\Enums\Highlights\ByListModel\Current\Get\Response200\Items\Item\Item\Option3Type;
-use \SDKRuntime\Attributes\{Pattern, Required, Schema};
+use \ElifeSDK\Collections\SubjectSnippetArray;
+use \SDKRuntime\Attributes\{Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"subjects":{"uniqueItems":true}}}')]
 final class Option3 extends DTO
 {
-    public Option3Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'blog-article';
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
@@ -21,7 +20,7 @@ final class Option3 extends DTO
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $published;
 
-    public BlogArticleSnippetB8cc584b1fSubjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;

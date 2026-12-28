@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-use \ElifeSDK\Collections\ReviewerAffiliations;
+use \ElifeSDK\Collections\PlaceArray;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -15,7 +15,7 @@ final class Reviewer extends DTO
     #[Pattern('^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$')]
     public string $orcid;
 
-    public ReviewerAffiliations $affiliations;
+    public PlaceArray $affiliations;
 
     #[Required, Length(min: 1)]
     public string $role;

@@ -4,18 +4,17 @@ declare(strict_types=1);
 namespace ElifeSDK\DTOs\Articles\ById\Versions\ByVersion\Get;
 
 use \stdClass;
-use \ElifeSDK\Collections\{
-    Article0dff907a21AdditionalFiles, Article0dff907a21Authors, Article0dff907a21Ethics, Article0dff907a21Reviewers,
-    ArticlePoASnippetC85b0e7913Subjects, Strings
-};
-use \ElifeSDK\DTOs\{AbstractModel, Funding92e34e9095};
-use \ElifeSDK\DTOs\Article0dff907a21\DataSets;
-use \ElifeSDK\DTOs\ArticlePoASnippetC85b0e7913\Image;
-use \ElifeSDK\Enums\Articles\ById\Versions\ByVersion\Get\{Response200Stage, Response200Status, Response200Type};
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Range, Required, Schema};
+use \ElifeSDK\Collections\{AssetFileArray, ParagraphArray, ReviewerArray, Strings, SubjectSnippetArray};
+use \ElifeSDK\Collections\ArticlePoa\V4\Article\Authors;
+use \ElifeSDK\DTOs\AbstractModel;
+use \ElifeSDK\DTOs\ArticleHistory\V1\Versions\ArticlePoASnippet\Image;
+use \ElifeSDK\DTOs\ArticlePoa\V4\Funding;
+use \ElifeSDK\DTOs\ArticlePoa\V4\Article\DataSets;
+use \ElifeSDK\Enums\{DigestSnippetStage, PromotionalCollectionArticleVoRSnippetType};
+use \ElifeSDK\Enums\ArticleHistory\V1\Versions\ArticlePoASnippetStatus;
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"allOf":[{"dependentRequired":{"authorLine":["authors"],"authors":["authorLine"]}}],"properties":{"researchOrganisms":{"uniqueItems":true},"subjects":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Length(min: 1)]
@@ -40,12 +39,12 @@ final class Response200 extends DTO
     public Strings $researchOrganisms;
 
     #[Required]
-    public Response200Stage $stage;
+    public DigestSnippetStage $stage;
 
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $statusDate;
 
-    public ArticlePoASnippetC85b0e7913Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required, Length(min: 1)]
     public string $title;
@@ -54,7 +53,7 @@ final class Response200 extends DTO
     public string $titlePrefix;
 
     #[Required]
-    public Response200Type $type;
+    public PromotionalCollectionArticleVoRSnippetType $type;
 
     #[Required, Range(min: 1)]
     public int $version;
@@ -67,27 +66,27 @@ final class Response200 extends DTO
 
     public AbstractModel $abstract;
 
-    public Article0dff907a21AdditionalFiles $additionalFiles;
+    public AssetFileArray $additionalFiles;
 
-    #[Items(min: 1)]
-    public Article0dff907a21Authors $authors;
+    #[Length(min: 1)]
+    public Authors $authors;
 
     #[Required]
     public stdClass $copyright;
 
     public DataSets $dataSets;
 
-    #[Items(min: 1)]
-    public Article0dff907a21Ethics $ethics;
+    #[Length(min: 1)]
+    public ParagraphArray $ethics;
 
-    public Funding92e34e9095 $funding;
+    public Funding $funding;
 
     #[Range(min: 1)]
     public int $issue;
 
-    public Article0dff907a21Reviewers $reviewers;
+    public ReviewerArray $reviewers;
 
     public string $xml;
 
-    public Response200Status $status;
+    public ArticlePoASnippetStatus $status;
 }

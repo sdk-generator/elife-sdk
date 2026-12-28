@@ -3,16 +3,12 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\PromotionalCollections\ById\Get;
 
-use \ElifeSDK\Collections\{
-    GetPromotionalCollectionsByIdResponse200Content, GetPromotionalCollectionsByIdResponse200Editors,
-    GetPromotionalCollectionsByIdResponse200PodcastEpisodes, GetPromotionalCollectionsByIdResponse200RelatedContent,
-    GetPromotionalCollectionsByIdResponse200Summary, PromotionalCollectionSnippet01d8eb1c1eSubjects
-};
+use \ElifeSDK\Collections\{PersonSnippetArray, PodcastEpisodeSnippetArray, SubjectSnippetArray};
+use \ElifeSDK\Collections\PromotionalCollections\ById\Get\Response200\{Content, RelatedContent, Summary};
 use \ElifeSDK\DTOs\PromotionalCollections\ById\Get\Response200\Image;
-use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"content":{"uniqueItems":true},"podcastEpisodes":{"uniqueItems":true},"relatedContent":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required, Pattern('^[a-z0-9-]+$')]
@@ -26,7 +22,7 @@ final class Response200 extends DTO
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $published;
 
-    public PromotionalCollectionSnippet01d8eb1c1eSubjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;
@@ -34,14 +30,14 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $updated;
 
-    #[Required, Items(min: 1)]
-    public GetPromotionalCollectionsByIdResponse200Content $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 
-    public GetPromotionalCollectionsByIdResponse200Editors $editors;
+    public PersonSnippetArray $editors;
 
-    public GetPromotionalCollectionsByIdResponse200PodcastEpisodes $podcastEpisodes;
+    public PodcastEpisodeSnippetArray $podcastEpisodes;
 
-    public GetPromotionalCollectionsByIdResponse200RelatedContent $relatedContent;
+    public RelatedContent $relatedContent;
 
-    public GetPromotionalCollectionsByIdResponse200Summary $summary;
+    public Summary $summary;
 }

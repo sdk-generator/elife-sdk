@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Search\Get\Response200\Items\Item;
 
-use \ElifeSDK\DTOs\LabsPostSnippetBa25734e99\Image;
-use \ElifeSDK\Enums\Search\Get\Response200\Items\Item\Option7Type;
-use \SDKRuntime\Attributes\{Pattern, Required};
+use \ElifeSDK\DTOs\ItemsLabsPostSnippet\Image;
+use \SDKRuntime\Attributes\{Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class Option7 extends DTO
 {
-    public Option7Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'labs-post';
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;

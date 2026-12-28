@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Profiles\Get;
 
-use \ElifeSDK\Collections\GetProfilesResponse200Items;
-use \SDKRuntime\Attributes\{Range, Required, Schema};
+use \ElifeSDK\Collections\ProfileSnippetArray;
+use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"items":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required]
-    public GetProfilesResponse200Items $items;
+    public ProfileSnippetArray $items;
 
     #[Required, Range(min: 0)]
     public int $total;

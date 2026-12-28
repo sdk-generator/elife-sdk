@@ -5,11 +5,10 @@ namespace ElifeSDK\Api;
 
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
-use \ElifeSDK\DTOs\Articles\ById\Get\{
-    Response200 as Response2002, Response2002 as Response20022, Response404 as Response4042, Response410
-};
+use \ElifeSDK\DTOs\Articles\ById\Get\{Response200 as GetResponse200, Response404 as GetResponse404, Response410};
+use \ElifeSDK\DTOs\Articles\ById\Get\Response200\VndElifeArticleVorJson;
 use \ElifeSDK\DTOs\Articles\Get\{Response200, Response404};
-use \ElifeSDK\Query\GetArticlesQuery;
+use \ElifeSDK\Query\Articles\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
@@ -17,7 +16,7 @@ use \SDKRuntime\Request\{Headers, UriParams};
 final class ArticlesApi extends ElifeSDK
 {
     public static function get(
-        ?GetArticlesQuery $query = null,
+        ?Get $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): Response200 {
@@ -44,9 +43,9 @@ final class ArticlesApi extends ElifeSDK
         int $id,
         ?Headers $headers = null,
         ?Connector $connector = null,
-    ): Response2002|Response20022 {
+    ): GetResponse200|VndElifeArticleVorJson {
         $connector = self::connection($connector);
-        /** @var Response2002|Response20022 $result */
+        /** @var GetResponse200|VndElifeArticleVorJson $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/articles/{id}',
@@ -57,7 +56,7 @@ final class ArticlesApi extends ElifeSDK
                     'api-key' => [],
                 ],
             ],
-            responses: [200 => ['application/vnd.elife.article-poa+json;version=4' => Response2002::class, 'application/vnd.elife.article-vor+json;version=8' => Response20022::class], 404 => Response4042::class, 410 => Response410::class],
+            responses: [200 => ['application/vnd.elife.article-poa+json;version=4' => GetResponse200::class, 'application/vnd.elife.article-vor+json;version=8' => VndElifeArticleVorJson::class], 404 => GetResponse404::class, 410 => Response410::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/vnd.elife.article-poa+json;version=4, application/vnd.elife.article-vor+json;version=8'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');

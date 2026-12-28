@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\People\Get;
 
-use \ElifeSDK\Collections\GetPeopleResponse200Items;
-use \SDKRuntime\Attributes\{Range, Required, Schema};
+use \ElifeSDK\Collections\PersonList\V1\PersonArray;
+use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"items":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required]
-    public GetPeopleResponse200Items $items;
+    public PersonArray $items;
 
     #[Required, Range(min: 0)]
     public int $total;

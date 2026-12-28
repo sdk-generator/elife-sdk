@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\JobAdverts\Get;
 
-use \ElifeSDK\Collections\GetJobAdvertsResponse200Items;
-use \SDKRuntime\Attributes\{Range, Required, Schema};
+use \ElifeSDK\Collections\JobAdvertSnippetArray;
+use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"items":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required]
-    public GetJobAdvertsResponse200Items $items;
+    public JobAdvertSnippetArray $items;
 
     #[Required, Range(min: 0)]
     public int $total;

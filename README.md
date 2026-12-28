@@ -13,9 +13,11 @@ Research articles (VOR and POA), reviewed preprints, subjects, collections, dige
 
 ## Runtime 4 preview
 
+Shared records such as [`IIIFImage`](docs/OPERATIONS.md#dto-imports) live directly under `ElifeSDK\DTOs`.
+
 Import [`Item`](docs/OPERATIONS.md#dto-imports) from `ElifeSDK\DTOs\Annotations\Get\Response200\Items`.
 
-Use [`ItemAccess`](docs/OPERATIONS.md#enum-example) for `Annotations\Get\Response200\Items\Item::$access`. The sections below describe the published Runtime 3 package.
+Use [`AccessLevel`](docs/OPERATIONS.md#enum-example) for `Annotations\Get\Response200\Items\Item::$access`. The sections below describe the published Runtime 3 package.
 
 ## Why this SDK
 

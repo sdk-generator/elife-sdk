@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\DTOs\Community\Get\{Response200, Response404};
-use \ElifeSDK\Query\GetCommunityQuery;
+use \ElifeSDK\Query\Community\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\Headers;
@@ -14,7 +14,7 @@ use \SDKRuntime\Request\Headers;
 final class CommunityApi extends ElifeSDK
 {
     public static function get(
-        ?GetCommunityQuery $query = null,
+        ?Get $query = null,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): Response200 {

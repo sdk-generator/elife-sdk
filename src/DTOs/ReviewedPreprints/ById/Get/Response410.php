@@ -3,10 +3,9 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\ReviewedPreprints\ById\Get;
 
-use \SDKRuntime\Attributes\{Required, Schema};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"type":{"allOf":[{"type":"string","oneOf":[{"enum":["about:blank"]},{"format":"uri"}]}]}}}')]
 final class Response410 extends DTO
 {
     public string $detail;

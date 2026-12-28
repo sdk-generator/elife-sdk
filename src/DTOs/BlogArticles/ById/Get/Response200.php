@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\BlogArticles\ById\Get;
 
-use \ElifeSDK\Collections\{BlogArticleSnippet94f56f8d5bSubjects, GetBlogArticlesByIdResponse200Content};
+use \ElifeSDK\Collections\SubjectSnippetArray;
+use \ElifeSDK\Collections\BlogArticles\ById\Get\Response200\Content;
 use \ElifeSDK\DTOs\BlogArticles\ById\Get\Response200\Image;
-use \SDKRuntime\Attributes\{Items, Pattern, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"subjects":{"uniqueItems":true}}}')]
 final class Response200 extends DTO
 {
     #[Required, Pattern('^[a-z0-9-]+$')]
@@ -19,7 +19,7 @@ final class Response200 extends DTO
     #[Required, Pattern('^....-..-..T..:..:..Z$')]
     public string $published;
 
-    public BlogArticleSnippet94f56f8d5bSubjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;
@@ -27,8 +27,8 @@ final class Response200 extends DTO
     #[Pattern('^....-..-..T..:..:..Z$')]
     public string $updated;
 
-    #[Required, Items(min: 1)]
-    public GetBlogArticlesByIdResponse200Content $content;
+    #[Required, Length(min: 1)]
+    public Content $content;
 
     public Image $image;
 }

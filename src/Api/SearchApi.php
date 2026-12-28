@@ -6,7 +6,7 @@ namespace ElifeSDK\Api;
 use \UnexpectedValueException;
 use \ElifeSDK\ElifeSDK;
 use \ElifeSDK\DTOs\Search\Get\{Response200, Response404};
-use \ElifeSDK\Query\GetSearchQuery;
+use \ElifeSDK\Query\Search\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\Headers;
@@ -14,7 +14,7 @@ use \SDKRuntime\Request\Headers;
 final class SearchApi extends ElifeSDK
 {
     public static function get(
-        GetSearchQuery $query,
+        Get $query,
         ?Headers $headers = null,
         ?Connector $connector = null,
     ): Response200 {

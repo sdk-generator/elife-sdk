@@ -3,15 +3,15 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\PodcastEpisodes\ByNumber\Get\Response200\Chapters\Item\Content\Item;
 
-use \ElifeSDK\Collections\CollectionSnippetD1c6896e24Subjects;
-use \ElifeSDK\DTOs\CollectionSnippetD1c6896e24\{Image, SelectedCurator};
-use \ElifeSDK\Enums\PodcastEpisodes\ByNumber\Get\Response200\Chapters\Item\Content\Item\Option3Type;
-use \SDKRuntime\Attributes\{Pattern, Required};
+use \ElifeSDK\Collections\SubjectSnippetArray;
+use \ElifeSDK\DTOs\CollectionSnippet\{Image, SelectedCurator};
+use \SDKRuntime\Attributes\{Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
 final class Option3 extends DTO
 {
-    public Option3Type $type;
+    #[Wire('type')]
+    public const string TYPE = 'collection';
 
     #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
@@ -27,7 +27,7 @@ final class Option3 extends DTO
     #[Required]
     public SelectedCurator $selectedCurator;
 
-    public CollectionSnippetD1c6896e24Subjects $subjects;
+    public SubjectSnippetArray $subjects;
 
     #[Required]
     public string $title;

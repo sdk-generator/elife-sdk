@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-use \ElifeSDK\Collections\{BookAuthors, BookEditors};
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Range, Required};
+use \ElifeSDK\Collections\Book\{Authors, Editors};
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Book extends DTO
 {
-    #[Items(min: 1)]
-    public BookAuthors $authors;
+    #[Length(min: 1)]
+    public Authors $authors;
 
     public bool $authorsEtAl;
 
@@ -23,8 +23,8 @@ final class Book extends DTO
     #[Length(min: 1)]
     public string $edition;
 
-    #[Items(min: 1)]
-    public BookEditors $editors;
+    #[Length(min: 1)]
+    public Editors $editors;
 
     public bool $editorsEtAl;
 

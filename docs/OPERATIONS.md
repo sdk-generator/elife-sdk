@@ -8,14 +8,27 @@ In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs fo
 use \ElifeSDK\DTOs\Annotations\Get\Response200\Items\Item;
 ```
 
-## Enum example
-
-For [`Item`](../src/DTOs/Annotations/Get/Response200/Items/Item.php), check that `access` is set before comparing it with [`ItemAccess`](../src/Enums/Annotations/Get/Response200/Items/ItemAccess.php). The following Runtime 4 example uses the wire value `public`.
+The [`PersonSnippet`](../src/DTOs/PersonSnippet.php) image uses the same [`IIIFImage`](../src/DTOs/IIIFImage.php) type across routes. Use the shared namespace when upgrading from an earlier preview.
 
 ```php
-use \ElifeSDK\Enums\Annotations\Get\Response200\Items\ItemAccess;
+use \ElifeSDK\DTOs\{IIIFImage, PersonSnippet};
 
-$matches = isset($record->access) && $record->access === ItemAccess::PublicModel;
+function portrait(PersonSnippet $person): ?IIIFImage
+{
+    return $person->image ?? null;
+}
+```
+
+[`Quote`](../src/DTOs/Quote.php) holds paragraphs. [`PromotionalCollectionQuote`](../src/DTOs/PromotionalCollectionQuote.php) also accepts lists. Choose the type declared by the containing record.
+
+## Enum example
+
+For [`Item`](../src/DTOs/Annotations/Get/Response200/Items/Item.php), check that `access` is set before comparing it with [`AccessLevel`](../src/Enums/AccessLevel.php). The following Runtime 4 example uses the wire value `public`.
+
+```php
+use \ElifeSDK\Enums\AccessLevel;
+
+$matches = isset($record->access) && $record->access === AccessLevel::PublicModel;
 ```
 
 ## Published Runtime 3 operations

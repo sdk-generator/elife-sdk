@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-use \ElifeSDK\Collections\SubjectAimsAndScope;
+use \ElifeSDK\Collections\ParagraphArray;
 use \ElifeSDK\DTOs\Subject\Image;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
@@ -16,7 +16,7 @@ final class Subject extends DTO
     #[Required, Length(min: 1)]
     public string $name;
 
-    public SubjectAimsAndScope $aimsAndScope;
+    public ParagraphArray $aimsAndScope;
 
     #[Required]
     public Image $image;
