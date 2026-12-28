@@ -1,50 +1,20 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Question
- */
-final class Question extends \SDKGenerator\Runtime\DTO
+use \ElifeSDK\Collections\ParagraphArray;
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Question extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'answer',
-        'question',
-        'type',
-    ];
+    #[Required, Length(min: 1)]
+    public ParagraphArray $answer;
 
-    protected const array VALIDATION = [
-        'answer' => [
-            'minItems' => 1,
-        ],
-        'question' => [
-            'minLength' => 1,
-        ],
-    ];
+    #[Required, Length(min: 1)]
+    public string $question;
 
-    public \ElifeSDK\Collections\ParagraphArray $answer {
-        set {
-            $this->assigning('answer', $value);
-            $this->answer = $value;
-        }
-    }
-    public string $question {
-        set {
-            $this->assigning('question', $value);
-            $this->question = $value;
-        }
-    }
-    public \ElifeSDK\Enums\Type\QuestionEnum $type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'answer' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->answer = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
-            'question' => is_string($value) ? $this->question = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\QuestionEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('type')]
+    public const string TYPE = 'question';
 }

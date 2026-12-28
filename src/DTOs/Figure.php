@@ -1,38 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Figure
- */
-final class Figure extends \SDKGenerator\Runtime\DTO
+use \ElifeSDK\Collections\Figure\Assets;
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Figure extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'assets',
-        'type',
-    ];
+    #[Required, Length(min: 1)]
+    public Assets $assets;
 
-    protected const array VALIDATION = [
-        'assets' => [
-            'minItems' => 1,
-        ],
-    ];
-
-    public \ElifeSDK\Collections\Figure\AssetsArray $assets {
-        set {
-            $this->assigning('assets', $value);
-            $this->assets = $value;
-        }
-    }
-    public \ElifeSDK\Enums\Type\FigureEnum $type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\FigureEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('type')]
+    public const string TYPE = 'figure';
 }

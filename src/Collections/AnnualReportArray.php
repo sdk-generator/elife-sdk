@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\ElifeSDK\DTOs\AnnualReport> */
-final class AnnualReportArray extends \TypedArray\TypedArray
+use \ElifeSDK\DTOs\AnnualReport;
+use \TypedArray\TypedCollection;
+
+final class AnnualReportArray extends TypedCollection
 {
-    protected string $expected_type = \ElifeSDK\DTOs\AnnualReport::class;
+    protected AnnualReport $type;
 }

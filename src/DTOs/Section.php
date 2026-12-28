@@ -1,54 +1,23 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Section
- */
-final class Section extends \SDKGenerator\Runtime\DTO
+use \ElifeSDK\Collections\Section\Content;
+use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Section extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'content',
-        'title',
-        'type',
-    ];
+    #[Required, Length(min: 1)]
+    public Content $content;
 
-    protected const array VALIDATION = [
-        'content' => [
-            'minItems' => 1,
-        ],
-        'title' => [
-            'minLength' => 1,
-        ],
-    ];
-
-    /**
-     * Content
-     */
-    public \ElifeSDK\Collections\OneOfContentArray $content {
-        set {
-            $this->assigning('content', $value);
-            $this->content = $value;
-        }
-    }
+    #[Pattern('^[^\\s]+$')]
     public string $id;
-    public string $title {
-        set {
-            $this->assigning('title', $value);
-            $this->title = $value;
-        }
-    }
-    public \ElifeSDK\Enums\Type\ContentDTOVariant1Enum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ContentDTOVariant1Enum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required, Length(min: 1)]
+    public string $title;
+
+    #[Wire('type')]
+    public const string TYPE = 'section';
 }

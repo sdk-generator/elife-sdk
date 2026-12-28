@@ -1,43 +1,26 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Subject
- */
-final class Subject extends \ElifeSDK\DTOs\SubjectSnippet44
+use \ElifeSDK\Collections\ParagraphArray;
+use \ElifeSDK\DTOs\Subject\Image;
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class Subject extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'id',
-        'image',
-        'impactStatement',
-        'name',
-    ];
+    #[Required, Pattern('^[a-z0-9-]+$')]
+    public string $id;
 
-    protected const array VALIDATION = [
-        'id' => [
-            'pattern' => '^[a-z0-9-]+$',
-        ],
-        'name' => [
-            'minLength' => 1,
-        ],
-    ];
+    #[Required, Length(min: 1)]
+    public string $name;
 
-    public \ElifeSDK\Collections\ParagraphArray $aimsAndScope;
-    public \ElifeSDK\DTOs\Subject\ImageDTO $image;
-    /**
-     * Description of the subject
-     */
+    public ParagraphArray $aimsAndScope;
+
+    #[Required]
+    public Image $image;
+
+    #[Required]
     public string $impactStatement;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'aimsAndScope' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->aimsAndScope = new \ElifeSDK\Collections\ParagraphArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
-            'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

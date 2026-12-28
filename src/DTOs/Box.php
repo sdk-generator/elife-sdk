@@ -1,70 +1,29 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Box
- */
-final class Box extends \SDKGenerator\Runtime\DTO
+use \ElifeSDK\Collections\Box\Content;
+use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Box extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'content',
-        'title',
-        'type',
-    ];
+    #[Required, Length(min: 1)]
+    public Content $content;
 
-    protected const array MODEL_VALIDATION = [
-        'jsonSchema' => '{"dependentRequired":{"doi":["id"]}}',
-    ];
-
-    protected const array VALIDATION = [
-        'content' => [
-            'minItems' => 1,
-        ],
-        'label' => [
-            'minLength' => 1,
-        ],
-        'title' => [
-            'minLength' => 1,
-        ],
-    ];
-
-    /**
-     * Content
-     */
-    public \ElifeSDK\Collections\OneOfContent2Array $content {
-        set {
-            $this->assigning('content', $value);
-            $this->content = $value;
-        }
-    }
+    #[Pattern('^10[.][0-9]{4,}[^\\s"/<>]*/[^\\s"]+$')]
     public string $doi;
-    public string $id;
-    public string $label {
-        set {
-            $this->assigning('label', $value);
-            $this->label = $value;
-        }
-    }
-    public string $title {
-        set {
-            $this->assigning('title', $value);
-            $this->title = $value;
-        }
-    }
-    public \ElifeSDK\Enums\Type\BoxEnum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'doi' => is_string($value) ? $this->doi = $value : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
-            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\BoxEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Pattern('^[^\\s]+$')]
+    public string $id;
+
+    #[Length(min: 1)]
+    public string $label;
+
+    #[Required, Length(min: 1)]
+    public string $title;
+
+    #[Wire('type')]
+    public const string TYPE = 'box';
 }

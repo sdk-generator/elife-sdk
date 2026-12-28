@@ -1,28 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Paragraph
- */
-final class Paragraph extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Paragraph extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'text',
-        'type',
-    ];
-
+    #[Required]
     public string $text;
-    public \ElifeSDK\Enums\Type\ParagraphEnum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'text' => is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\ParagraphEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('type')]
+    public const string TYPE = 'paragraph';
 }

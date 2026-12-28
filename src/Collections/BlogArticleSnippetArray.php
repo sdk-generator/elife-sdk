@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\ElifeSDK\DTOs\BlogArticleSnippet> */
-final class BlogArticleSnippetArray extends \TypedArray\TypedArray
+use \ElifeSDK\DTOs\BlogArticleSnippet;
+use \TypedArray\TypedCollection;
+
+final class BlogArticleSnippetArray extends TypedCollection
 {
-    protected string $expected_type = \ElifeSDK\DTOs\BlogArticleSnippet::class;
+    protected BlogArticleSnippet $type;
 }

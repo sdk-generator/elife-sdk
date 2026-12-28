@@ -1,43 +1,21 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * MathML
- */
-final class MathML extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Pattern, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class MathML extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'mathml',
-        'type',
-    ];
-
-    protected const array VALIDATION = [
-        'mathml' => [
-            'pattern' => '^<math>[\\s\\S]+</math>$',
-        ],
-    ];
-
+    #[Pattern('^[^\\s]+$')]
     public string $id;
-    public string $label;
-    public string $mathml {
-        set {
-            $this->assigning('mathml', $value);
-            $this->mathml = $value;
-        }
-    }
-    public \ElifeSDK\Enums\Type\MathMLEnum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
-            'mathml' => is_string($value) ? $this->mathml = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\MathMLEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $label;
+
+    #[Required, Pattern('^<math>[\\s\\S]+</math>$')]
+    public string $mathml;
+
+    #[Wire('type')]
+    public const string TYPE = 'mathml';
 }

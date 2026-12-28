@@ -1,45 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * File
- */
-final class File extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class File extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'filename',
-        'mediaType',
-        'uri',
-    ];
+    #[Required, Pattern('^[A-Za-z0-9_. ()-]+\\.[a-z0-9]+$')]
+    public string $filename;
 
-    protected const array VALIDATION = [
-        'filename' => [
-            'pattern' => '^[A-Za-z0-9_. ()-]+\\.[a-z0-9]+$',
-        ],
-    ];
-
-    public string $filename {
-        set {
-            $this->assigning('filename', $value);
-            $this->filename = $value;
-        }
-    }
+    #[Required, Pattern('^([a-zA-Z0-9!#$%^&\\*_\\-\\+{}\\|\'.`~]+/[a-zA-Z0-9!#$%^&\\*_\\-\\+{}\\|\'.`~]+)(; *[a-zA-Z0-9!#$%^&\\*_\\-\\+{}\\|\'.`~]+=(([a-zA-Z0-9\\.\\-]+)|(".+")))*$')]
     public string $mediaType;
-    /**
-     * Format: uri
-     */
-    public string $uri;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'filename' => is_string($value) ? $this->filename = $value : parent::assignMember($name, $value),
-            'mediaType' => is_string($value) ? $this->mediaType = $value : parent::assignMember($name, $value),
-            'uri' => is_string($value) ? $this->uri = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public string $uri;
 }

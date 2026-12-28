@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+
+namespace ElifeSDK\DTOs\Recommendations\ByType\ById\Get\Response200\Items\Item;
+
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Option5 extends DTO
+{
+    #[Wire('type')]
+    public const string TYPE = 'external-article';
+
+    #[Required, Length(min: 1)]
+    public string $articleTitle;
+
+    #[Required, Length(min: 1)]
+    public string $authorLine;
+
+    #[Required, Length(min: 1)]
+    public string $journal;
+
+    #[Required]
+    public string $uri;
+}

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\ElifeSDK\DTOs\JobAdvertSnippet> */
-final class JobAdvertSnippetArray extends \TypedArray\TypedArray
+use \ElifeSDK\DTOs\JobAdvertSnippet;
+use \TypedArray\TypedCollection;
+
+final class JobAdvertSnippetArray extends TypedCollection
 {
-    protected string $expected_type = \ElifeSDK\DTOs\JobAdvertSnippet::class;
+    protected JobAdvertSnippet $type;
 }

@@ -1,73 +1,27 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Blog article snippet
- */
-final class BlogArticleSnippet extends \SDKGenerator\Runtime\DTO
+use \ElifeSDK\Collections\SubjectSnippetArray;
+use \SDKRuntime\Attributes\{Pattern, Required};
+use \SDKRuntime\Models\DTO;
+
+final class BlogArticleSnippet extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'id',
-        'published',
-        'title',
-    ];
-
-    protected const array VALIDATION = [
-        'subjects' => [
-            'uniqueItems' => true,
-        ],
-    ];
-
+    #[Required, Pattern('^[a-z0-9-]+$')]
     public string $id;
-    /**
-     * Description of the article
-     */
-    public string $impactStatement;
-    /**
-     * eLife restriction over the ISO8601 standard
-     *
-     * For example:
-     *     - 2016-09-16T12:34:56Z
-     *
-     * Format: date-time
-     */
-    public string $published;
-    /**
-     * Article subjects
-     */
-    public \ElifeSDK\Collections\SubjectSnippetArray $subjects {
-        set {
-            $this->assigning('subjects', $value);
-            $this->subjects = $value;
-        }
-    }
-    /**
-     * Title
-     */
-    public string $title;
-    /**
-     * eLife restriction over the ISO8601 standard
-     *
-     * For example:
-     *     - 2016-09-16T12:34:56Z
-     *
-     * Format: date-time
-     */
-    public string $updated;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
-            'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\SubjectSnippetArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
-            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $impactStatement;
+
+    #[Required, Pattern('^....-..-..T..:..:..Z$')]
+    public string $published;
+
+    public SubjectSnippetArray $subjects;
+
+    #[Required]
+    public string $title;
+
+    #[Pattern('^....-..-..T..:..:..Z$')]
+    public string $updated;
 }

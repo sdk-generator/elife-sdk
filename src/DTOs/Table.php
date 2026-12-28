@@ -1,56 +1,31 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Table
- */
-final class Table extends \SDKGenerator\Runtime\DTO
+use \ElifeSDK\Collections\{FootnoteArray, Strings};
+use \ElifeSDK\Collections\AssetFile\Caption;
+use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Table extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'tables',
-        'type',
-    ];
+    #[Length(min: 1)]
+    public Caption $caption;
 
-    protected const array VALIDATION = [
-        'caption' => [
-            'minItems' => 1,
-        ],
-        'title' => [
-            'minLength' => 1,
-        ],
-    ];
+    #[Length(min: 1)]
+    public string $title;
 
-    public \TypedArray\StringArray $attribution;
-    public \ElifeSDK\Collections\Table\CaptionArray $caption {
-        set {
-            $this->assigning('caption', $value);
-            $this->caption = $value;
-        }
-    }
-    public \ElifeSDK\Collections\FootnoteArray $footnotes;
+    public Strings $attribution;
+
+    public FootnoteArray $footnotes;
+
+    #[Pattern('^[^\\s]+$')]
     public string $id;
-    public \ElifeSDK\Collections\TablesArray $tables;
-    public string $title {
-        set {
-            $this->assigning('title', $value);
-            $this->title = $value;
-        }
-    }
-    public \ElifeSDK\Enums\Type\CaptionDTOVariant3Enum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'attribution' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->attribution = $list : parent::assignMember($name, $value),
-            'footnotes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->footnotes = new \ElifeSDK\Collections\FootnoteArray(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Footnote::class)) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'tables' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \ElifeSDK\Collections\TablesArray::class, 'string')) !== null ? $this->tables = $list : parent::assignMember($name, $value),
-            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\CaptionDTOVariant3Enum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public Strings $tables;
+
+    #[Wire('type')]
+    public const string TYPE = 'table';
 }

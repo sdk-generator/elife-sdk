@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\ElifeSDK\DTOs\Reviewer> */
-final class ReviewerArray extends \TypedArray\TypedArray
+use \ElifeSDK\DTOs\Reviewer;
+use \TypedArray\TypedCollection;
+
+final class ReviewerArray extends TypedCollection
 {
-    protected string $expected_type = \ElifeSDK\DTOs\Reviewer::class;
+    protected Reviewer $type;
 }

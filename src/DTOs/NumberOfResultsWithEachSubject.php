@@ -1,44 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Number of results with each subject
- */
-final class NumberOfResultsWithEachSubject extends \ElifeSDK\DTOs\SubjectSnippet
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
+use \SDKRuntime\Models\DTO;
+
+final class NumberOfResultsWithEachSubject extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'id',
-        'name',
-        'results',
-    ];
+    #[Required, Pattern('^[a-z0-9-]+$')]
+    public string $id;
 
-    protected const array VALIDATION = [
-        'name' => [
-            'minLength' => 1,
-        ],
-        'results' => [
-            'minimum' => 0,
-        ],
-    ];
+    #[Required, Length(min: 1)]
+    public string $name;
 
-    /**
-     * Results
-     */
-    public int $results {
-        set {
-            $this->assigning('results', $value);
-            $this->results = $value;
-        }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'results' => is_int($value) ? $this->results = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required, Range(min: 0)]
+    public int $results;
 }

@@ -1,59 +1,29 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * YouTube video
- */
-final class YouTubeVideo extends \ElifeSDK\DTOs\Has\Caption
+use \ElifeSDK\Collections\AssetFile\Caption;
+use \SDKRuntime\Attributes\{Length, Range, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class YouTubeVideo extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'height',
-        'id',
-        'type',
-        'width',
-    ];
+    #[Length(min: 1)]
+    public Caption $caption;
 
-    protected const array VALIDATION = [
-        'caption' => [
-            'minItems' => 1,
-        ],
-        'height' => [
-            'minimum' => 1,
-        ],
-        'title' => [
-            'minLength' => 1,
-        ],
-        'width' => [
-            'minimum' => 1,
-        ],
-    ];
+    #[Length(min: 1)]
+    public string $title;
 
-    public int $height {
-        set {
-            $this->assigning('height', $value);
-            $this->height = $value;
-        }
-    }
+    #[Required, Range(min: 1)]
+    public int $height;
+
+    #[Required]
     public string $id;
-    public \ElifeSDK\Enums\Type\TubeVideoEnum $type;
-    public int $width {
-        set {
-            $this->assigning('width', $value);
-            $this->width = $value;
-        }
-    }
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'height' => is_int($value) ? $this->height = $value : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\TubeVideoEnum::from($value) : parent::assignMember($name, $value),
-            'width' => is_int($value) ? $this->width = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('type')]
+    public const string TYPE = 'youtube';
+
+    #[Required, Range(min: 1)]
+    public int $width;
 }

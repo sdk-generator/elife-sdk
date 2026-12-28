@@ -7,57 +7,58 @@
 
 **The eLife journal's articles, preprints and magazine content as typed PHP, no API key.**
 
-Research articles (VOR and POA), reviewed preprints, subjects, collections, digests, interviews, podcasts, events, people and search from the [eLife API](https://api.elifesciences.org), with every answer read into a model. The API is open and needs no key.
+Research articles (VOR and POA), reviewed preprints, subjects, collections, digests, interviews, podcasts, events, people and search from the [eLife API](https://api.elifesciences.org), with typed response models. The API is open and needs no key.
 
 > Unofficial. Not affiliated with, endorsed by or supported by eLife Sciences Publications, Ltd. See [NOTICE.md](NOTICE.md).
 
-## Why this SDK
-
-- **Generated from a RAML API description.** eLife describes its API in RAML 1.0 with draft-04 JSON schemas; the generator reads that document as it is published.
-- Free API without a key: install and call.
-- **Checked against the live service.** An SDK generated from this description made 125 real calls across its operations: 123 answers matched it, and the 2 that did not found a gap in eLife's own description, corrected in [contract/SOURCE.md](contract/SOURCE.md).
-- **Versioned media types handled.** eLife serves `application/vnd.elife.article-vor+json; version=8` and older versions; the SDK asks for and reads the newest.
-- **Generated from eLife's published RAML, never edited by hand.** `src/` is produced by [sdk-generator](https://github.com/sdk-generator/sdk-generator) from the RAML 1.0 document (with its JSON schemas) described in [contract/SOURCE.md](contract/SOURCE.md), on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the source changes you regenerate, you do not patch.
-- **Typed end to end.** 48 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.5.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/elife-sdk
+composer require "sdk-generator/elife-sdk:^0.5.0"
 ```
 
 ## Quick start
 
+Read the subject list. The operation sets the versioned Accept header for this resource.
+
 ```php
 <?php
-use ElifeSDK\Articles;
-use ElifeSDK\Configuration;
-use ElifeSDK\ELifeSciencesAPISDK;
-use ElifeSDK\Params\Query\Subjects\Get as SubjectsParams;
-use ElifeSDK\Subjects;
+require __DIR__ . '/vendor/autoload.php';
 
-ELifeSciencesAPISDK::configure(new Configuration());
+use \ElifeSDK\Api\SubjectsApi;
+use \SDKRuntime\Connector;
 
-$params = new SubjectsParams(perPage: 5);
-$subjects = Subjects::get($params);
+$connector = new Connector(SubjectsApi::SERVERS[0]['url'], http_errors: true);
+
+$subjects = SubjectsApi::get(connector: $connector);
 echo $subjects->total, " subjects\n";
 foreach ($subjects->items as $subject) {
-    echo '- ', $subject->name, "\n";
+    echo $subject->name, "\n";
 }
-
-$article = Articles::getById(9560);   // a research article (VOR or POA model)
-echo $article->title, "\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 48 calls and their signatures.
+
+## Upgrading from 0.4.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/elife-sdk/blob/v0.4.0/README.md) covers the earlier release.
+
+- Import resources from `ElifeSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\ElifeSDK\ElifeSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+- Use the enum declared on the property. See the [example](docs/OPERATIONS.md#enum-example).
+
+Shared records such as [`IIIFImage`](docs/OPERATIONS.md#dto-imports) live directly under `ElifeSDK\DTOs`.
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-48 operations. The biggest areas:
+48 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
@@ -72,30 +73,12 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 | `highlights` | 2 |
 | `interviews` | 2 |
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - The API is open; eLife asks heavy users to be considerate. Cache what you can.
 - Article content (abstracts, bodies) is a typed tree of blocks (paragraphs, sections, figures, tables...): each block is its own model.
 - Answers are versioned media types: the SDK reads the newest version of each, as a client that names none receives it.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 

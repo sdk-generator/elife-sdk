@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\ElifeSDK\DTOs\Footnote> */
-final class FootnoteArray extends \TypedArray\TypedArray
+use \ElifeSDK\DTOs\Footnote;
+use \TypedArray\TypedCollection;
+
+final class FootnoteArray extends TypedCollection
 {
-    protected string $expected_type = \ElifeSDK\DTOs\Footnote::class;
+    protected Footnote $type;
 }

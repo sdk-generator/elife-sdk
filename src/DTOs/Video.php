@@ -1,88 +1,42 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-/**
- * Video
- */
-final class Video extends \SDKGenerator\Runtime\DTO
+use \ElifeSDK\Collections\Strings;
+use \ElifeSDK\Collections\AssetFile\Caption;
+use \ElifeSDK\Collections\Video\Sources;
+use \SDKRuntime\Attributes\{Length, Pattern, Range, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Video extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'height',
-        'sources',
-        'type',
-        'width',
-    ];
+    #[Length(min: 1)]
+    public Caption $caption;
 
-    protected const array VALIDATION = [
-        'caption' => [
-            'minItems' => 1,
-        ],
-        'height' => [
-            'minimum' => 1,
-        ],
-        'sources' => [
-            'minItems' => 1,
-        ],
-        'title' => [
-            'minLength' => 1,
-        ],
-        'width' => [
-            'minimum' => 1,
-        ],
-    ];
+    #[Length(min: 1)]
+    public string $title;
 
-    public \TypedArray\StringArray $attribution;
+    public Strings $attribution;
+
     public bool $autoplay;
-    public \ElifeSDK\Collections\Video\CaptionArray $caption {
-        set {
-            $this->assigning('caption', $value);
-            $this->caption = $value;
-        }
-    }
-    public int $height {
-        set {
-            $this->assigning('height', $value);
-            $this->height = $value;
-        }
-    }
-    public string $id;
-    public bool $loop;
-    public \ElifeSDK\DTOs\IIIFImage $placeholder;
-    public \ElifeSDK\Collections\Video\SourcesArray $sources {
-        set {
-            $this->assigning('sources', $value);
-            $this->sources = $value;
-        }
-    }
-    public string $title {
-        set {
-            $this->assigning('title', $value);
-            $this->title = $value;
-        }
-    }
-    public \ElifeSDK\Enums\Type\AssetsDTOVariant3Enum $type;
-    public int $width {
-        set {
-            $this->assigning('width', $value);
-            $this->width = $value;
-        }
-    }
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'attribution' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->attribution = $list : parent::assignMember($name, $value),
-            'autoplay' => is_bool($value) ? $this->autoplay = $value : parent::assignMember($name, $value),
-            'height' => is_int($value) ? $this->height = $value : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'loop' => is_bool($value) ? $this->loop = $value : parent::assignMember($name, $value),
-            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Type\AssetsDTOVariant3Enum::from($value) : parent::assignMember($name, $value),
-            'width' => is_int($value) ? $this->width = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required, Range(min: 1)]
+    public int $height;
+
+    #[Pattern('^[^\\s]+$')]
+    public string $id;
+
+    public bool $loop;
+
+    public IIIFImage $placeholder;
+
+    #[Required, Length(min: 1)]
+    public Sources $sources;
+
+    #[Wire('type')]
+    public const string TYPE = 'video';
+
+    #[Required, Range(min: 1)]
+    public int $width;
 }

@@ -4,20 +4,13 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use ElifeSDK\Articles;
-use ElifeSDK\Configuration;
-use ElifeSDK\ELifeSciencesAPISDK;
-use ElifeSDK\Params\Query\Subjects\Get as SubjectsParams;
-use ElifeSDK\Subjects;
+use \ElifeSDK\Api\SubjectsApi;
+use \SDKRuntime\Connector;
 
-ELifeSciencesAPISDK::configure(new Configuration());
+$connector = new Connector(SubjectsApi::SERVERS[0]['url'], http_errors: true);
 
-$params = new SubjectsParams(perPage: 5);
-$subjects = Subjects::get($params);
+$subjects = SubjectsApi::get(connector: $connector);
 echo $subjects->total, " subjects\n";
 foreach ($subjects->items as $subject) {
-    echo '- ', $subject->name, "\n";
+    echo $subject->name, "\n";
 }
-
-$article = Articles::getById(9560);   // a research article (VOR or POA model)
-echo $article->title, "\n";

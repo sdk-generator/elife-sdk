@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace ElifeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\ElifeSDK\DTOs\DataSet> */
-final class DataSetArray extends \TypedArray\TypedArray
+use \ElifeSDK\DTOs\DataSet;
+use \TypedArray\TypedCollection;
+
+final class DataSetArray extends TypedCollection
 {
-    protected string $expected_type = \ElifeSDK\DTOs\DataSet::class;
+    protected DataSet $type;
 }
